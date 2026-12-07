@@ -683,7 +683,7 @@
     if (toneScore <= lightScore && toneScore <= flowScore) {
       const warmest = [...stats].sort((a, b) => b.meanWarm - a.meanWarm)[0];
       const coolest = [...stats].sort((a, b) => a.meanWarm - b.meanWarm)[0];
-      tips.push(`<b>${cellNo(warmest)}</b>·<b>${cellNo(coolest)}</b> 컷의 색온도 차이가 가장큽니다. 프리셋 ‘강도’를 80% 이상으로 올리면 9장이 같은 빛으로 묶입니다.`);
+      tips.push(`<b>${cellNo(warmest)}</b>·<b>${cellNo(coolest)}</b> 컷의 색온도 차이가 가장 큽니다. 프리셋 ‘강도’를 80% 이상으로 올리면 9장이 같은 빛으로 묶입니다.`);
       const satHi = [...stats].sort((a, b) => b.meanSat - a.meanSat)[0];
       tips.push(`<b>${cellNo(satHi)}</b> 컷의 채도가 평균보다 높습니다. 그 컷만 살짝 낮추거나 프레임 여백을 3% 정도 주면 눈에 덜 튑니다.`);
     } else if (lightScore <= flowScore) {
