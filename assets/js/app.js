@@ -380,6 +380,7 @@
       cell.dataset.i = String(i);
       cell.dataset.ratio = state.ratio;
       cell.tabIndex = 0;
+      cell.draggable = true;
       cell.setAttribute('role', 'button');
       cell.setAttribute('aria-label', `${i + 1}번 칸`);
       const cv = document.createElement('canvas');

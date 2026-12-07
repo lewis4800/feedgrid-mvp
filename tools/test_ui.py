@@ -96,6 +96,23 @@ def main():
             f"{len(names)}개 · 첫 장 {sizes[0] // 1024}KB · {dl.suggested_filename}")
         os.remove(path)
 
+        # 8-b. 드래그 앤 드롭 순서 변경
+        JS_SIG = "() => document.querySelectorAll('.cell')[2].querySelector('canvas').toDataURL().slice(-40)"
+        sig_before = page.evaluate(JS_SIG)
+        page.drag_and_drop(".cell[data-i='0']", ".cell[data-i='2']")
+        page.wait_for_timeout(600)
+        sig_after = page.evaluate(JS_SIG)
+        log(sig_before != sig_after, "드래그 앤 드롭 순서 변경", "2번 칸 이미지 변경 확인")
+
+        # 8-c. 내 사진 업로드
+        page.set_input_files("#fileInput", [
+            os.path.join(os.path.dirname(__file__), "..", "assets", "demo", "beige", "01.jpg"),
+            os.path.join(os.path.dirname(__file__), "..", "assets", "demo", "beige", "02.jpg"),
+        ])
+        page.wait_for_timeout(1200)
+        note = page.inner_text("#srcNote")
+        log("내 사진" in note, "사진 업로드", note[:40])
+
         # 9. 콘솔 에러
         log(len(errors) == 0, "콘솔 에러 없음", "; ".join(errors[:3]))
 
