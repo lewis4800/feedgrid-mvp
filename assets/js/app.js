@@ -65,6 +65,7 @@
     autoBalance: true,
     adj: null,                          // 컷별 노출·색온도 보정값
     selected: -1,
+    fmt: 'png',
     pack: 'vintage',
     username: '@your.feed',
     bio: '한 장보다 한 면.\n매일의 톤을 하나로 맞춥니다',
@@ -812,8 +813,9 @@
     for (let i = 0; i < 9; i++) {
       if (!state.images[i]) continue;
       paintCell(ctx, i, W, H, {});
-      const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
-      zip.file(`${String(i + 1).padStart(2, '0')}.png`, blob);
+      const isJpg = state.fmt === 'jpg';
+      const blob = await new Promise(res => cv.toBlob(res, isJpg ? 'image/jpeg' : 'image/png', .92));
+      zip.file(`${String(i + 1).padStart(2, '0')}.${isJpg ? 'jpg' : 'png'}`, blob);
       done++;
       bar.style.width = `${Math.round(done / filled * 82)}%`;
       label.textContent = `${done}/${filled}장 렌더링…`;
@@ -829,7 +831,7 @@
     const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `feedgrid_9cut_${W}x${H}_${stamp}.zip`;
+    a.download = `feedgrid_9cut_${W}x${H}_${state.fmt}_${stamp}.zip`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
@@ -839,7 +841,7 @@
     bar.style.width = '0%';
     btn.disabled = false;
     btn.classList.remove('is-busy');
-    toast(`${done}장을 ZIP으로 내려받았습니다 (${W}×${H})`);
+    toast(`${done}장을 ZIP으로 내려받았습니다 (${W}×${H} · ${state.fmt.toUpperCase()})`);
   }
 
   /* ─────────────────────────── UI 배선 ─────────────────────────── */
@@ -905,9 +907,9 @@
       save();
     });
 
-    $$('.ratio-btn').forEach(b => b.addEventListener('click', () => {
+    $$('.ratio-btn[data-ratio]').forEach(b => b.addEventListener('click', () => {
       state.ratio = b.dataset.ratio;
-      $$('.ratio-btn').forEach(x => x.classList.toggle('is-on', x === b));
+      $$('.ratio-btn[data-ratio]').forEach(x => x.classList.toggle('is-on', x === b));
       cells.forEach(c => { c.el.dataset.ratio = state.ratio; });
       const dim = RATIOS[state.ratio];
       $('#ratioLabel').textContent = `${dim.w} × ${dim.h}`;
@@ -998,6 +1000,15 @@
 
     $('#zipBtn').addEventListener('click', downloadZip);
 
+    $$('.fmt-btn').forEach(b => b.addEventListener('click', () => {
+      state.fmt = b.dataset.fmt;
+      $$('.fmt-btn').forEach(x => x.classList.toggle('is-on', x === b));
+      $('#saveNote').textContent = state.fmt === 'png'
+        ? '01.png ~ 09.png · PNG 무손실 · 용량이 큽니다(9컷 약 25MB)'
+        : '01.jpg ~ 09.jpg · JPG 92% · PNG의 약 1/6 용량';
+      save();
+    }));
+
     // 그리드 선택 변경 시 텍스트 컨트롤 동기화
     const origSync = syncSelection;
     syncSelection = () => {
@@ -1059,7 +1070,7 @@
         const data = {
           preset: state.preset, strength: state.strength, frame: state.frame,
           grain: state.grain, vig: state.vig, ratio: state.ratio,
-          overlays: state.overlays, pack: state.pack, username: state.username, bio: state.bio,
+          overlays: state.overlays, pack: state.pack, username: state.username, bio: state.bio, fmt: state.fmt,
           autoBalance: state.autoBalance,
         };
         localStorage.setItem(STORE_KEY, JSON.stringify(data));
@@ -1078,6 +1089,7 @@
       if (typeof d.grain === 'number') state.grain = d.grain;
       if (typeof d.vig === 'number') state.vig = d.vig;
       if (d.ratio === '1' || d.ratio === '0.8') state.ratio = d.ratio;
+      if (d.fmt === 'png' || d.fmt === 'jpg') state.fmt = d.fmt;
       if (Array.isArray(d.overlays)) state.overlays = d.overlays.slice(0, 9).concat(new Array(9).fill(null)).slice(0, 9);
       if (d.pack && DEMO[d.pack]) state.pack = d.pack;
       if (typeof d.autoBalance === 'boolean') state.autoBalance = d.autoBalance;
@@ -1097,7 +1109,8 @@
     $('#vigRange').value = String(state.vig);
     $('#vigVal').textContent = fmtPct(state.vig);
     $$('.preset').forEach(b => b.classList.toggle('is-on', b.dataset.preset === state.preset));
-    $$('.ratio-btn').forEach(b => b.classList.toggle('is-on', b.dataset.ratio === state.ratio));
+    $$('.ratio-btn[data-ratio]').forEach(b => b.classList.toggle('is-on', b.dataset.ratio === state.ratio));
+    $$('.fmt-btn').forEach(b => b.classList.toggle('is-on', b.dataset.fmt === state.fmt));
     const dim = RATIOS[state.ratio];
     $('#ratioLabel').textContent = `${dim.w} × ${dim.h}`;
     $('#saveSize').textContent = `${dim.w} × ${dim.h}`;

@@ -40,7 +40,7 @@ git push -u origin main
 14/14 통과
 통일성 점수 산출 83점 · 그리드 9칸 렌더 9/9 · 데모 팩 전환(딥다크 78점)
 프리셋 적용(크림 베이지) 83→87점 · 칸 순서 교체 · 4:5 전환(1080×1350)
-타이포 오버레이 9칸 · ZIP 9컷 다운로드(9개, 첫 장 1,973KB)
+타이포 오버레이 9칸 · ZIP 9컷 다운로드(9개, 첫 장 1,973KB) · PNG/JPG 형식 선택
 드래그 앤 드롭 순서 변경 · 사진 업로드 · 콘솔 에러 0
 모바일 390px scrollWidth 390(넘침 없음) · 모바일 점수 표시 83 · 모바일 JS 에러 0
 ```
@@ -48,6 +48,8 @@ git push -u origin main
 - 실브라우저(원격 Chrome) 확인: 데모 팩 자동 로드 → 9칸 렌더 → 83점/80·85·84 → 팁 2줄 표시. 캡처 `screenshots/00_live_desktop_chrome.png`
 - 로컬 화면 캡처: `screenshots/01_desktop.png`(데스크톱), `screenshots/03_mobile_390.png`, `screenshots/03b_mobile_full.png`(390px)
 - OG 이미지·데모 이미지 모두 200 (`/assets/og.png`, `/assets/demo/*/01..09.jpg`)
+- 내보내기 실측(`tools/test_export.py`): PNG 1:1 → 9장 1080×1080 **20.6MB**, JPG 4:5 → 9장 1080×1350 **3.7MB**
+  (화면 05번 영역에서 형식 선택, 기본값 PNG 무손실)
 
 ## 테스트 실행 메모 (이 작업 환경)
 

@@ -288,11 +288,18 @@
           <h2><span class="step">05</span> 9컷 내려받기</h2>
           <span class="hint" id="saveSize">1080 × 1080</span>
         </div>
+        <div class="fmt-row">
+          <span class="fmt-label">형식</span>
+          <div class="ratio-switch" role="group" aria-label="내보내기 형식">
+            <button type="button" class="ratio-btn fmt-btn is-on" data-fmt="png">PNG 무손실</button>
+            <button type="button" class="ratio-btn fmt-btn" data-fmt="jpg">JPG 가볍게</button>
+          </div>
+        </div>
         <button type="button" class="btn btn-primary btn-wide" id="zipBtn">
           <span class="btn-label">보정된 9컷 ZIP 받기</span>
           <span class="btn-progress" id="zipProgress" hidden><i></i></span>
         </button>
-        <p class="note" id="saveNote">01.png ~ 09.png · PNG · 무손실 원본 크기</p>
+        <p class="note" id="saveNote">01.png ~ 09.png · PNG 무손실 · 용량이 큽니다(9컷 약 25MB)</p>
       </section>
 
       <!-- CTA -->
