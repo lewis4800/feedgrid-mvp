@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap.xml

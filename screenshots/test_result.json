@@ -1,0 +1,62 @@
+[
+ {
+  "ok": true,
+  "name": "통일성 점수 산출",
+  "detail": "73점"
+ },
+ {
+  "ok": true,
+  "name": "그리드 9칸 렌더",
+  "detail": "9/9"
+ },
+ {
+  "ok": true,
+  "name": "데모 팩 전환",
+  "detail": "딥다크 뷰티 데모 팩 · 73→73점"
+ },
+ {
+  "ok": true,
+  "name": "프리셋 적용(크림 베이지)",
+  "detail": "73→78점 / 78점 · 거의 다 왔어요. 아래 두 가지만 손보면 한 단계 올라갑니다."
+ },
+ {
+  "ok": true,
+  "name": "칸 순서 교체",
+  "detail": "9칸"
+ },
+ {
+  "ok": true,
+  "name": "4:5 비율 전환",
+  "detail": "1080 × 1350"
+ },
+ {
+  "ok": true,
+  "name": "타이포 오버레이 적용",
+  "detail": "9칸"
+ },
+ {
+  "ok": true,
+  "name": "ZIP 9컷 다운로드",
+  "detail": "9개 · 첫 장 1973KB · feedgrid_9cut_1080x1080_20261207.zip"
+ },
+ {
+  "ok": true,
+  "name": "콘솔 에러 없음",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "모바일 390px 가로 넘침 없음",
+  "detail": "scrollWidth 390 / client 390"
+ },
+ {
+  "ok": true,
+  "name": "모바일 점수 표시",
+  "detail": "73"
+ },
+ {
+  "ok": true,
+  "name": "모바일 JS 에러 없음",
+  "detail": ""
+ }
+]
