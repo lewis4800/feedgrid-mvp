@@ -1092,6 +1092,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 20px; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
@@ -1148,7 +1149,7 @@
     .section-title span { font-size: 13px; color: var(--muted); font-weight: 500; }
     .section-note { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
 
-    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: thin; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px 0 14px; }
     .chip {
       white-space: nowrap; background: var(--surface); border: 1px solid var(--border); color: var(--muted);
       border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
@@ -1196,7 +1197,8 @@
       border-radius: 999px; padding: 2px 8px; vertical-align: middle; font-weight: 700;
     }
     .card-foot { display: flex; flex-direction: column; gap: 12px; }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #7c8aa3; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; color: #7c8aa3; align-items: center; }
+    .meta .also::before { content: "·"; margin-right: 6px; color: #4b5563; }
     .meta .market { color: var(--text); font-weight: 600; }
     .card .btn { width: 100%; }
 
