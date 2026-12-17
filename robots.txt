@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# KoraKit Lab product hub
+Allow: /kits.html
+Allow: /assets/
+
 Sitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap.xml
