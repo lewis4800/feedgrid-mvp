@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Restaurant Food Cost Calculator 2026 — Recipe Yield, Food Cost % &amp; Menu Engineering | KoraKit Lab</title>
+<meta name="description" content="Free 2026 restaurant food cost calculator: pack cost, yield % and portion → EP cost per gram, plate cost and food cost %, the four-quadrant menu engineering matrix (Star, Plowhorse, Puzzle, Dog), price for a 30% target and the daily break-even. No signup." />
+<meta name="keywords" content="restaurant food cost calculator, food cost percentage calculator, recipe yield calculator, menu engineering matrix, plate cost calculator, menu pricing calculator, EP cost, daily break-even restaurant" />
+<meta name="author" content="KoraKit Lab" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#F7F3E9" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/restaurant-food-cost-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Restaurant Food Cost &amp; Menu Engineering Calculator 2026 — free, no signup" />
+<meta property="og:description" content="A $3.78 hummus plate at $10.00 is 37.8%. Enter one plate: EP cost from yield, food cost %, the price for a 30% target and the quadrant that tells you what to do about it." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/restaurant-food-cost-calculator.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Restaurant Food Cost Calculator 2026 — free" />
+<meta name="twitter:description" content="Pack cost, yield %, portion → EP cost per gram → plate cost → food cost % → Star, Plowhorse, Puzzle or Dog → price at a 30% target → daily break-even." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KoraKit Restaurant Food Cost & Menu Engineering Calculator (2026)",
+  "url": "https://lewis4800.github.io/feedgrid-mvp/restaurant-food-cost-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free 2026 restaurant food cost calculator: pack cost, pack size, yield % and portion → EP cost per gram and plate cost → food cost % → the four-quadrant menu engineering matrix (Star, Plowhorse, Puzzle, Dog) → price to hit a target food cost % → daily break-even and margin of safety. Runs entirely in the browser.",
+  "featureList": [
+    "Yield-aware EP cost per gram from pack cost, pack size and yield %",
+    "Plate cost and food cost % on any menu price",
+    "Four-quadrant menu engineering matrix: Star, Plowhorse, Puzzle, Dog",
+    "Popularity index (70% rule) and contribution margin vs the menu average",
+    "Price to hit a target food cost % and the cost to hit it at today's price",
+    "Daily break-even and margin of safety",
+    "Works offline after load, no signup, no data sent"
+  ],
+  "publisher": { "@type": "Organization", "name": "KoraKit Lab", "url": "https://lewis4800.github.io/feedgrid-mvp/kits.html" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do you calculate food cost percentage?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Food cost % = plate cost ÷ menu price. Plate cost is built on edible-portion (EP) cost, not invoice cost: EP cost per gram = pack cost ÷ pack size ÷ yield %, then × the portion in grams. A $11.34 pack of 1 kg at 75% yield costs $0.0151 per edible gram; a 250 g portion is $3.78, which is 37.8% of a $10.00 menu price." } },
+    { "@type": "Question", "name": "What is yield % and why does it change the plate cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yield % is edible portion weight ÷ as-purchased weight. If you pay for 1 kg and 250 g is trim, waste or water loss, yield is 75% and every edible gram costs 1 ÷ 0.75 = 33% more than the invoice suggests. Bacon at a 40% cook yield triples its cost per edible gram." } },
+    { "@type": "Question", "name": "What is the 70% rule in menu engineering?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Popularity index = (units sold of the item ÷ total units sold) × number of menu items. An item is popular when its index is at or above 0.70 (the 70% rule). Plot popularity against contribution margin (above or below the menu's weighted average) and you get four boxes: Star, Plowhorse, Puzzle and Dog." } },
+    { "@type": "Question", "name": "What should I do with a Dog or a Plowhorse on my menu?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A Plowhorse sells well but earns below the average contribution margin: raise its price or cut its plate cost toward the average. A Puzzle earns above the average but doesn't sell: move it up the menu, rename it, train the server to recommend it. A Dog is both unpopular and low margin: re-price it, re-cost it, or take it off the menu." } },
+    { "@type": "Question", "name": "How do you calculate a restaurant's daily break-even?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Daily break-even = monthly fixed costs ÷ (1 − variable cost %) ÷ open days per month. With $29,580 of fixed cost, a 42.77% variable cost and 26 open days that is $1,988 a day. Margin of safety = (average daily sales − daily break-even) ÷ average daily sales." } },
+    { "@type": "Question", "name": "Is this calculator affiliated with any restaurant software?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is an independent free tool from KoraKit Lab. Pack prices and yields are editable samples, not benchmarks or food-safety advice." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#F7F3E9; --ink:#17191C; --muted:#64625A; --faint:#96917F; --rule:#DBD3C0;
+    --panel:#EFE9D9; --panel2:#E5DECA; --accent:#A8452A; --accent2:#1F4E5A; --good:#1D5A43; --bad:#9E2F22;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .meta-row{display:flex;justify-content:space-between;gap:12px;padding:22px 0 10px;border-bottom:1px solid var(--rule);
+    font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .meta-row a{color:var(--accent2);text-decoration:none;letter-spacing:.12em}
+  .meta-row a:hover{text-decoration:underline}
+  .hero{padding:30px 0 6px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:760px;color:var(--muted);font-size:clamp(15px,1.7vw,18.5px);margin:0 0 8px}
+  .lede b{color:var(--ink)}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start;margin-top:26px}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px}
+  .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-weight:700}
+  .card h2.sub-h{margin-top:22px;padding-top:14px;border-top:1px dashed var(--rule)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .field .hint{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px}
+  .input-wrap{position:relative}
+  .input-wrap .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-family:var(--mono);font-size:14px}
+  input[type=number],select{width:100%;padding:10px 12px 10px 30px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:600;-moz-appearance:textfield;appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  select{padding-left:12px;font-family:var(--sans);font-weight:600;font-size:14px}
+  input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px;border-color:var(--accent2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .presets button{cursor:pointer;border:1px solid #C9BFa6;background:#FCFAF4;border-radius:999px;padding:6px 12px;font-family:var(--sans);
+    font-size:12.5px;font-weight:600;color:var(--muted)}
+  .presets button:hover{border-color:var(--accent2);color:var(--ink)}
+  details.adv{border-top:1px dashed var(--rule);padding-top:12px;margin-top:6px}
+  details.adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent2)}
+  details.adv .row2, details.adv .row3{margin-top:12px}
+
+  /* results */
+  .result{background:var(--ink);color:#F4EFE3;border-radius:14px;padding:24px;border:1px solid var(--ink)}
+  .result h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3C7;margin:0 0 12px;font-weight:700}
+  .result h2.mt{margin-top:22px;padding-top:16px;border-top:1px solid #2C3338}
+  .bignum{font-family:var(--mono);font-weight:700;font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-.02em}
+  .bignum.pos{color:#8FE3B0}.bignum.neg{color:#FF9A85}
+  .biglab{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#9AA6A8;margin-top:6px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stat{background:#1E2327;border:1px solid #2C3338;border-radius:10px;padding:12px 12px 10px}
+  .stat .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A979B;font-weight:700}
+  .stat .v{font-family:var(--mono);font-weight:700;font-size:22px;margin-top:4px}
+  .stat .v.acc{color:#E9C46A}
+  .stat .v.pos{color:#8FE3B0}.stat .v.neg{color:#FF9A85}
+  .stat .s{font-size:11px;color:#7F8C90;margin-top:2px}
+
+  /* inline next-step CTA — full spreadsheet OS */
+  .res-cta{margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:#F7F3E9;color:var(--ink);border:1px solid #E9C46A;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .res-cta .rc-k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+  .res-cta .rc-line{font-size:14px;line-height:1.45;color:var(--ink);margin:0 0 10px}
+  .res-cta .rc-line b{font-family:var(--mono);font-weight:700}
+  .res-cta .rc-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;padding:10px 14px;border-radius:8px}
+  .res-cta .rc-btn:hover{background:var(--ink)}
+  .res-cta .rc-more{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .res-cta .rc-more a{color:var(--accent2);font-weight:600}
+  @media (max-width:560px){ .res-cta{padding:12px} .res-cta .rc-btn{display:block;text-align:center} }
+
+  .stack{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 6px;background:#1E2327}
+  .stack span{display:block;height:100%}
+  .stack-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#A9B3B5}
+  .stack-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+
+  table.ledger{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  table.ledger td{padding:7px 0;border-bottom:1px solid #2A3135;vertical-align:top}
+  table.ledger td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.ledger tr.total td{border-bottom:none;border-top:1px solid #3A4348;font-weight:700;padding-top:10px}
+  table.ledger tr.total td.r{color:#8FE3B0}
+  table.ledger tr.neg td.r{color:#FF9A85}
+  table.ledger .sub{display:block;font-size:11px;color:#7F8C90;font-weight:400;margin-top:1px}
+
+  .callout{margin-top:16px;background:#1E2327;border-left:4px solid #E9C46A;border-radius:8px;padding:12px 14px}
+  .callout .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;font-weight:700}
+  .callout .n{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:2px}
+  .callout .s{font-size:12px;color:#A9B3B5;margin-top:2px}
+  .callout.teal{border-left-color:#7FD1C0}.callout.teal .t{color:#7FD1C0}
+  .callout.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .callout.two > div{min-width:0}
+  .quad .t{color:#E9C46A}
+  .quad .q{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.04em;margin-top:2px}
+  .quad .a{font-size:13px;color:#D8DEDC;margin-top:4px;line-height:1.45}
+  .warn{margin-top:12px;background:#3A2320;border-left:4px solid #E07A5F;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#F2C7BC}
+  .note-foot{font-size:11.5px;color:#7F8C90;margin-top:14px;line-height:1.5}
+
+  .ladder{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .ladder h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+  .ladder p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .ladder table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ladder th,.ladder td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+  .ladder th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .ladder td.r,.ladder th.r{text-align:right;font-family:var(--mono)}
+  .ladder tr.here td{font-weight:700}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
+  .cta{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .cta .num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .cta h3{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0}
+  .cta p{font-size:13.5px;color:var(--muted);margin:0}
+  .cta .btn{align-self:flex-start;margin-top:6px;display:inline-block;background:var(--ink);color:#F4EFE3;text-decoration:none;font-weight:700;
+    padding:10px 16px;border-radius:8px;font-size:14px}
+  .cta .btn:hover{background:var(--accent)}
+  .cta .url{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  section.faq{margin-top:34px}
+  section.faq h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+  details.qa{border-bottom:1px solid var(--rule);padding:12px 0}
+  details.qa summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details.qa p{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:820px}
+
+  footer{margin:48px 0 0;padding:20px 0 34px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+
+  @media (max-width:920px){
+    .calc{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .card,.result{padding:18px;border-radius:12px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .stat-row .stat:first-child{grid-column:1 / -1}
+    .row2,.row3{grid-template-columns:1fr}
+    .callout.two{grid-template-columns:1fr}
+    .stack{height:18px}
+    .meta-row{flex-wrap:wrap}
+    table.ledger{font-size:12.5px}
+  }
+  @media print{
+    body{background:#fff}
+    .cta-grid,.res-cta,.faq,footer,.presets,.meta-row{display:none}
+    .result{background:#fff;color:#000;border:1px solid #000}
+    .result h2,.bignum,.stat .v,.callout .n{color:#000}
+    .stat,.callout{background:#f3f3f3;border-color:#999;color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-row">
+    <span>KORAKIT LAB &middot; FREE TOOL &middot; N&deg;44 &middot; 2026</span>
+    <span><a href="./kits.html">All kits &rarr;</a></span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Restaurant 2026 &middot; Food cost &amp; menu engineering calculator</p>
+    <h1>The hummus plate costs $3.78 and sells for $10.<br /><em>That&rsquo;s 37.8%.</em></h1>
+    <p class="lede">Yield is where food cost hides: pay for 1 kg, use 750 g, and every edible gram costs 33% more than the invoice says.
+      Enter a pack, a yield and a portion &rarr; <b>EP cost per gram, plate cost, food cost %</b>, the <b>price for a 30% target</b>,
+      the four-quadrant <b>menu engineering matrix</b> and the <b>daily break-even</b>. It runs in your browser. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <main>
+    <div class="calc">
+      <!-- ============ INPUTS ============ -->
+      <form class="card" id="form" autocomplete="off" novalidate>
+        <h2>One plate</h2>
+
+        <div class="presets" role="group" aria-label="Example presets">
+          <button type="button" data-preset="hummus">Hummus plate (Dog)</button>
+          <button type="button" data-preset="burger">Smash burger (Star)</button>
+          <button type="button" data-preset="avotoast">Avocado toast (Plowhorse)</button>
+          <button type="button" data-preset="salmon">Salmon bagel (Puzzle)</button>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="price">Menu price</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="price" inputmode="decimal" min="0" step="0.01" value="10.00" />
+            </div>
+            <span class="hint">What the guest pays for this plate.</span>
+          </div>
+          <div class="field">
+            <label for="target">Target food cost %</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="target" inputmode="decimal" min="1" max="90" step="1" value="30" />
+            </div>
+            <span class="hint">Common café target: 28&ndash;32%.</span>
+          </div>
+        </div>
+
+        <div class="row3">
+          <div class="field">
+            <label for="packcost">Pack cost</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="packcost" inputmode="decimal" min="0" step="0.01" value="11.34" />
+            </div>
+            <span class="hint">What the invoice says.</span>
+          </div>
+          <div class="field">
+            <label for="packsize">Pack size (g)</label>
+            <div class="input-wrap"><span class="pre">g</span>
+              <input type="number" id="packsize" inputmode="decimal" min="0.01" step="0.1" value="1000" />
+            </div>
+            <span class="hint">As purchased, in grams.</span>
+          </div>
+          <div class="field">
+            <label for="yield">Yield %</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="yield" inputmode="decimal" min="1" max="100" step="1" value="75" />
+            </div>
+            <span class="hint">EP &divide; AP. Bacon ~40%.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="portion">Portion on the plate (g)</label>
+            <div class="input-wrap"><span class="pre">g</span>
+              <input type="number" id="portion" inputmode="decimal" min="0" step="0.1" value="250" />
+            </div>
+            <span class="hint">Edible grams of this ingredient.</span>
+          </div>
+          <div class="field">
+            <label for="other">Other cost per plate</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="other" inputmode="decimal" min="0" step="0.01" value="0" />
+            </div>
+            <span class="hint">Garnish, oil, to-go box, the rest of the recipe.</span>
+          </div>
+        </div>
+
+        <h2 class="sub-h">Menu engineering &mdash; this item on the menu</h2>
+
+        <div class="row2">
+          <div class="field">
+            <label for="units">Units sold this item / month</label>
+            <div class="input-wrap"><span class="pre">#</span>
+              <input type="number" id="units" inputmode="numeric" min="0" step="1" value="120" />
+            </div>
+            <span class="hint">From the till.</span>
+          </div>
+          <div class="field">
+            <label for="totalunits">Total units sold, all items / month</label>
+            <div class="input-wrap"><span class="pre">#</span>
+              <input type="number" id="totalunits" inputmode="numeric" min="1" step="1" value="3530" />
+            </div>
+            <span class="hint">The whole menu, same month.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="items">Number of menu items</label>
+            <div class="input-wrap"><span class="pre">#</span>
+              <input type="number" id="items" inputmode="numeric" min="1" step="1" value="12" />
+            </div>
+            <span class="hint">The 12 kitchen items in the matrix.</span>
+          </div>
+          <div class="field">
+            <label for="avgcm">Average contribution margin</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="avgcm" inputmode="decimal" min="0" step="0.01" value="9.44" />
+            </div>
+            <span class="hint">Weighted average CM across the menu.</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>Advanced &mdash; daily break-even</summary>
+          <div class="row2">
+            <div class="field">
+              <label for="fixed">Monthly fixed costs</label>
+              <div class="input-wrap"><span class="pre">$</span>
+                <input type="number" id="fixed" inputmode="decimal" min="0" step="1" value="29580" />
+              </div>
+              <span class="hint">Rent, salaries, insurance, subscriptions.</span>
+            </div>
+            <div class="field">
+              <label for="varpct">Variable cost % of sales</label>
+              <div class="input-wrap"><span class="pre">%</span>
+                <input type="number" id="varpct" inputmode="decimal" min="0" max="95" step="0.01" value="42.77" />
+              </div>
+              <span class="hint">Food + hourly labour + card fees.</span>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="opendays">Open days per month</label>
+              <div class="input-wrap"><span class="pre">#</span>
+                <input type="number" id="opendays" inputmode="numeric" min="1" step="1" value="26" />
+              </div>
+              <span class="hint">Days you actually trade.</span>
+            </div>
+            <div class="field">
+              <label for="dailysales">Average daily sales</label>
+              <div class="input-wrap"><span class="pre">$</span>
+                <input type="number" id="dailysales" inputmode="decimal" min="0" step="1" value="2195" />
+              </div>
+              <span class="hint">Monthly sales &divide; open days.</span>
+            </div>
+          </div>
+        </details>
+
+        <p class="hint" style="margin:14px 0 0;color:var(--faint);font-size:11.5px">
+          EP cost per gram = pack cost &divide; pack size &divide; yield &middot; plate cost = EP cost per gram &times; portion + other cost &middot;
+          food cost % = plate cost &divide; menu price &middot; popularity index = (units &divide; total units) &times; items, 0.70 is the 70% rule.
+        </p>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="result" id="result" aria-live="polite">
+        <h2>One plate, costed on the edible portion</h2>
+        <div id="foodBig" class="bignum neg">37.8%</div>
+        <div class="biglab" id="foodLab">food cost % on a $10.00 menu price &middot; 30.0% target</div>
+
+        <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
+          <div class="rc-k">N&deg;44 &middot; Restaurant Food Cost, Yield &amp; Menu Engineering OS &middot; $24.90</div>
+          <p class="rc-line">This plate costs <b id="rcCost">$3.78</b> at <b id="rcPct">37.8%</b> &mdash; the full OS costs 16 recipes from 57 ingredients on EP cost, builds the four-quadrant matrix from your own plate counts and finds the daily break-even: 7 tabs, 1,205 formulas.</p>
+          <a class="rc-btn" href="https://ko-fi.com/s/5c50e6c3ac" target="_blank" rel="noopener">Get Full Restaurant OS (Excel + Google Sheets)</a>
+          <p class="rc-more">Same kit on Etsy: <a href="https://www.etsy.com/listing/4643237222/restaurant-food-cost-spreadsheet-recipe" target="_blank" rel="noopener">Restaurant Food Cost Spreadsheet &mdash; $24.90</a></p>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="k">Plate cost</div>
+            <div class="v acc" id="rsCost">$3.78</div>
+            <div class="s" id="rsCostSub">EP cost &middot; 75% yield</div>
+          </div>
+          <div class="stat">
+            <div class="k">Gross margin / plate</div>
+            <div class="v pos" id="rsCm">$6.22</div>
+            <div class="s" id="rsCmSub">62.2% of the menu price</div>
+          </div>
+          <div class="stat">
+            <div class="k">Price for your target</div>
+            <div class="v" id="rsTargetPrice">$12.60</div>
+            <div class="s" id="rsTargetSub">30.0% food cost</div>
+          </div>
+        </div>
+
+        <div class="stack" id="stack" aria-hidden="true">
+          <span style="width:37.8%;background:#E07A5F"></span>
+          <span style="width:62.2%;background:#7FE3B0"></span>
+        </div>
+        <div class="stack-legend">
+          <span><i style="background:#E07A5F"></i>Plate cost <b id="lgCost">$3.78</b></span>
+          <span><i style="background:#7FE3B0"></i>Gross margin <b id="lgCm">$6.22</b></span>
+        </div>
+
+        <table class="ledger" aria-label="Plate cost build">
+          <tbody>
+            <tr><td>Pack cost<span class="sub">what the invoice says</span></td><td class="r" id="lPack">$11.34</td></tr>
+            <tr><td>AP cost per gram<span class="sub" id="lApSub">$11.34 &divide; 1,000 g</span></td><td class="r" id="lAp">$0.0113</td></tr>
+            <tr><td>EP cost per gram<span class="sub" id="lEpSub">$0.0113 &divide; 75% yield</span></td><td class="r" id="lEp">$0.0151</td></tr>
+            <tr><td>Portion on the plate<span class="sub" id="lPortSub">250 g &times; $0.0151</span></td><td class="r" id="lPortion">$3.78</td></tr>
+            <tr><td>Other cost per plate<span class="sub">garnish, oil, packaging, the rest of the recipe</span></td><td class="r" id="lOther">$0.00</td></tr>
+            <tr class="total"><td>Plate cost<span class="sub" id="lYieldNote">yield 75% &rarr; EP costs 33% more than AP</span></td><td class="r" id="lCost">$3.78</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="mt">One row of the menu engineering matrix</h2>
+        <table class="ledger" aria-label="Menu engineering">
+          <tbody>
+            <tr><td>Menu price</td><td class="r" id="mPrice">$10.00</td></tr>
+            <tr class="neg"><td>Plate cost</td><td class="r" id="mCost">−$3.78</td></tr>
+            <tr class="total"><td>Contribution margin<span class="sub" id="mCmSub">62.2% of the price</span></td><td class="r" id="mCm">$6.22</td></tr>
+            <tr><td>Units sold / month</td><td class="r" id="mUnits">120</td></tr>
+            <tr><td>Menu mix %<span class="sub" id="mMixSub">120 &divide; 3,530</span></td><td class="r" id="mMix">3.4%</td></tr>
+            <tr><td>Popularity index<span class="sub" id="mPiSub">3.4% &times; 12 items &middot; the 70% rule is 0.70</span></td><td class="r" id="mPi">0.41</td></tr>
+            <tr><td>CM vs menu average<span class="sub" id="mVsSub">average $9.44</span></td><td class="r" id="mVs">−$3.22</td></tr>
+            <tr class="total"><td>Class<span class="sub" id="mClassSub">popular? no &middot; margin? below average</span></td><td class="r" id="mClass">DOG</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout quad">
+          <div class="t">The move on the matrix</div>
+          <div class="q" id="quadCode">DOG</div>
+          <div class="a" id="quadAction">Low margin, low sales. Re-price it to $13.22 or re-cost it to $0.56, or take it off the menu.</div>
+        </div>
+
+        <div class="callout two" style="border-left-color:#7FD1C0">
+          <div>
+            <div class="t">Price for a 30.0% food cost</div>
+            <div class="n" id="recPrice">$12.60</div>
+            <div class="s" id="recSub">plate cost &divide; target %</div>
+          </div>
+          <div>
+            <div class="t">Cost to hit target at today&rsquo;s price</div>
+            <div class="n" id="costTarget">$3.00</div>
+            <div class="s" id="costTargetSub">price &times; target %</div>
+          </div>
+        </div>
+
+        <div class="callout two">
+          <div>
+            <div class="t">Contribution per month</div>
+            <div class="n" id="monthContrib">$746</div>
+            <div class="s" id="monthContribSub">2.2% of the menu&rsquo;s contribution</div>
+          </div>
+          <div>
+            <div class="t">Daily break-even</div>
+            <div class="n" id="dailyBe">$1,988</div>
+            <div class="s" id="dailyBeSub">margin of safety 9.4% &middot; avg day $2,195</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warn" hidden></div>
+
+        <p class="note-foot" id="noteFoot">
+          Pack prices and yields are editable samples &mdash; not benchmarks, accounting or food-safety advice. Yield % = EP (edible portion) weight &divide; AP weight;
+          the pack size and portion must be in the same unit (g or ml).
+        </p>
+      </section>
+    </div>
+
+    <section class="ladder" aria-label="Food cost at other menu prices">
+      <h3>Food cost % at five menu prices &mdash; same plate</h3>
+      <p>You can move the cost or move the price. Here is what this plate does to the food cost % if the price goes &plusmn;10% and &plusmn;20%.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Menu price</th><th class="r">Plate cost</th><th class="r">Food cost %</th><th class="r">Gross margin $</th><th class="r">Margin %</th></tr></thead>
+          <tbody id="priceBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Plate cost = EP cost per gram &times; portion + other cost. Target in the calculator: <span id="ladderTarget">30.0%</span>.</p>
+    </section>
+
+    <section class="cta-grid" aria-label="Next step">
+      <div class="cta">
+        <span class="num">N&deg;44 &middot; $24.90 &middot; Ko-fi</span>
+        <h3>Restaurant Food Cost, Yield &amp; Menu Engineering OS (2026)</h3>
+        <p>Seven-tab workbook + 14-page playbook: 57 ingredients with yield, 16 recipe ledgers on EP cost per gram, food cost % per plate, the four-quadrant menu matrix, a daily P&amp;L and the daily break-even. Excel &amp; Google Sheets, no macros.</p>
+        <a class="btn" href="https://ko-fi.com/s/5c50e6c3ac" target="_blank" rel="noopener">Get the workbook &mdash; $24.90</a>
+        <span class="url">ko-fi.com/s/5c50e6c3ac</span>
+      </div>
+      <div class="cta">
+        <span class="num">N&deg;40 &middot; $19.90 &middot; Ko-fi</span>
+        <h3>Seller Bookkeeping, P&amp;L &amp; Tax-Ready Expense OS (2026)</h3>
+        <p>Monthly P&amp;L, Schedule C expense map, inventory rollforward and a 30% tax reserve &mdash; the back office that sits behind the menu numbers.</p>
+        <a class="btn" href="https://ko-fi.com/s/b3478fd7da" target="_blank" rel="noopener">Get the bookkeeping OS &mdash; $19.90</a>
+        <span class="url">ko-fi.com/s/b3478fd7da</span>
+      </div>
+      <div class="cta">
+        <span class="num">All kits</span>
+        <h3>KoraKit Lab &mdash; every kit in one place</h3>
+        <p>Restaurant and import OS kits, Etsy &amp; Airbnb profit spreadsheets, Chrome extensions, creator hook vaults and life-admin kits. $12&ndash;$29, instant download.</p>
+        <a class="btn" href="./kits.html">Browse the hub &rarr;</a>
+        <span class="url">lewis4800.github.io/feedgrid-mvp/kits.html</span>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions owners ask before they re-price</h2>
+      <details class="qa"><summary>How do you calculate food cost percentage?</summary>
+        <p>Food cost % = plate cost &divide; menu price. Plate cost is built on edible-portion (EP) cost, not invoice cost: EP cost per gram = pack cost &divide; pack size &divide; yield %, &times; the portion in grams. The sample here: $11.34 &divide; 1,000 g &divide; 75% = $0.0151 per edible gram; a 250 g portion is $3.78 &mdash; 37.8% of $10.00.</p></details>
+      <details class="qa"><summary>What is yield % and why does it change the plate cost?</summary>
+        <p>Yield % is edible portion weight &divide; as-purchased weight. If you buy 1 kg and 250 g is trim, waste or water loss, yield is 75% and every edible gram costs 1 &divide; 0.75 = 33% more than the invoice suggests. Bacon at a 40% cook yield triples its cost per edible gram.</p></details>
+      <details class="qa"><summary>What is the 70% rule in menu engineering?</summary>
+        <p>Popularity index = (units sold of the item &divide; total units sold) &times; number of menu items. An item is popular when its index is 0.70 or more. Plot that against contribution margin (above or below the menu&rsquo;s weighted average) and you get four boxes: Star, Plowhorse, Puzzle and Dog.</p></details>
+      <details class="qa"><summary>What do I do with a Dog or a Plowhorse?</summary>
+        <p>A <b>Plowhorse</b> sells well but earns below the average contribution margin: raise its price or cut its plate cost toward the average. A <b>Puzzle</b> earns above average but doesn&rsquo;t sell: move it up the menu, rename it, have the server recommend it. A <b>Dog</b> is both unpopular and low margin: re-price it, re-cost it, or take it off the menu.</p></details>
+      <details class="qa"><summary>How do I calculate the daily break-even?</summary>
+        <p>Daily break-even = monthly fixed costs &divide; (1 &minus; variable cost %) &divide; open days. With $29,580 fixed, a 42.77% variable cost and 26 open days that is $1,988 a day. Margin of safety = (average daily sales &minus; daily break-even) &divide; average daily sales.</p></details>
+      <details class="qa"><summary>Does this include labour or rent?</summary>
+        <p>The plate cost is food cost only. Labour, rent and other fixed costs come in through the daily break-even block in Advanced. For a full P&amp;L, see <a href="./kits.html">N&deg;40 Seller Bookkeeping OS</a>; for the SaaS side of a business, the <a href="./saas-unit-economics-runway-calculator.html">SaaS runway calculator</a>.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 KoraKit Lab &middot; Free tool &middot; Built by An Man &middot; <a href="mailto:polo4800@gmail.com">polo4800@gmail.com</a></span>
+    <span><a href="./kits.html">All kits</a> &middot; <a href="./etsy-fee-calculator.html">Etsy fee</a> &middot; <a href="./1099-tax-calculator.html">1099 tax</a> &middot; <a href="./airbnb-cohost-calculator.html">Airbnb co-host</a> &middot; <a href="./homebuyer-cash-to-close-calculator.html">Homebuyer cash-to-close</a> &middot; <a href="./import-tariff-landed-cost-calculator.html">Import landed cost</a> &middot; <a href="./restaurant-food-cost-calculator.html">Restaurant food cost</a> &middot; <a href="./saas-unit-economics-runway-calculator.html">SaaS runway</a> &middot; <a href="./privacy.html">Privacy</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function num(el, fallback) {
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : fallback;
+  }
+  function max0(v) { return Math.max(0, isFinite(v) ? v : 0); }
+
+  function money(v) {
+    var neg = v < 0;
+    var a = Math.round((Math.abs(v) + 1e-9) * 100) / 100;
+    var s = a.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "−$" : "$") + s;
+  }
+  function pct(v, d) { return (v * 100).toFixed(d === undefined ? 1 : d) + "%"; }
+  function int(v) { return Math.round(v).toLocaleString("en-US"); }
+  function whole(v) {
+    var neg = v < 0;
+    var s = Math.round(Math.abs(v) + 1e-9).toLocaleString("en-US");
+    return (neg ? "−$" : "$") + s;
+  }
+
+  /* Pure calculation. All inputs are plain numbers in USD / 0..1 rates. */
+  function calculatePlate(inp) {
+    var price = max0(inp.price);
+    var packCost = max0(inp.packCost);
+    var packSize = Math.max(1e-9, max0(inp.packSize));
+    var yieldPct = Math.min(1, Math.max(0.0001, max0(inp.yieldPct)));
+    var portion = max0(inp.portion);
+    var other = max0(inp.other);
+    var target = Math.min(0.9, Math.max(0.01, max0(inp.target)));
+
+    var apPerGram = packCost / packSize;
+    var epPerGram = apPerGram / yieldPct;
+    var plateCost = epPerGram * portion + other;
+    var foodCostPct = price > 0 ? plateCost / price : 0;
+    var cm = price - plateCost;
+    var cmPct = price > 0 ? cm / price : 0;
+    var priceAtTarget = plateCost / target;
+    var costAtPrice = price * target;
+
+    var units = max0(inp.units);
+    var totalUnits = Math.max(1, max0(inp.totalUnits));
+    var items = Math.max(1, max0(inp.items));
+    var avgCm = max0(inp.avgCm);
+
+    var mix = units / totalUnits;
+    var popIndex = mix * items;
+    var popular = popIndex >= 0.70;
+    var highMargin = cm >= avgCm;
+    var cls = popular ? (highMargin ? "STAR" : "PLOWHORSE") : (highMargin ? "PUZZLE" : "DOG");
+
+    var unitsFor70 = 0.70 * totalUnits / items;
+    var cmGap = cm - avgCm;
+
+    var contributionMonth = cm * units;
+    var menuContribution = avgCm * totalUnits;
+
+    var fixed = max0(inp.fixed);
+    var varPct = Math.min(0.95, max0(inp.varPct));
+    var openDays = Math.max(1, max0(inp.openDays));
+    var avgDaily = max0(inp.avgDaily);
+    var dailyBE = fixed / (1 - varPct) / openDays;
+    var mos = avgDaily > 0 ? (avgDaily - dailyBE) / avgDaily : 0;
+
+    return {
+      price: price, packCost: packCost, packSize: packSize, yieldPct: yieldPct, portion: portion, other: other,
+      apPerGram: apPerGram, epPerGram: epPerGram, plateCost: plateCost,
+      foodCostPct: foodCostPct, cm: cm, cmPct: cmPct, target: target,
+      priceAtTarget: priceAtTarget, costAtPrice: costAtPrice,
+      units: units, totalUnits: totalUnits, items: items, avgCm: avgCm,
+      mix: mix, popIndex: popIndex, popular: popular, highMargin: highMargin, cls: cls,
+      unitsFor70: unitsFor70, cmGap: cmGap,
+      contributionMonth: contributionMonth, menuContribution: menuContribution,
+      contributionShare: menuContribution > 0 ? contributionMonth / menuContribution : 0,
+      fixed: fixed, varPct: varPct, openDays: openDays, avgDaily: avgDaily,
+      dailyBE: dailyBE, mos: mos
+    };
+  }
+
+  function read() {
+    var d = function (id, fb) { return Math.max(0, num($(id), fb)); };
+    return {
+      price: d("price", 0), target: num($("target"), 30) / 100,
+      packCost: d("packcost", 0), packSize: d("packsize", 1), yieldPct: num($("yield"), 100) / 100,
+      portion: d("portion", 0), other: d("other", 0),
+      units: d("units", 0), totalUnits: Math.max(1, d("totalunits", 1)), items: Math.max(1, d("items", 1)),
+      avgCm: d("avgcm", 0),
+      fixed: d("fixed", 0), varPct: num($("varpct"), 0) / 100, openDays: Math.max(1, d("opendays", 1)),
+      avgDaily: d("dailysales", 0)
+    };
+  }
+
+  function actionText(r) {
+    var Q = "'";
+    if (r.cls === "STAR") {
+      return "Popular and profitable. Keep the plate: hold the portion, put it where the eye lands, and don" + Q + "t let the cost creep past the target.";
+    }
+    if (r.cls === "PLOWHORSE") {
+      var newPrice = r.price + Math.max(0, r.avgCm - r.cm);
+      var newCost = Math.max(0, r.plateCost - Math.max(0, r.avgCm - r.cm));
+      return "Sells well, earns below the average. Raise the price to " + money(newPrice) + " or cut the plate cost to " + money(newCost) + " to reach the " + money(r.avgCm) + " average contribution margin.";
+    }
+    if (r.cls === "PUZZLE") {
+      var need = Math.max(0, Math.ceil(r.unitsFor70 - r.units));
+      return "Profitable, not popular. Sell it: move it up the menu, rename it, have the server recommend it — it needs " + int(need) + " more plates a month to reach the 0.70 popularity line.";
+    }
+    var priceDog = r.price + Math.max(0, r.avgCm - r.cm);
+    var costDog = Math.max(0, r.plateCost - Math.max(0, r.avgCm - r.cm));
+    return "Low margin, low sales. Re-price it to " + money(priceDog) + " or re-cost it to " + money(costDog) + ", or take it off the menu.";
+  }
+
+  function priceRow(price, r, isHere) {
+    var fcp = price > 0 ? r.plateCost / price : 0;
+    var cm = price - r.plateCost;
+    return "<tr" + (isHere ? ' class="here"' : "") + ">" +
+      "<td>" + money(price) + (isHere ? " (today)" : "") + "</td>" +
+      "<td class=\"r\">" + money(r.plateCost) + "</td>" +
+      "<td class=\"r\">" + pct(fcp) + "</td>" +
+      "<td class=\"r\">" + money(cm) + "</td>" +
+      "<td class=\"r\">" + pct(price > 0 ? cm / price : 0) + "</td></tr>";
+  }
+
+  function render() {
+    var inp = read();
+    var r = calculatePlate(inp);
+
+    var over = r.foodCostPct > r.target;
+    $("foodBig").textContent = pct(r.foodCostPct);
+    $("foodBig").className = "bignum " + (over ? "neg" : "pos");
+    $("foodLab").textContent = "food cost % on a " + money(r.price) + " menu price · " + pct(r.target) + " target";
+    $("rcCost").textContent = money(r.plateCost);
+    $("rcPct").textContent = pct(r.foodCostPct);
+
+    $("rsCost").textContent = money(r.plateCost);
+    $("rsCostSub").textContent = "EP cost · " + pct(r.yieldPct) + " yield";
+    $("rsCm").textContent = money(r.cm);
+    $("rsCm").className = "v " + (r.cm >= 0 ? "pos" : "neg");
+    $("rsCmSub").textContent = pct(r.cmPct) + " of the menu price";
+    $("rsTargetPrice").textContent = money(r.priceAtTarget);
+    $("rsTargetSub").textContent = pct(r.target) + " food cost";
+
+    // stacked bar of menu price: cost vs margin
+    var wCost = Math.max(0, Math.min(100, r.foodCostPct * 100));
+    var wCm = Math.max(0, 100 - wCost);
+    var st = $("stack");
+    st.children[0].style.width = wCost.toFixed(2) + "%";
+    st.children[1].style.width = wCm.toFixed(2) + "%";
+    $("lgCost").textContent = money(r.plateCost);
+    $("lgCm").textContent = money(r.cm);
+
+    // plate ledger
+    $("lPack").textContent = money(r.packCost);
+    $("lApSub").textContent = money(r.packCost) + " ÷ " + int(r.packSize) + " g";
+    $("lAp").textContent = "$" + r.apPerGram.toFixed(4);
+    $("lEpSub").textContent = "$" + r.apPerGram.toFixed(4) + " ÷ " + pct(r.yieldPct) + " yield";
+    $("lEp").textContent = "$" + r.epPerGram.toFixed(4);
+    $("lPortSub").textContent = int(r.portion) + " g × $" + r.epPerGram.toFixed(4);
+    $("lPortion").textContent = money(r.epPerGram * r.portion);
+    $("lOther").textContent = money(r.other);
+    $("lCost").textContent = money(r.plateCost);
+    $("lYieldNote").textContent = "yield " + pct(r.yieldPct) + " → EP costs " + ((1 / r.yieldPct - 1) * 100).toFixed(0) + "% more than AP";
+
+    // menu engineering ledger
+    $("mPrice").textContent = money(r.price);
+    $("mCost").textContent = "−" + money(r.plateCost);
+    $("mCm").textContent = money(r.cm);
+    $("mCmSub").textContent = pct(r.cmPct) + " of the price";
+    $("mUnits").textContent = int(r.units);
+    $("mMix").textContent = pct(r.mix);
+    $("mMixSub").textContent = int(r.units) + " ÷ " + int(r.totalUnits);
+    $("mPi").textContent = r.popIndex.toFixed(2);
+    $("mPiSub").textContent = pct(r.mix) + " × " + int(r.items) + " items · the 70% rule is 0.70";
+    $("mVs").textContent = (r.cmGap >= 0 ? "+" : "−") + money(Math.abs(r.cmGap)).replace("$", "$");
+    $("mVsSub").textContent = "average " + money(r.avgCm);
+    $("mClass").textContent = r.cls;
+    $("mClass").style.color = r.cls === "STAR" ? "#8FE3B0" : (r.cls === "PUZZLE" ? "#E9C46A" : (r.cls === "PLOWHORSE" ? "#E9C46A" : "#FF9A85"));
+    $("mClassSub").textContent = "popular? " + (r.popular ? "yes" : "no") + " · margin? " + (r.highMargin ? "above average" : "below average");
+
+    $("quadCode").textContent = r.cls;
+    $("quadCode").style.color = r.cls === "STAR" ? "#8FE3B0" : (r.cls === "DOG" ? "#FF9A85" : "#E9C46A");
+    $("quadAction").textContent = actionText(r);
+
+    $("recPrice").textContent = money(r.priceAtTarget);
+    $("recSub").textContent = "plate cost ÷ " + pct(r.target) + " target";
+    $("costTarget").textContent = money(r.costAtPrice);
+    $("costTargetSub").textContent = "price × " + pct(r.target) + " target";
+
+    $("monthContrib").textContent = money(r.contributionMonth);
+    $("monthContribSub").textContent = pct(r.contributionShare) + " of the menu’s contribution";
+    $("dailyBe").textContent = whole(r.dailyBE);
+    $("dailyBeSub").textContent = "margin of safety " + pct(r.mos) + " · avg day " + money(r.avgDaily);
+
+    $("ladderTarget").textContent = pct(r.target);
+    var mults = [0.8, 0.9, 1.0, 1.1, 1.2];
+    $("priceBody").innerHTML = mults.map(function (m) {
+      return priceRow(r.price * m, r, m === 1.0);
+    }).join("");
+
+    var msgs = [];
+    if (over) msgs.push("Food cost is " + pct(r.foodCostPct) + " — above your " + pct(r.target) + " target. The price that hits it is " + money(r.priceAtTarget) + ", or cut the plate to " + money(r.costAtPrice) + ".");
+    if (r.cm < 0) msgs.push("At this price the plate loses " + money(Math.abs(r.cm)) + " before labour and rent.");
+    if (r.popIndex < 0.70) msgs.push("Popularity index " + r.popIndex.toFixed(2) + " is below the 0.70 line — this item sells less than its fair share of the menu.");
+    if (r.cmGap < 0) msgs.push("Contribution margin is " + money(Math.abs(r.cmGap)) + " below the menu average of " + money(r.avgCm) + ".");
+    if (r.mos < 0.05) msgs.push("Margin of safety is " + pct(r.mos) + " — a small slip in food cost or a rent rise wipes out the profit.");
+    var w = $("warn");
+    if (msgs.length) { w.hidden = false; w.textContent = msgs.join(" "); } else { w.hidden = true; w.textContent = ""; }
+  }
+
+  // Presets — four dishes from the N°44 workbook (The Copper Whisk sample)
+  var PRESETS = {
+    hummus: { price: 10.00, target: 30, packcost: 11.34, packsize: 1000, yield: 75, portion: 250, other: 0,
+              units: 120, totalunits: 3530, items: 12, avgcm: 9.44, fixed: 29580, varpct: 42.77, opendays: 26, dailysales: 2195 },
+    burger: { price: 15.00, target: 30, packcost: 16.28, packsize: 1000, yield: 80, portion: 200, other: 0,
+              units: 470, totalunits: 3530, items: 12, avgcm: 9.44, fixed: 29580, varpct: 42.77, opendays: 26, dailysales: 2195 },
+    avotoast: { price: 12.00, target: 30, packcost: 10.83, packsize: 1000, yield: 75, portion: 250, other: 0,
+                units: 410, totalunits: 3530, items: 12, avgcm: 9.44, fixed: 29580, varpct: 42.77, opendays: 26, dailysales: 2195 },
+    salmon: { price: 15.00, target: 30, packcost: 15.03, packsize: 1000, yield: 60, portion: 200, other: 0,
+              units: 130, totalunits: 3530, items: 12, avgcm: 9.44, fixed: 29580, varpct: 42.77, opendays: 26, dailysales: 2195 }
+  };
+
+  document.querySelectorAll(".presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")];
+      if (!p) return;
+      Object.keys(p).forEach(function (k) {
+        var el = $(k);
+        if (el) el.value = p[k];
+      });
+      render();
+    });
+  });
+
+  var ids = ["price", "target", "packcost", "packsize", "yield", "portion", "other", "units", "totalunits",
+             "items", "avgcm", "fixed", "varpct", "opendays", "dailysales"];
+  ids.forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+
+  // Expose for testing (no effect on the page)
+  window.KoraKitRestaurant = { calculatePlate: calculatePlate };
+})();
+</script>
+</body>
+</html>
