@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Airbnb Co-Host Fee Calculator 2026 — 15.5% Single Fee &amp; Payout | KoraKit Lab</title>
+<meta name="description" content="Free 2026 Airbnb co-host payout calculator: nightly rate, occupancy, cleaning fee, Airbnb's 15.5% single host fee, co-host % and turnover cost → monthly gross booking revenue, platform fee, co-host earnings and owner net. No signup." />
+<meta name="keywords" content="airbnb co-host calculator, airbnb 15.5% host fee, airbnb cohost fee calculator, airbnb single fee 2026, airbnb payout calculator, short term rental cohost fee, airbnb owner net calculator" />
+<meta name="author" content="KoraKit Lab" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#F7F3E9" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/airbnb-cohost-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Airbnb 2026 Single Fee &amp; Co-Host Payout Calculator — free, no signup" />
+<meta property="og:description" content="15.5% on the gross booking revenue comes out first. Then the co-host's percentage on top of that. Enter one listing: see the monthly gross, the platform fee, the co-host payout and what the owner actually keeps." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/airbnb-cohost-calculator.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Airbnb 2026 Single Fee &amp; Co-Host Payout Calculator — free" />
+<meta name="twitter:description" content="Nightly rate × occupancy + cleaning fees → 15.5% Airbnb fee → co-host % → turnover cost → owner net. The whole month, line by line." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KoraKit Airbnb 2026 Single Fee & Co-Host Payout Calculator",
+  "url": "https://lewis4800.github.io/feedgrid-mvp/airbnb-cohost-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free Airbnb co-host payout calculator on the 2026 host-only service fee: nightly rate, occupancy, cleaning fee, 15.5% Airbnb fee, co-host % and turnover cost → monthly gross booking revenue, platform fee, co-host earnings and owner net. Runs entirely in the browser.",
+  "featureList": [
+    "2026 Airbnb host-only single service fee (15.5%, editable)",
+    "Co-host fee on gross revenue, host payout or net before the co-host fee",
+    "Cleaning fees, average stay length and per-turnover cost",
+    "Owner net per month, per booked night, and break-even occupancy",
+    "Works offline after load, no signup, no data sent"
+  ],
+  "publisher": { "@type": "Organization", "name": "KoraKit Lab", "url": "https://lewis4800.github.io/feedgrid-mvp/kits.html" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is Airbnb's host fee in 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Airbnb's simplified host-only service fee is 15.5% of the booking subtotal (nightly rate plus cleaning fee) for most hosts outside Brazil and Mexico. The older split fee — a lower host fee plus a guest service fee shown at checkout — is still used in some markets. Either way the fee is calculated on the host's subtotal, not on the guest's total." } },
+    { "@type": "Question", "name": "Is the Airbnb fee charged on the cleaning fee?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The host service fee is calculated on the booking subtotal: nightly rate × nights plus the cleaning fee. A $95 cleaning fee adds about $14.73 to the platform fee at 15.5%. If the co-host fee is based on gross booking revenue, it applies to the cleaning fee too." } },
+    { "@type": "Question", "name": "What percentage do Airbnb co-hosts charge?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Most co-host fees fall between 10% and 25%, with 20% of gross booking revenue the common starting point. The percentage means nothing without its base: 20% of gross revenue, 20% of the host payout after Airbnb's fee, and 20% of net before the co-host fee are three very different dollars." } },
+    { "@type": "Question", "name": "Should the co-host fee be paid on gross or net revenue?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Gross revenue is the simplest to check: the owner can verify it against Airbnb's payout report and the co-host is paid on bookings they helped generate. Net-before-co-host rewards cost control but gives the co-host an incentive to delay expenses. Whichever you pick, write the base and the expense list into the agreement." } },
+    { "@type": "Question", "name": "Does this calculator include taxes, mortgage or utilities?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It includes the costs you type in: Airbnb's service fee, the co-host fee, per-turnover cost and one optional monthly other-costs line (utilities, software, supplies). Mortgage, property tax, insurance and income tax are not included — this is the co-host payout view, not a tax return." } },
+    { "@type": "Question", "name": "Is this calculator affiliated with Airbnb?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is an independent free tool from KoraKit Lab. The 15.5% host-only fee reflects Airbnb's published 2026 schedule for most markets; Brazil and Mexico use 16%, and some legacy listings still use the split fee. Every rate is editable in the calculator." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#F7F3E9; --ink:#17191C; --muted:#64625A; --faint:#96917F; --rule:#DBD3C0;
+    --panel:#EFE9D9; --panel2:#E5DECA; --accent:#A8452A; --accent2:#1F4E5A; --good:#1D5A43; --bad:#9E2F22;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .meta-row{display:flex;justify-content:space-between;gap:12px;padding:22px 0 10px;border-bottom:1px solid var(--rule);
+    font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .meta-row a{color:var(--accent2);text-decoration:none;letter-spacing:.12em}
+  .meta-row a:hover{text-decoration:underline}
+  .hero{padding:30px 0 6px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:780px;color:var(--muted);font-size:clamp(15px,1.7vw,18.5px);margin:0 0 8px}
+  .lede b{color:var(--ink)}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start;margin-top:26px}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px}
+  .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-weight:700}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .field .hint{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px}
+  .input-wrap{position:relative}
+  .input-wrap .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-family:var(--mono);font-size:14px}
+  input[type=number],select{width:100%;padding:10px 12px 10px 30px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:600;-moz-appearance:textfield;appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  select{padding-left:12px;font-family:var(--sans);font-weight:600;font-size:14px}
+  input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px;border-color:var(--accent2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .presets button{cursor:pointer;border:1px solid #C9BFa6;background:#FCFAF4;border-radius:999px;padding:6px 12px;font-family:var(--sans);
+    font-size:12.5px;font-weight:600;color:var(--muted)}
+  .presets button:hover{border-color:var(--accent2);color:var(--ink)}
+  details.adv{border-top:1px dashed var(--rule);padding-top:12px;margin-top:6px}
+  details.adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent2)}
+  details.adv .row2{margin-top:12px}
+
+  /* results */
+  .result{background:var(--ink);color:#F4EFE3;border-radius:14px;padding:24px;border:1px solid var(--ink)}
+  .result h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3C7;margin:0 0 12px;font-weight:700}
+  .bignum{font-family:var(--mono);font-weight:700;font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-.02em}
+  .bignum.pos{color:#8FE3B0}.bignum.neg{color:#FF9A85}
+  .biglab{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#9AA6A8;margin-top:6px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stat{background:#1E2327;border:1px solid #2C3338;border-radius:10px;padding:12px 12px 10px}
+  .stat .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A979B;font-weight:700}
+  .stat .v{font-family:var(--mono);font-weight:700;font-size:22px;margin-top:4px}
+  .stat .v.acc{color:#E9C46A}
+  .stat .s{font-size:11px;color:#7F8C90;margin-top:2px}
+
+  .stack{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 6px;background:#1E2327}
+  .stack span{display:block;height:100%}
+  .stack-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#A9B3B5}
+  .stack-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+
+  table.ledger{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  table.ledger td{padding:7px 0;border-bottom:1px solid #2A3135;vertical-align:top}
+  table.ledger td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.ledger tr.total td{border-bottom:none;border-top:1px solid #3A4348;font-weight:700;padding-top:10px}
+  table.ledger tr.total td.r{color:#8FE3B0}
+  table.ledger tr.neg td.r{color:#FF9A85}
+  table.ledger .sub{display:block;font-size:11px;color:#7F8C90;font-weight:400;margin-top:1px}
+
+  .callout{margin-top:16px;background:#1E2327;border-left:4px solid #E9C46A;border-radius:8px;padding:12px 14px}
+  .callout .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;font-weight:700}
+  .callout .n{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:2px}
+  .callout .s{font-size:12px;color:#A9B3B5;margin-top:2px}
+  .callout.teal{border-left-color:#7FD1C0}.callout.teal .t{color:#7FD1C0}
+  .warn{margin-top:12px;background:#3A2320;border-left:4px solid #E07A5F;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#F2C7BC}
+  .note-foot{font-size:11.5px;color:#7F8C90;margin-top:14px;line-height:1.5}
+
+  .ladder{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .ladder h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+  .ladder p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .ladder table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ladder th,.ladder td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+  .ladder th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .ladder td.r,.ladder th.r{text-align:right;font-family:var(--mono)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
+  .cta{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .cta .num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .cta h3{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0}
+  .cta p{font-size:13.5px;color:var(--muted);margin:0}
+  .cta .btn{align-self:flex-start;margin-top:6px;display:inline-block;background:var(--ink);color:#F4EFE3;text-decoration:none;font-weight:700;
+    padding:10px 16px;border-radius:8px;font-size:14px}
+  .cta .btn:hover{background:var(--accent)}
+  .cta .url{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+
+  section.faq{margin-top:34px}
+  section.faq h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+  details.qa{border-bottom:1px solid var(--rule);padding:12px 0}
+  details.qa summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details.qa p{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:820px}
+
+  footer{margin:48px 0 0;padding:20px 0 34px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+
+  @media (max-width:920px){
+    .calc{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .card,.result{padding:18px;border-radius:12px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .stat-row .stat:first-child{grid-column:1 / -1}
+    .row2{grid-template-columns:1fr}
+    .stack{height:18px}
+    .meta-row{flex-wrap:wrap}
+    table.ledger{font-size:12.5px}
+  }
+  @media print{
+    body{background:#fff}
+    .cta-grid,.faq,footer,.presets,.meta-row{display:none}
+    .result{background:#fff;color:#000;border:1px solid #000}
+    .result h2,.bignum,.stat .v,.callout .n{color:#000}
+    .stat,.callout{background:#f3f3f3;border-color:#999;color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-row">
+    <span>KORAKIT LAB &middot; FREE TOOL &middot; N&deg;03B &middot; 2026</span>
+    <span><a href="./kits.html">All 36 kits &rarr;</a></span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Airbnb 2026 &middot; 15.5% single fee &amp; co-host payout calculator</p>
+    <h1>15.5% of the gross.<br /><em>Then the co-host&rsquo;s cut.</em></h1>
+    <p class="lede">Airbnb&rsquo;s 2026 host-only service fee comes off the top &mdash; nightly rate <b>plus the cleaning fee</b>.
+      Then the co-host&rsquo;s percentage comes off the same month, on a base the contract has to name.
+      Enter one listing: see <b>monthly gross booking revenue</b>, the <b>platform fee</b>, what the <b>co-host earns</b>
+      and what the <b>owner actually keeps</b>. Everything runs in your browser. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <main>
+    <div class="calc">
+      <!-- ============ INPUTS ============ -->
+      <form class="card" id="form" autocomplete="off" novalidate>
+        <h2>One listing, one month</h2>
+
+        <div class="presets" role="group" aria-label="Example presets">
+          <button type="button" data-preset="cabin">Cabin $185 &middot; 70%</button>
+          <button type="button" data-preset="condo">City condo $120 &middot; 80%</button>
+          <button type="button" data-preset="beach">Beach house $320 &middot; 55%</button>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="rate">Nightly rate</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="rate" inputmode="decimal" min="0" step="1" value="185" />
+            </div>
+            <span class="hint">What the guest pays per night.</span>
+          </div>
+          <div class="field">
+            <label for="occ">Occupancy</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="occ" inputmode="decimal" min="0" max="100" step="1" value="70" />
+            </div>
+            <span class="hint">Booked nights &divide; 30-night month.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="clean">Cleaning fee per stay</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="clean" inputmode="decimal" min="0" step="1" value="95" />
+            </div>
+            <span class="hint">Guest pays it; Airbnb takes 15.5% of it too.</span>
+          </div>
+          <div class="field">
+            <label for="stay">Average stay length</label>
+            <div class="input-wrap"><span class="pre">N</span>
+              <input type="number" id="stay" inputmode="decimal" min="1" step="0.5" value="3" />
+            </div>
+            <span class="hint">Nights per booking &rarr; stays per month.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="abnb">Airbnb host service fee</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="abnb" inputmode="decimal" min="0" max="50" step="0.1" value="15.5" />
+            </div>
+            <span class="hint">2026 host-only fee: 15.5% (16% in Brazil &amp; Mexico).</span>
+          </div>
+          <div class="field">
+            <label for="cohost">Co-host fee</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="cohost" inputmode="decimal" min="0" max="100" step="1" value="20" />
+            </div>
+            <span class="hint">Charged on the base you pick below.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="base">Co-host fee base</label>
+          <select id="base">
+            <option value="gross">Gross booking revenue &mdash; 20% of everything the guest pays</option>
+            <option value="payout">Host payout after Airbnb&rsquo;s fee &mdash; 20% of what lands in the account</option>
+            <option value="net">Net before co-host fee &mdash; after turnover and other costs</option>
+          </select>
+          <span class="hint">&ldquo;20%&rdquo; is three different numbers. This is the one line that decides which.</span>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="turn">Turnover cost per stay</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="turn" inputmode="decimal" min="0" step="1" value="125" />
+            </div>
+            <span class="hint">Cleaner, linen, restock &mdash; what you actually pay.</span>
+          </div>
+          <div class="field">
+            <label for="other">Other monthly costs</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="other" inputmode="decimal" min="0" step="1" value="240" />
+            </div>
+            <span class="hint">Utilities, internet, software, supplies.</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>Advanced &mdash; nights in the month &amp; what the base excludes</summary>
+          <div class="row2">
+            <div class="field">
+              <label for="nights">Nights in the month</label>
+              <div class="input-wrap"><span class="pre">N</span>
+                <input type="number" id="nights" inputmode="decimal" min="1" max="31" step="1" value="30" />
+              </div>
+              <span class="hint">Use 30 for a working month, 31 for a full one.</span>
+            </div>
+            <div class="field">
+              <label for="minstay">Minimum nights per stay</label>
+              <div class="input-wrap"><span class="pre">N</span>
+                <input type="number" id="minstay" inputmode="decimal" min="1" step="1" value="1" />
+              </div>
+              <span class="hint">Stays are capped at booked nights &divide; this.</span>
+            </div>
+          </div>
+        </details>
+
+        <p class="hint" style="margin:14px 0 0;color:var(--faint);font-size:11.5px">
+          Airbnb 2026 host-only fee: 15.5% of the booking subtotal (nightly rate + cleaning fee), charged when the reservation is confirmed.
+          16% in Brazil and Mexico; some legacy listings still use the split fee.
+        </p>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="result" id="result" aria-live="polite">
+        <h2>The owner&rsquo;s month, line by line</h2>
+        <div id="netBig" class="bignum pos">$1,820</div>
+        <div class="biglab" id="netLab">owner net per month &middot; 40.0% of gross booking revenue</div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="k">Monthly gross revenue</div>
+            <div class="v acc" id="grossOut">$4,550</div>
+            <div class="s" id="grossSub">21.0 nights &times; $185 + 7.0 cleaning fees</div>
+          </div>
+          <div class="stat">
+            <div class="k">Airbnb fee (15.5%)</div>
+            <div class="v" id="abnbOut">$2,032</div>
+            <div class="s" id="abnbSub">15.5% of $4,550</div>
+          </div>
+          <div class="stat">
+            <div class="k">Co-host payout</div>
+            <div class="v" id="cohostOut">$2,622</div>
+            <div class="s" id="cohostSub">20% of gross booking revenue</div>
+          </div>
+        </div>
+
+        <div class="stack" id="stack" aria-hidden="true">
+          <span style="width:15.5%;background:#E07A5F"></span>
+          <span style="width:20%;background:#E9C46A"></span>
+          <span style="width:24.5%;background:#7FA8C9"></span>
+          <span style="width:40%;background:#7FE3B0"></span>
+        </div>
+        <div class="stack-legend">
+          <span><i style="background:#E07A5F"></i>Airbnb fee <b id="lgAbnb">$2,032</b></span>
+          <span><i style="background:#E9C46A"></i>Co-host <b id="lgCohost">$2,622</b></span>
+          <span><i style="background:#7FA8C9"></i>Turnover &amp; other <b id="lgCosts">$1,115</b></span>
+          <span><i style="background:#7FE3B0"></i>Owner keeps <b id="lgNet">$1,820</b></span>
+        </div>
+
+        <table class="ledger" aria-label="Monthly payout breakdown">
+          <tbody>
+            <tr><td>Nights booked<span class="sub" id="rNightsSub">21 of 30 nights &middot; 70% occupancy</span></td><td class="r" id="rNights">21.0</td></tr>
+            <tr><td>Stays<span class="sub" id="rStaysSub">21 nights &divide; 3-night average stay</span></td><td class="r" id="rStays">7.0</td></tr>
+            <tr><td>Nightly revenue<span class="sub" id="rNightRevSub">21.0 &times; $185</span></td><td class="r" id="rNightRev">$3,885</td></tr>
+            <tr><td>Cleaning fees collected<span class="sub" id="rCleanSub">7.0 stays &times; $95</span></td><td class="r" id="rCleanRev">$665</td></tr>
+            <tr class="total"><td>Gross booking revenue</td><td class="r" id="rGross">$4,550</td></tr>
+            <tr class="neg"><td>Airbnb host service fee<span class="sub" id="rAbnbSub">15.5% &times; $4,550</span></td><td class="r" id="rAbnb">−$705</td></tr>
+            <tr><td>Host payout<span class="sub">what Airbnb sends you</span></td><td class="r" id="rPayout">$3,845</td></tr>
+            <tr class="neg"><td>Co-host fee<span class="sub" id="rCohostSub">20% &times; gross booking revenue</span></td><td class="r" id="rCohost">−$910</td></tr>
+            <tr class="neg"><td>Turnover costs<span class="sub" id="rTurnSub">7.0 stays &times; $125</span></td><td class="r" id="rTurn">−$875</td></tr>
+            <tr class="neg"><td>Other monthly costs<span class="sub">utilities, software, supplies</span></td><td class="r" id="rOther">−$240</td></tr>
+            <tr class="total"><td>Owner net<span class="sub" id="rNetSub">after Airbnb, co-host and costs</span></td><td class="r" id="rNet">$1,820</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <div class="t">Owner net per booked night</div>
+          <div class="n" id="perNight">$87</div>
+          <div class="s" id="perNightSub">after every fee and cost, over 21 booked nights</div>
+        </div>
+        <div class="callout teal">
+          <div class="t">Break-even occupancy (owner net $0)</div>
+          <div class="n" id="beOcc">—</div>
+          <div class="s" id="beOccSub">below this occupancy the month loses money</div>
+        </div>
+        <div class="warn" id="warn" hidden></div>
+
+        <p class="note-foot" id="noteFoot">
+          2026 host-only fee schedule. Assumes one 30-night month. Cleaning fees are revenue and are charged the platform fee.
+          Not affiliated with Airbnb, Inc. This is a calculator, not tax or accounting advice.
+        </p>
+      </section>
+    </div>
+
+    <section class="ladder" aria-label="Occupancy ladder">
+      <h3>What occupancy does to the split</h3>
+      <p>Same listing, same rates &mdash; only the occupancy moves. The co-host is paid on the base you chose in the form; so is this table.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Occupancy</th><th class="r">Nights</th><th class="r">Gross revenue</th><th class="r">Airbnb fee</th><th class="r">Co-host fee</th><th class="r">Owner net</th></tr></thead>
+          <tbody id="ladderBody">
+            <tr><td>40%</td><td class="r">12.0</td><td class="r">$2,600</td><td class="r">$403</td><td class="r">$520</td><td class="r">$968</td></tr>
+            <tr><td>50%</td><td class="r">15.0</td><td class="r">$3,250</td><td class="r">$504</td><td class="r">$650</td><td class="r">$1,471</td></tr>
+            <tr><td>60%</td><td class="r">18.0</td><td class="r">$3,900</td><td class="r">$605</td><td class="r">$780</td><td class="r">$1,755</td></tr>
+            <tr><td>70%</td><td class="r">21.0</td><td class="r">$4,550</td><td class="r">$705</td><td class="r">$910</td><td class="r">$2,060</td></tr>
+            <tr><td>80%</td><td class="r">24.0</td><td class="r">$5,200</td><td class="r">$806</td><td class="r">$1,040</td><td class="r">$2,365</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Fees = 15.5% of gross booking revenue (nightly rate &times; nights + cleaning fee &times; stays) + co-host fee on the selected base + turnover cost &times; stays + other monthly costs. Other costs stay fixed; nights in the month = 30.</p>
+    </section>
+
+    <section class="cta-grid" aria-label="Next step">
+      <div class="cta">
+        <span class="num">N&deg;36 &middot; $24.90 &middot; Ko-fi</span>
+        <h3>Airbnb Co-Host Pitch, Fee &amp; Owner Report OS (2026)</h3>
+        <p>Six-tab workbook + 16-page playbook: five fee structures compared on one property, the fee base named in the agreement, the pitch built from the owner&rsquo;s own numbers, and the one-page owner report that renews the contract.</p>
+        <a class="btn" href="https://ko-fi.com/s/5cb2f6cd04" target="_blank" rel="noopener">Get the Co-Host OS &mdash; $24.90</a>
+        <span class="url">ko-fi.com/s/5cb2f6cd04</span>
+      </div>
+      <div class="cta">
+        <span class="num">N&deg;03B &middot; Ko-fi</span>
+        <h3>Airbnb Host Profit &amp; Turnaround Kit 2026 (1&ndash;5 Units)</h3>
+        <p>The host&rsquo;s own workbook: profit and break-even by unit, the 15.5% fee built into every night, cleaning margin per turnover, and a guest welcome book template.</p>
+        <a class="btn" href="https://ko-fi.com/s/6804ebd806" target="_blank" rel="noopener">Get the Airbnb Host Kit &rarr;</a>
+        <span class="url">ko-fi.com/s/6804ebd806</span>
+      </div>
+      <div class="cta">
+        <span class="num">All 36 kits</span>
+        <h3>KoraKit Lab &mdash; every kit in one place</h3>
+        <p>Etsy &amp; Airbnb profit spreadsheets, Chrome extensions, K-beauty guides, creator hook vaults and life-admin OS kits. $12&ndash;$29, instant download.</p>
+        <a class="btn" href="./kits.html">Browse the hub &rarr;</a>
+        <span class="url">lewis4800.github.io/feedgrid-mvp/kits.html</span>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions people ask before they split a booking</h2>
+      <details class="qa"><summary>What is Airbnb&rsquo;s host fee in 2026?</summary>
+        <p>Most hosts are on Airbnb&rsquo;s simplified host-only service fee: <b>15.5%</b> of the booking subtotal (nightly rate plus cleaning fee), charged when the reservation is confirmed. Brazil and Mexico are at 16%. Some legacy listings still use the split fee, where the host pays a smaller percentage and the guest sees a service fee added at checkout &mdash; the host-side fee is still calculated on the subtotal.</p></details>
+      <details class="qa"><summary>Is the Airbnb fee charged on the cleaning fee?</summary>
+        <p>Yes. The host service fee is calculated on the subtotal: nightly rate &times; nights plus the cleaning fee. A $95 cleaning fee adds about $14.73 to the platform fee at 15.5%, and if the co-host fee is based on gross revenue it applies to the cleaning fee too. That is why some hosts charge $0 cleaning and fold it into the nightly rate &mdash; the guest sees one number and the fee base is the same.</p></details>
+      <details class="qa"><summary>What percentage do Airbnb co-hosts charge?</summary>
+        <p>Most co-host fees sit between 10% and 25%, with 20% of gross booking revenue the common starting point. The percentage means nothing without its base: 20% of gross, 20% of the host payout after Airbnb&rsquo;s fee, and 20% of net before the co-host fee are three different amounts &mdash; on a $4,550 month, $910 vs $705 vs $587. Write both the percentage and the base into the agreement.</p></details>
+      <details class="qa"><summary>Which base is fairer: gross or net?</summary>
+        <p>Gross revenue is the easiest to verify &mdash; the owner can check it against Airbnb&rsquo;s payout report in seconds, and the co-host is paid for the bookings they generated. Net-before-co-host rewards cost control but gives the co-host an incentive to defer expenses. Pick one, say what costs come off before it, and keep the same base all year.</p></details>
+      <details class="qa"><summary>Should turnover cost come off before the co-host percentage?</summary>
+        <p>Not unless the base says so. With a gross-revenue base the cleaner, linen and restock are the owner&rsquo;s costs and are subtracted after the co-host is paid. With a net-before-co-host base they come off first. This calculator shows turnover and other costs as their own lines so you can see the difference.</p></details>
+      <details class="qa"><summary>Does this include mortgage, taxes or Airbnb taxes?</summary>
+        <p>No. It shows the co-host payout view: gross booking revenue, Airbnb&rsquo;s service fee, the co-host fee, turnover costs and one optional other-costs line. Mortgage, property tax, insurance, taxes collected on behalf of governments and income tax are separate. For a full P&amp;L and Schedule C view see the <a href="./etsy-fee-calculator.html">Etsy true profit calculator</a> or the KoraKit bookkeeping kit.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 KoraKit Lab &middot; Free tool &middot; Built by An Man &middot; <a href="mailto:polo4800@gmail.com">polo4800@gmail.com</a></span>
+    <span><a href="./kits.html">All kits</a> &middot; <a href="./etsy-fee-calculator.html">Etsy calculator</a> &middot; <a href="./1099-tax-calculator.html">1099 tax calculator</a> &middot; <a href="./homebuyer-cash-to-close-calculator.html">Homebuyer cash-to-close</a> &middot; <a href="./privacy.html">Privacy</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function num(el, fallback) {
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : fallback;
+  }
+
+  function money(v, cents) {
+    var neg = v < 0;
+    var a = Math.round((Math.abs(v) + 1e-9) * 100) / 100;
+    var s = cents ? a.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+                  : Math.round(a).toLocaleString("en-US");
+    return (neg ? "−$" : "$") + s;
+  }
+  function pct(v) { return (v * 100).toFixed(1) + "%"; }
+  function dec(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+
+  /* Pure calculation. Inputs: plain numbers, rates as 0..1 fractions.
+     Returns a full monthly ledger so it can be unit-tested in isolation. */
+  function calculateCohost(inp) {
+    var rate = Math.max(0, inp.rate);
+    var occ = Math.min(1, Math.max(0, inp.occ));
+    var nightsInMonth = Math.max(1, inp.nights || 30);
+    var clean = Math.max(0, inp.clean);
+    var stayLen = Math.max(1, inp.stayLen || 1);
+    var minStay = Math.max(1, inp.minStay || 1);
+    var abnbRate = Math.max(0, inp.abnbRate);
+    var cohostRate = Math.max(0, inp.cohostRate);
+    var turnover = Math.max(0, inp.turnover);
+    var other = Math.max(0, inp.other);
+    var base = inp.base || "gross";
+
+    var nights = nightsInMonth * occ;
+    var effStay = Math.max(stayLen, minStay);
+    var stays = nights / effStay;
+    var nightlyRev = nights * rate;
+    var cleaningRev = stays * clean;
+    var gross = nightlyRev + cleaningRev;
+    var abnbFee = gross * abnbRate;
+    var payout = gross - abnbFee;
+    var turnoverCost = stays * turnover;
+    var netBeforeCohost = payout - turnoverCost - other;
+
+    var feeBase;
+    if (base === "payout") feeBase = payout;
+    else if (base === "net") feeBase = Math.max(0, netBeforeCohost);
+    else feeBase = gross;
+
+    var cohostFee = feeBase * cohostRate;
+    var ownerNet = payout - cohostFee - turnoverCost - other;
+    var margin = gross > 0 ? ownerNet / gross : 0;
+
+    return {
+      rate: rate, occ: occ, nightsInMonth: nightsInMonth, clean: clean, stayLen: stayLen,
+      nights: nights, stays: stays, nightlyRev: nightlyRev, cleaningRev: cleaningRev,
+      gross: gross, abnbFee: abnbFee, payout: payout,
+      cohostRate: cohostRate, cohostBase: base, feeBase: feeBase, cohostFee: cohostFee,
+      turnoverCost: turnoverCost, other: other, netBeforeCohost: netBeforeCohost,
+      ownerNet: ownerNet, margin: margin,
+      perNight: nights > 0 ? ownerNet / nights : 0,
+      cohostShareOfPayout: payout > 0 ? cohostFee / payout : 0
+    };
+  }
+
+  /* Occupancy at which owner net = 0, solved by bisection (fees scale with
+     occupancy, other costs do not). Returns null if never break-even. */
+  function breakEvenOccupancy(inp) {
+    function f(o) {
+      return calculateCohost(Object.assign({}, inp, { occ: o })).ownerNet;
+    }
+    if (f(1) < 0) return null;
+    var lo = 0, hi = 1;
+    if (f(lo) >= 0) return 0;
+    for (var i = 0; i < 60; i++) {
+      var mid = (lo + hi) / 2;
+      if (f(mid) < 0) lo = mid; else hi = mid;
+    }
+    return hi;
+  }
+
+  function read() {
+    return {
+      rate: Math.max(0, num($("rate"), 0)),
+      occ: Math.min(100, Math.max(0, num($("occ"), 0))) / 100,
+      clean: Math.max(0, num($("clean"), 0)),
+      stayLen: Math.max(1, num($("stay"), 1)),
+      abnbRate: Math.min(50, Math.max(0, num($("abnb"), 15.5))) / 100,
+      cohostRate: Math.min(100, Math.max(0, num($("cohost"), 20))) / 100,
+      base: $("base").value,
+      turnover: Math.max(0, num($("turn"), 0)),
+      other: Math.max(0, num($("other"), 0)),
+      nights: Math.max(1, num($("nights"), 30)),
+      minStay: Math.max(1, num($("minstay"), 1))
+    };
+  }
+
+  function baseLabel(base) {
+    if (base === "payout") return "host payout";
+    if (base === "net") return "net before co-host fee";
+    return "gross booking revenue";
+  }
+
+  function render() {
+    var inp = read();
+    var r = calculateCohost(inp);
+
+    var netBig = $("netBig");
+    netBig.textContent = money(r.ownerNet);
+    netBig.className = "bignum " + (r.ownerNet >= 0 ? "pos" : "neg");
+    $("netLab").textContent = "owner net per month · " + pct(r.margin) + " of gross booking revenue";
+
+    $("grossOut").textContent = money(r.gross);
+    $("grossSub").textContent = dec(r.nights) + " nights × " + money(inp.rate) + " + " + dec(r.stays) + " cleaning fees";
+    $("abnbOut").textContent = money(r.abnbFee);
+    $("abnbSub").textContent = (inp.abnbRate * 100).toFixed(1).replace(/\.0$/, "") + "% of " + money(r.gross);
+    $("cohostOut").textContent = money(r.cohostFee);
+    $("cohostSub").textContent = (inp.cohostRate * 100).toFixed(0) + "% of " + baseLabel(inp.base);
+
+    // stacked bar relative to gross
+    var baseW = Math.max(r.gross, 1e-9);
+    var wAbnb = Math.max(0, Math.min(100, r.abnbFee / baseW * 100));
+    var wCohost = Math.max(0, Math.min(100 - wAbnb, r.cohostFee / baseW * 100));
+    var wCosts = Math.max(0, Math.min(100 - wAbnb - wCohost, (r.turnoverCost + r.other) / baseW * 100));
+    var wNet = Math.max(0, 100 - wAbnb - wCohost - wCosts);
+    if (r.ownerNet < 0) { wNet = 0; wCosts = Math.max(0, 100 - wAbnb - wCohost); }
+    var stack = $("stack");
+    stack.children[0].style.width = wAbnb.toFixed(2) + "%";
+    stack.children[1].style.width = wCohost.toFixed(2) + "%";
+    stack.children[2].style.width = wCosts.toFixed(2) + "%";
+    stack.children[3].style.width = wNet.toFixed(2) + "%";
+    $("lgAbnb").textContent = money(r.abnbFee);
+    $("lgCohost").textContent = money(r.cohostFee);
+    $("lgCosts").textContent = money(r.turnoverCost + r.other);
+    $("lgNet").textContent = money(r.ownerNet);
+
+    // ledger
+    $("rNightsSub").textContent = dec(r.nights) + " of " + dec(r.nightsInMonth) + " nights · " + pct(r.occ) + " occupancy";
+    $("rNights").textContent = dec(r.nights);
+    $("rStaysSub").textContent = dec(r.nights) + " nights ÷ " + dec(inp.stayLen) + "-night average stay";
+    $("rStays").textContent = dec(r.stays);
+    $("rNightRevSub").textContent = dec(r.nights) + " × " + money(inp.rate);
+    $("rNightRev").textContent = money(r.nightlyRev);
+    $("rCleanSub").textContent = dec(r.stays) + " stays × " + money(r.clean);
+    $("rCleanRev").textContent = money(r.cleaningRev);
+    $("rGross").textContent = money(r.gross);
+    $("rAbnbSub").textContent = (inp.abnbRate * 100).toFixed(1).replace(/\.0$/, "") + "% × " + money(r.gross);
+    $("rAbnb").textContent = "−" + money(r.abnbFee);
+    $("rPayout").textContent = money(r.payout);
+    $("rCohostSub").textContent = (inp.cohostRate * 100).toFixed(0) + "% × " + baseLabel(inp.base) + " (" + money(r.feeBase) + ")";
+    $("rCohost").textContent = "−" + money(r.cohostFee);
+    $("rTurnSub").textContent = dec(r.stays) + " stays × " + money(inp.turnover);
+    $("rTurn").textContent = "−" + money(r.turnoverCost);
+    $("rOther").textContent = "−" + money(r.other);
+    $("rNet").textContent = money(r.ownerNet);
+    $("rNetSub").textContent = "after Airbnb, co-host and costs · " + pct(r.margin) + " of gross";
+
+    // callouts
+    $("perNight").textContent = r.nights > 0 ? money(r.perNight) : "—";
+    $("perNightSub").textContent = "after every fee and cost, over " + dec(r.nights) + " booked nights";
+    var be = breakEvenOccupancy(inp);
+    if (be === null) {
+      $("beOcc").textContent = "—";
+      $("beOccSub").textContent = "at 100% occupancy the month still does not break even";
+    } else {
+      $("beOcc").textContent = pct(be);
+      $("beOccSub").textContent = be <= 0 ? "breaks even with zero nights — other costs are covered by fees alone"
+                                           : "below " + pct(be) + " occupancy the month loses money";
+    }
+
+    // ladder at 40..80%
+    var occs = [0.4, 0.5, 0.6, 0.7, 0.8];
+    var rows = occs.map(function (o) {
+      var x = calculateCohost(Object.assign({}, inp, { occ: o }));
+      return "<tr><td>" + Math.round(o * 100) + "%</td><td class=\"r\">" + dec(x.nights) + "</td><td class=\"r\">" +
+        money(x.gross) + "</td><td class=\"r\">" + money(x.abnbFee) + "</td><td class=\"r\">" +
+        money(x.cohostFee) + "</td><td class=\"r\">" + money(x.ownerNet) + "</td></tr>";
+    });
+    $("ladderBody").innerHTML = rows.join("");
+
+    // warnings
+    var w = $("warn");
+    var msgs = [];
+    if (r.ownerNet < 0) msgs.push("At this occupancy the month loses " + money(Math.abs(r.ownerNet)) + " for the owner.");
+    if (r.abnbFee + r.cohostFee > r.gross * 0.45 && r.gross > 0) msgs.push("Airbnb plus the co-host take " + pct((r.abnbFee + r.cohostFee) / r.gross) + " of gross revenue before any cost.");
+    if (r.cohostRate > 0 && r.cohostShareOfPayout > 0.35 && r.payout > 0) msgs.push("The co-host fee is " + pct(r.cohostShareOfPayout) + " of the host payout — check the base in the agreement.");
+    if (msgs.length) { w.hidden = false; w.textContent = msgs.join(" "); } else { w.hidden = true; w.textContent = ""; }
+  }
+
+  // Presets
+  var PRESETS = {
+    cabin: { rate: 185, occ: 70, clean: 95, stay: 3, abnb: 15.5, cohost: 20, base: "gross", turn: 125, other: 240, nights: 30, minstay: 1 },
+    condo: { rate: 120, occ: 80, clean: 65, stay: 2.5, abnb: 15.5, cohost: 20, base: "payout", turn: 85, other: 180, nights: 30, minstay: 1 },
+    beach: { rate: 320, occ: 55, clean: 180, stay: 5, abnb: 15.5, cohost: 20, base: "net", turn: 210, other: 420, nights: 30, minstay: 2 }
+  };
+  document.querySelectorAll(".presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")];
+      for (var k in p) { if ($(k)) $(k).value = p[k]; }
+      render();
+    });
+  });
+
+  ["rate", "occ", "clean", "stay", "abnb", "cohost", "base", "turn", "other", "nights", "minstay"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+
+  // Expose for testing (no effect on the page)
+  window.KoraKitAirbnb = { calculateCohost: calculateCohost, breakEvenOccupancy: breakEvenOccupancy };
+})();
+</script>
+</body>
+</html>
