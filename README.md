@@ -8,6 +8,20 @@
 - 개인정보: 업로드한 사진은 브라우저 메모리에서만 처리되고 어디에도 전송·저장되지 않습니다.
   (설정값과 계정명·바이오 문구만 `localStorage`에 저장)
 
+## Free tools — browser calculators (no signup)
+
+Four standalone HTML calculators, no build and no backend. Each one is a single file; nothing you type leaves the browser.
+
+| Calculator | What it does | Live |
+|---|---|---|
+| **Etsy fee calculator 2026** | Listing $0.20, 6.5% transaction on item + shipping, 3% + $0.25 processing, Offsite Ads 15%/12% ($100 cap) → true profit, effective fee %, and the price for a target margin | https://lewis4800.github.io/feedgrid-mvp/etsy-fee-calculator.html |
+| **1099 quarterly tax calculator 2026** | Federal income tax + self-employment tax, then the IRS safe-harbor amount (90% of this year vs 100%/110% of last year) and the four 1040-ES dates | https://lewis4800.github.io/feedgrid-mvp/1099-tax-calculator.html |
+| **Airbnb co-host fee calculator 2026** | Nightly rate × nights + cleaning fees → the 15.5% single host fee (16% BR/MX) → co-host % on three bases → turnover cost → owner net | https://lewis4800.github.io/feedgrid-mvp/airbnb-cohost-calculator.html |
+| **Homebuyer cash-to-close calculator 2026** | Down payment, closing costs, credits and earnest money → cash to close; P&I + tax + insurance + PMI; LTV and when PMI drops off | https://lewis4800.github.io/feedgrid-mvp/homebuyer-cash-to-close-calculator.html |
+
+Keywords: etsy-fee-calculator, 1099-tax-calculator, quarterly-estimated-tax, airbnb-calculator, co-host-fee, mortgage-calculator, cash-to-close, free-tools, spreadsheets, static-site, github-pages.
+All four are independent tools, not affiliated with Etsy, Airbnb, the IRS or any lender.
+
 ## 기능
 
 | 구분 | 내용 |
