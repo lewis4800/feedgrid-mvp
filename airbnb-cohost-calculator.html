@@ -131,6 +131,17 @@
   .stat .v.acc{color:#E9C46A}
   .stat .s{font-size:11px;color:#7F8C90;margin-top:2px}
 
+  /* inline next-step CTA — full spreadsheet OS */
+  .res-cta{margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:#F7F3E9;color:var(--ink);border:1px solid #E9C46A;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .res-cta .rc-k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+  .res-cta .rc-line{font-size:14px;line-height:1.45;color:var(--ink);margin:0 0 10px}
+  .res-cta .rc-line b{font-family:var(--mono);font-weight:700}
+  .res-cta .rc-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;padding:10px 14px;border-radius:8px}
+  .res-cta .rc-btn:hover{background:var(--ink)}
+  .res-cta .rc-more{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .res-cta .rc-more a{color:var(--accent2);font-weight:600}
+  @media (max-width:560px){ .res-cta{padding:12px} .res-cta .rc-btn{display:block;text-align:center} }
+
   .stack{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 6px;background:#1E2327}
   .stack span{display:block;height:100%}
   .stack-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:#A9B3B5}
@@ -195,7 +206,7 @@
   }
   @media print{
     body{background:#fff}
-    .cta-grid,.faq,footer,.presets,.meta-row{display:none}
+    .cta-grid,.res-cta,.faq,footer,.presets,.meta-row{display:none}
     .result{background:#fff;color:#000;border:1px solid #000}
     .result h2,.bignum,.stat .v,.callout .n{color:#000}
     .stat,.callout{background:#f3f3f3;border-color:#999;color:#000}
@@ -339,6 +350,13 @@
         <h2>The owner&rsquo;s month, line by line</h2>
         <div id="netBig" class="bignum pos">$1,820</div>
         <div class="biglab" id="netLab">owner net per month &middot; 40.0% of gross booking revenue</div>
+
+        <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
+          <div class="rc-k">N&deg;36 &middot; Airbnb Co-Host Pitch, Fee &amp; Owner Report OS &middot; $24.90</div>
+          <p class="rc-line">Your <b id="rcNet">$1,820</b> owner net is one month &mdash; the full OS compares five fee structures, writes the fee base into the agreement and builds the owner report that renews it.</p>
+          <a class="rc-btn" href="https://ko-fi.com/s/5cb2f6cd04" target="_blank" rel="noopener">Get Full Spreadsheet OS (Excel + Google Sheets)</a>
+          <p class="rc-more">Annual tax: <a href="https://ko-fi.com/s/3b7522ee9b" target="_blank" rel="noopener">Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS &mdash; $24.90</a></p>
+        </div>
 
         <div class="stat-row">
           <div class="stat">
@@ -584,6 +602,7 @@
     var netBig = $("netBig");
     netBig.textContent = money(r.ownerNet);
     netBig.className = "bignum " + (r.ownerNet >= 0 ? "pos" : "neg");
+    $("rcNet").textContent = money(r.ownerNet);
     $("netLab").textContent = "owner net per month · " + pct(r.margin) + " of gross booking revenue";
 
     $("grossOut").textContent = money(r.gross);
