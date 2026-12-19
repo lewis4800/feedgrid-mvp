@@ -291,11 +291,11 @@ def main():
             page.goto(base + "sitemap.xml", wait_until="domcontentloaded")
             body = page.inner_text("body")
             log("tiktok-shop-margin-calculator.html" in body, "sitemap.xml: 신규 URL 포함", "")
-            log(body.count("-calculator.html") >= 8, "sitemap.xml: 계산기 8종 URL", str(body.count("-calculator.html")))
+            log(body.count("-calculator.html") >= 10, "sitemap.xml: 계산기 10종 URL", str(body.count("-calculator.html")))
             page.goto(base + "kits.html", wait_until="domcontentloaded")
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 8 and any("tiktok-shop-margin-calculator.html" in h for h in hrefs),
-                "kits.html: 무료 계산기 카드 8개", str(len(hrefs)))
+            log(len(hrefs) == 10 and any("tiktok-shop-margin-calculator.html" in h for h in hrefs),
+                "kits.html: 무료 계산기 카드 10개", str(len(hrefs)))
 
             browser.close()
     finally:
