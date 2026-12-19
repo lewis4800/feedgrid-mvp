@@ -437,8 +437,8 @@ def main():
 
             # CTA placement and links
             rc_links = page.evaluate("Array.from(document.querySelectorAll('#resCta a')).map(a => a.getAttribute('href'))")
-            log(any("ko-fi.com/korakitlab" in h for h in rc_links) and any("kits.html#kit-55-finance" in h for h in rc_links),
-                "debt: 결과 직하 CTA (N°55 Ko-fi + hub anchor)", str(rc_links))
+            log(any("ko-fi.com/s/3afc6f9dbb" in h for h in rc_links) and any("kits.html#kit-55-finance" in h for h in rc_links),
+                "debt: 결과 직하 CTA (N°55 Ko-fi 실링크 + hub anchor)", str(rc_links))
             all_hrefs = page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.getAttribute('href') || '')")
             log(any("kits.html#kit-55-finance" in h for h in all_hrefs) and any("kits.html#kit-56-bookkeeping" in h for h in all_hrefs)
                 and any("small-business-quarterly-tax-calculator.html" in h for h in all_hrefs),
@@ -609,8 +609,8 @@ def main():
 
             # CTA placement and links
             rc_links = page.evaluate("Array.from(document.querySelectorAll('#resCta a')).map(a => a.getAttribute('href'))")
-            log(any("ko-fi.com/korakitlab" in h for h in rc_links) and any("kits.html#kit-56-bookkeeping" in h for h in rc_links),
-                "qtax: 결과 직하 CTA (N°56 Ko-fi + hub anchor)", str(rc_links))
+            log(any("ko-fi.com/s/2f98a63a18" in h for h in rc_links) and any("kits.html#kit-56-bookkeeping" in h for h in rc_links),
+                "qtax: 결과 직하 CTA (N°56 Ko-fi 실링크 + hub anchor)", str(rc_links))
             all_hrefs = page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.getAttribute('href') || '')")
             log(any("kits.html#kit-55-finance" in h for h in all_hrefs) and any("kits.html#kit-56-bookkeeping" in h for h in all_hrefs)
                 and any("debt-snowball-avalanche-fire-calculator.html" in h for h in all_hrefs),
@@ -668,10 +668,10 @@ def main():
                 return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
             c56 = page.evaluate("""() => { const c = document.querySelector('#kit-56-bookkeeping');
                 return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
-            log(c55 is not None and c55["price"] == "$15.90" and "ko-fi.com/korakitlab" in (c55["href"] or ""),
-                "kits.html: kit-55-finance 카드 $15.90", str(c55))
-            log(c56 is not None and c56["price"] == "$17.90" and "ko-fi.com/korakitlab" in (c56["href"] or ""),
-                "kits.html: kit-56-bookkeeping 카드 $17.90", str(c56))
+            log(c55 is not None and c55["price"] == "$15.90" and "etsy.com/listing/4644030847" in (c55["href"] or ""),
+                "kits.html: kit-55-finance 카드 $15.90 (실 Etsy 링크)", str(c55))
+            log(c56 is not None and c56["price"] == "$17.90" and "etsy.com/listing/4644025326" in (c56["href"] or ""),
+                "kits.html: kit-56-bookkeeping 카드 $17.90 (실 Etsy 링크)", str(c56))
             count_txt = page.inner_text("#count")
             ncards = page.evaluate("document.querySelectorAll('#products article.card').length")
             log(ncards == 57 and count_txt.startswith("57"), "kits.html: 카드 57개 · count 57", f"{ncards} / {count_txt}")
