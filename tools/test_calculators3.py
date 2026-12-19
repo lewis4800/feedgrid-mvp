@@ -239,9 +239,9 @@ def main():
             log(any("4643246721" in h for h in hrefs), "import: Etsy N°43 링크", "")
             log(any("import-tariff-landed-cost-calculator.html" in h for h in hrefs), "import: 푸터 자체 교차링크", "")
             rc_links = page.evaluate("Array.from(document.querySelectorAll('#resCta a')).map(a => a.href)")
-            log(len(rc_links) == 2 and any("ko-fi.com/s/bf3f6613f7" in h for h in rc_links)
+            log(len(rc_links) == 3 and any("ko-fi.com/s/bf3f6613f7" in h for h in rc_links)
                 and any("etsy.com/listing/4643246721" in h for h in rc_links),
-                "import: 결과 직하 CTA (Ko-fi + Etsy) 2개", str(rc_links))
+                "import: 결과 직하 CTA (세일 배지 + Ko-fi + Etsy) 3개", str(rc_links))
             cta_after_result = page.evaluate("""() => {
                 const r = document.querySelector('#result');
                 const c = document.querySelector('#resCta');
@@ -350,9 +350,9 @@ def main():
             log(any("5c50e6c3ac" in h for h in hrefs), "restaurant: Ko-fi N°44 CTA 링크", "")
             log(any("4643237222" in h for h in hrefs), "restaurant: Etsy N°44 링크", "")
             rc_links = page.evaluate("Array.from(document.querySelectorAll('#resCta a')).map(a => a.href)")
-            log(len(rc_links) == 2 and any("ko-fi.com/s/5c50e6c3ac" in h for h in rc_links)
+            log(len(rc_links) == 3 and any("ko-fi.com/s/5c50e6c3ac" in h for h in rc_links)
                 and any("etsy.com/listing/4643237222" in h for h in rc_links),
-                "restaurant: 결과 직하 CTA (Ko-fi + Etsy) 2개", str(rc_links))
+                "restaurant: 결과 직하 CTA (세일 배지 + Ko-fi + Etsy) 3개", str(rc_links))
             page.screenshot(path=os.path.join(SHOTS, "calc_restaurant_desktop.png"), full_page=True)
 
             sw = page.evaluate("document.documentElement.scrollWidth")
@@ -459,9 +459,9 @@ def main():
             log(any("bf5fada453" in h for h in hrefs), "saas: Ko-fi N°47 CTA 링크", "")
             log(any("4643298873" in h for h in hrefs), "saas: Etsy N°47 링크", "")
             rc_links = page.evaluate("Array.from(document.querySelectorAll('#resCta a')).map(a => a.href)")
-            log(len(rc_links) == 2 and any("ko-fi.com/s/bf5fada453" in h for h in rc_links)
+            log(len(rc_links) == 3 and any("ko-fi.com/s/bf5fada453" in h for h in rc_links)
                 and any("etsy.com/listing/4643298873" in h for h in rc_links),
-                "saas: 결과 직하 CTA (Ko-fi + Etsy) 2개", str(rc_links))
+                "saas: 결과 직하 CTA (세일 배지 + Ko-fi + Etsy) 3개", str(rc_links))
             page.screenshot(path=os.path.join(SHOTS, "calc_saas_desktop.png"), full_page=True)
 
             sw = page.evaluate("document.documentElement.scrollWidth")
@@ -500,10 +500,10 @@ def main():
             log(ok, "sitemap.xml: 신규 3종 URL 포함", "")
             page.goto(base + "kits.html", wait_until="domcontentloaded")
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 10 and all(any(new in h for h in hrefs) for new in
+            log(len(hrefs) == 12 and all(any(new in h for h in hrefs) for new in
                 ["import-tariff-landed-cost-calculator.html", "restaurant-food-cost-calculator.html",
                  "saas-unit-economics-runway-calculator.html"]),
-                "kits.html: 무료 계산기 카드 10개", str(len(hrefs)))
+                "kits.html: 무료 계산기 카드 12개", str(len(hrefs)))
 
             browser.close()
     finally:

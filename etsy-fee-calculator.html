@@ -209,6 +209,18 @@
     .result h2,.bignum,.stat .v,.callout .n{color:#000}
     .stat,.callout{background:#f3f3f3;border-color:#999;color:#000}
   }
+
+  /* conversion: kit preview shot + launch-sale flag */
+  .cta-main{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:center;padding:16px}
+  .cta-main .cta-shot{margin:0;min-width:0}
+  .cta-main .cta-prev{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);box-shadow:0 10px 24px rgba(0,0,0,.16);background:#fff}
+  .cta-main .cta-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .sale-flag{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.03em;line-height:1.25;padding:5px 10px;border-radius:999px}
+  .sale-flag:hover{background:var(--ink)}
+  .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
+  .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
+  .res-cta .rc-sale:hover{background:var(--ink)}
+  @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
 </style>
 </head>
 <body>
@@ -332,6 +344,7 @@
         <div class="biglab" id="netLab">net profit on this order &middot; 80.7% of the item price</div>
 
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
+          <a class="rc-sale" href="https://korakitlab.etsy.com" target="_blank" rel="noopener">Launch Sale: 20% Off Shop-Wide on Etsy (Dec 20&ndash;27) &rarr;</a>
           <div class="rc-k">N&deg;03A &middot; Etsy Seller True Profit &amp; Fee Calculator OS &middot; $12.90</div>
           <p class="rc-line">This order nets <b id="rcNet">$32.28</b> &mdash; the full OS turns it into a 12-month P&amp;L: 30 listings side by side, every fee on its own line, your price floor and target margin.</p>
           <a class="rc-btn" href="https://ko-fi.com/s/78599b79c1" target="_blank" rel="noopener">Get Full Spreadsheet OS (Excel + Google Sheets)</a>
@@ -418,12 +431,18 @@
     </section>
 
     <section class="cta-grid" aria-label="Next step">
-      <div class="cta">
-        <span class="num">N&deg;03A &middot; $12.90 &middot; Ko-fi</span>
+      <div class="cta cta-main">
+        <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-03.webp" width="640" height="480" decoding="async" alt="Etsy Seller True Profit Calculator OS — dashboard preview (Excel &amp; Google Sheets)" /></figure>
+        <div class="cta-body">
+          <a class="sale-flag" href="https://korakitlab.etsy.com" target="_blank" rel="noopener">Launch Sale: 20% Off Shop-Wide on Etsy (Dec 20&ndash;27)</a>
+                  <span class="num">N&deg;03A &middot; $12.90 &middot; Ko-fi</span>
         <h3>Etsy Seller True Profit &amp; Fee Calculator (2026)</h3>
         <p>The full workbook: 30 listings side by side with every fee on its own line, a 12-month P&amp;L, a &plusmn;10% price lab, and break-even + target-margin pricing. Excel &amp; Google Sheets, no macros.</p>
+          <p class="cta-export">Export your numbers into the full 7-tab Excel &amp; Google Sheets OS</p>
         <a class="btn" href="https://ko-fi.com/s/78599b79c1" target="_blank" rel="noopener">Get the workbook &mdash; $12.90</a>
         <span class="url">ko-fi.com/s/78599b79c1</span>
+      
+        </div>
       </div>
       <div class="cta">
         <span class="num">N&deg;37 &middot; $18.90 &middot; Ko-fi</span>
@@ -648,6 +667,10 @@
   // Expose for testing (no effect on the page)
   window.KoraKitEtsy = { calculateEtsy: calculateEtsy, solvePrice: solvePrice };
 })();
+</script>
+<script>
+/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>

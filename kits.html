@@ -1844,11 +1844,37 @@
     footer a { color: var(--muted); }
     footer a:hover { color: var(--text); }
     @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } .btn:hover { transform: none; } }
-  </style>
+  
+    /* launch-week sale bar + kit spec pills */
+    .sale-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px;
+      margin: 16px 0 0; padding: 9px 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--amber);
+      font-size: 13.5px; line-height: 1.35; color: var(--text); text-align: center;
+    }
+    .sale-bar .sale-tag {
+      font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      background: rgba(245, 158, 11, .16); color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, .4); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+    }
+    .sale-bar a { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .card .spec {
+      display: inline-flex; align-items: center; width: fit-content; max-width: 100%;
+      font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--accent);
+      background: rgba(56, 189, 248, .10); border: 1px solid rgba(56, 189, 248, .28);
+      border-radius: 999px; padding: 3px 9px;
+    }
+    @media (max-width: 560px) { .sale-bar { font-size: 12.5px; padding: 9px 10px; } }
+</style>
 </head>
 <body>
   <a class="skip" href="#products">Skip to all products</a>
   <div class="wrap">
+    <div class="sale-bar" role="note" aria-label="Launch week sale">
+      <span class="sale-tag">Dec 20&ndash;27 Launch Week</span>
+      <span><b>20% Off Shop-Wide on Etsy</b> &middot; applied automatically at checkout</span>
+      <a href="https://korakitlab.etsy.com" target="_blank" rel="noopener">Shop the sale &rarr;</a>
+    </div>
     <div class="site-head">
       <a class="brand" href="./kits.html"><i></i>KORAKIT LAB</a>
       <nav class="site-nav" aria-label="Sections">
@@ -1989,6 +2015,7 @@
           </div>
           <h3>Etsy Seller True Profit Calculator 2026 </h3>
           <p>7-tab Excel/Sheets workbook (702 formulas, 6 charts) with 2026 Etsy transaction, payment and offsite-ad fees per SKU.</p>
+          <p class="spec">7 tabs &middot; 702 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Gumroad</span></div>
@@ -2185,6 +2212,7 @@
           </div>
           <h3>Freelance 1099 Quarterly Tax &amp; Write-Off OS </h3>
           <p>18-page playbook and spreadsheet: quarterly 1099 tax, write-offs and the profit reserve you keep.</p>
+          <p class="spec">7 tabs &middot; 685 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Ko-fi</span></div>
@@ -2283,6 +2311,7 @@
           </div>
           <h3>First-Time Homebuyer &amp; Moving OS (2026) </h3>
           <p>7-tab closing-cost and moving workbook (464 formulas) plus a 16-page inspection and closing playbook.</p>
+          <p class="spec">7 tabs &middot; 464 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span></div>
@@ -2409,6 +2438,7 @@
           </div>
           <h3>Airbnb Co-Host Pitch, Fee &amp; Owner Report OS (2026) </h3>
           <p>6-tab co-host workbook and 16-page playbook: the pitch from the owner's numbers, fee base in writing, and the monthly one-page owner report.</p>
+          <p class="spec">6 tabs &middot; 377 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Gumroad</span></div>
@@ -2479,6 +2509,7 @@
           </div>
           <h3>Home Service Quote, Job Margin &amp; Crew Dispatch OS (2026) </h3>
           <p>8-tab workbook: rate card, quote calculator, 24 costed jobs, dispatch board and 1099 ledger for home-service crews.</p>
+          <p class="spec">8 tabs &middot; 559 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Gumroad</span></div>
@@ -2493,6 +2524,7 @@
           </div>
           <h3>Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS (2026) </h3>
           <p>Material participation hours, cost segregation, Schedule E and a 12-month short-term rental tax workbook.</p>
+          <p class="spec">7 tabs &middot; 762 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Gumroad</span></div>
@@ -2507,6 +2539,7 @@
           </div>
           <h3>Import Landed Cost, Tariff, FBA &amp; SKU Margin OS (2026) </h3>
           <p>8-tab workbook (1,084 formulas): FOB to landed cost, freight by CBM or kg, duty stacks, FBA margin and tariff shock table.</p>
+          <p class="spec">8 tabs &middot; 1,084 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Gumroad</span></div>
@@ -2521,6 +2554,7 @@
           </div>
           <h3>Restaurant Food Cost, Yield &amp; Menu Engineering OS (2026) </h3>
           <p>7-tab workbook (1,205 formulas): recipe yield costing, 16 recipes, Star to Dog menu matrix, daily break-even and prime cost.</p>
+          <p class="spec">7 tabs &middot; 1,205 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Gumroad</span></div>
@@ -2563,6 +2597,7 @@
           </div>
           <h3>SaaS Unit Economics, Burn Rate &amp; Runway OS (2026) </h3>
           <p>7-tab workbook (1,898 formulas): MRR waterfall, cohort retention, LTV:CAC, burn and runway scenarios, pricing simulator.</p>
+          <p class="spec">7 tabs &middot; 1,898 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip &amp; Ko-fi</span></div>
@@ -2634,6 +2669,7 @@
           </div>
           <h3>TikTok Shop Affiliate, Creator Seeding &amp; Net Margin OS (2026) </h3>
           <p>8-tab workbook (2,948 formulas): 16 TikTok Shop SKUs under the 2026 fee stack, 120 tracked orders and 30 seeded creators with ROI.</p>
+          <p class="spec">8 tabs &middot; 2,948 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Polar</span></div>
@@ -2648,6 +2684,7 @@
           </div>
           <h3>Med Spa Treatment Margin, Injector Commission &amp; Membership LTV OS (2026) </h3>
           <p>8-tab workbook (2,452 formulas): 16 treatments costed to the room-hour, injector commission tiers, 480-member LTV and no-show ceiling.</p>
+          <p class="spec">8 tabs &middot; 2,452 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Polar</span></div>
@@ -2663,6 +2700,7 @@
           </div>
           <h3>Veterinary Practice Margin, DVM Production Pay &amp; Wellness Plan OS (2026) </h3>
           <p>8-tab workbook (6,022 formulas): 16 services costed to the room-hour, DVM tiered production pay, 905 wellness-plan members and a tracked visit week.</p>
+          <p class="spec">8 tabs &middot; 6,022 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip &amp; Ko-fi</span></div>
@@ -2677,6 +2715,7 @@
           </div>
           <h3>Dental Practice Margin, Provider Production Pay &amp; Membership Plan OS (2026) </h3>
           <p>8-tab workbook (6,022 formulas): 16 services costed to the chair-hour, provider tiered production pay, 660 membership members and a tracked visit week.</p>
+          <p class="spec">8 tabs &middot; 6,022 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip &amp; Ko-fi</span></div>
@@ -2691,6 +2730,7 @@
           </div>
           <h3>Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS (2026) </h3>
           <p>8-tab workbook (5,575 formulas): 19 spending categories, a 72-month snowball-vs-avalanche engine, 12 asset accounts, 30 subscriptions and a 50-year FIRE projection.</p>
+          <p class="spec">8 tabs &middot; 5,575 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip &amp; Ko-fi</span></div>
@@ -2705,6 +2745,7 @@
           </div>
           <h3>Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS (2026) </h3>
           <p>8-tab workbook (3,824 formulas): 362-row ledger, P&amp;L by channel, Schedule C quarterly tax with safe harbor, 12-month cash flow forecast and invoice aging.</p>
+          <p class="spec">8 tabs &middot; 3,824 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip &amp; Ko-fi</span></div>
@@ -2719,6 +2760,7 @@
           </div>
           <h3>Wedding &amp; Event Budget, Vendor Payment &amp; Day-Of Timeline OS (2026) </h3>
           <p>8-tab workbook (2,840 formulas): 24 vendor quotes scored across 8 categories, 33 payments on a due-date clock, 96 guests, 10 tables, a 36-cue day-of timeline and 26 gifts.</p>
+          <p class="spec">8 tabs &middot; 2,840 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Polar</span></div>
@@ -2733,6 +2775,7 @@
           </div>
           <h3>Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS (2026) </h3>
           <p>8-tab workbook (2,566 formulas): 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator.</p>
+          <p class="spec">8 tabs &middot; 2,566 live formulas &middot; instant download</p>
         </div>
         <div class="card-foot">
           <div class="meta"><span class="market">Etsy</span><span class="also">also on Payhip, Ko-fi &amp; Polar</span></div>
@@ -2941,6 +2984,14 @@
 
       q.addEventListener('input', apply);
       apply();
+    })();
+  </script>
+  <script>
+    /* Launch-week sale: the Dec 20-27 flags retire themselves after 2026-12-27 23:59 KST */
+    (function () {
+      if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) {
+        Array.prototype.forEach.call(document.querySelectorAll('.sale-bar, .sale-flag, .rc-sale'), function (el) { el.remove(); });
+      }
     })();
   </script>
 </body>
