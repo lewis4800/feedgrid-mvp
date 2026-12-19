@@ -650,7 +650,7 @@ def main():
                     any("small-business-quarterly-tax-calculator.html" in h for h in hrefs)
                 log(has_new and len(calc_links) >= 9, f"교차링크: {name} 푸터에 신규 2종 링크", str(len(calc_links)))
                 meta_txt = page.inner_text(".meta-row") if page.query_selector(".meta-row") else ""
-                log("ALL 53 KITS" in meta_txt.upper(), f"All 53 kits 표기: {name}", meta_txt.replace("\n", " ")[:80])
+                log("ALL 55 KITS" in meta_txt.upper(), f"All 55 kits 표기: {name}", meta_txt.replace("\n", " ")[:80])
 
             page.goto(base + "sitemap.xml", wait_until="domcontentloaded")
             body = page.inner_text("body")
@@ -672,23 +672,31 @@ def main():
                 "kits.html: kit-55-finance 카드 $15.90 (실 Etsy 링크)", str(c55))
             log(c56 is not None and c56["price"] == "$17.90" and "etsy.com/listing/4644025326" in (c56["href"] or ""),
                 "kits.html: kit-56-bookkeeping 카드 $17.90 (실 Etsy 링크)", str(c56))
+            c57 = page.evaluate("""() => { const c = document.querySelector('#kit-57-wedding');
+                return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
+            c58 = page.evaluate("""() => { const c = document.querySelector('#kit-58-renovation');
+                return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
+            log(c57 is not None and c57["price"] == "$16.90" and "etsy.com/listing/4644141598" in (c57["href"] or ""),
+                "kits.html: kit-57-wedding 카드 $16.90 (실 Etsy 링크)", str(c57))
+            log(c58 is not None and c58["price"] == "$17.90" and "etsy.com/listing/4644142674" in (c58["href"] or ""),
+                "kits.html: kit-58-renovation 카드 $17.90 (실 Etsy 링크)", str(c58))
             count_txt = page.inner_text("#count")
             ncards = page.evaluate("document.querySelectorAll('#products article.card').length")
-            log(ncards == 57 and count_txt.startswith("57"), "kits.html: 카드 57개 · count 57", f"{ncards} / {count_txt}")
+            log(ncards == 59 and count_txt.startswith("59"), "kits.html: 카드 59개 · count 59", f"{ncards} / {count_txt}")
             jl = page.evaluate("""() => { const s = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(x => x.textContent).join(' ');
                 const m = s.match(/"numberOfItems":\\s*(\\d+)/); return m ? m[1] : null; }""")
-            log(jl == "57", "kits.html: JSON-LD ItemList numberOfItems 57", str(jl))
+            log(jl == "59", "kits.html: JSON-LD ItemList numberOfItems 59", str(jl))
             all_hrefs = page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.getAttribute('href') || '')")
-            log(any("All 53 kits" in t for t in page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.textContent)")),
-                "kits.html: All 53 kits 표기", "")
+            log(any("All 55 kits" in t for t in page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.textContent)")),
+                "kits.html: All 55 kits 표기", "")
 
             # index.html counts
             page.goto(base + "index.html", wait_until="domcontentloaded")
             idx = page.inner_text("body")
             idx_hrefs = page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.getAttribute('href') || '')")
-            log("53종" in idx and any("debt-snowball-avalanche-fire-calculator.html" in h for h in idx_hrefs)
+            log("55종" in idx and any("debt-snowball-avalanche-fire-calculator.html" in h for h in idx_hrefs)
                 and any("small-business-quarterly-tax-calculator.html" in h for h in idx_hrefs),
-                "index.html: 53종 + 신규 계산기 링크", "")
+                "index.html: 55종 + 신규 계산기 링크", "")
 
             browser.close()
     finally:
