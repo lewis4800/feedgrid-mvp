@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home Renovation ROI, Contingency &amp; Contractor Bid Calculator 2026 | KoraKit Lab</title>
+<meta name="description" content="Free home renovation calculator: budget, square feet, scope weights, 10–20% contingency and three contractor bids → all-in cost, the highest bid that fits your budget, cost per sq ft, the room-by-room split and the estimated resale ROI. No signup." />
+<meta name="keywords" content="home renovation calculator, renovation budget calculator, contractor bid comparison calculator, renovation contingency calculator, renovation ROI calculator, cost per square foot remodel, home remodeling budget, kitchen remodel ROI, bathroom remodel ROI, resale value calculator, renovation cost 2026" />
+<meta name="author" content="KoraKit Lab" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#F5F1EA" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/home-renovation-roi-bid-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Home Renovation ROI, Contingency &amp; Contractor Bid Calculator — free, no signup" />
+<meta property="og:description" content="$60,000 budget, 15% contingency, bids $58,000 / $63,500 / $71,000 → lowest all-in $66,700 ($6,700 over budget, $37.06 a sq ft) against $75,000 of added resale value: 12.4% ROI." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/home-renovation-roi-bid-calculator.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Home Renovation ROI, Contingency &amp; Contractor Bid Calculator — free" />
+<meta name="twitter:description" content="Budget + sq ft + scope weights + contingency + three contractor bids → all-in cost, max bid that fits, room-by-room split and resale ROI." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KoraKit Home Renovation ROI, Contingency & Contractor Bid Calculator (2026)",
+  "url": "https://lewis4800.github.io/feedgrid-mvp/home-renovation-roi-bid-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free home renovation calculator: budget, finished square feet, scope profile, 10–20% contingency, three contractor bids, today's home value and the expected value after renovation → all-in cost, the highest bid that fits the budget, cost per square foot, the room-by-room split and the estimated resale ROI. Runs entirely in the browser.",
+  "featureList": [
+    "Three contractor bids compared on base bid, contingency, all-in cost, budget gap, $/sq ft and ROI",
+    "All-in cost = lowest bid × (1 + contingency %), with the 10–20% contingency band checked",
+    "Highest hard-cost bid that fits the budget: budget ÷ (1 + contingency)",
+    "Room-by-room budget split across 8 areas from five scope profiles",
+    "Cost per square foot and estimated resale ROI and recoup rate",
+    "Contingency and resale-gain sensitivity tables",
+    "Works offline after load, no signup, no data sent"
+  ],
+  "publisher": { "@type": "Organization", "name": "KoraKit Lab", "url": "https://lewis4800.github.io/feedgrid-mvp/kits.html" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How is the renovation ROI calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Value added = expected value after renovation − home value today: $595,000 − $520,000 = $75,000. All-in cost = lowest bid × (1 + contingency %): $58,000 × 1.15 = $66,700. ROI = (value added − all-in) ÷ all-in = $8,300 ÷ $66,700 = 12.4%. Value recouped = value added ÷ all-in = 112.4%." } },
+    { "@type": "Question", "name": "How much contingency should I hold for a renovation?",
+      "acceptedAnswer": { "@type": "Answer", "text": "10–20% of the hard cost is the usual band, with 15% as the default here. On the $58,000 sample bid, 15% is an $8,700 reserve and an all-in cost of $66,700. Older homes, structural or plumbing surprises lean toward 20%; cosmetic refreshes can sit at 10%." } },
+    { "@type": "Question", "name": "How do I compare three contractor bids?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Compare all-in cost (base bid + contingency), the gap to your budget, cost per square foot and ROI — not the base bid alone. On the sample, bids of $58,000, $63,500 and $71,000 come to $66,700, $73,025 and $81,650 all-in; the $13,000 spread (22.4%) is a cue to check that all three cover the same line-for-line scope. The N°58 workbook carries a 20-line bid scorecard for three contractors." } },
+    { "@type": "Question", "name": "What is the highest contractor bid I can accept and stay on budget?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Budget ÷ (1 + contingency). On a $60,000 budget with a 15% contingency, the highest hard-cost bid is $60,000 ÷ 1.15 = $52,174. Bid A at $58,000 breaks that by $5,826 before contingency, or $6,700 on the all-in cost." } },
+    { "@type": "Question", "name": "Where do the room weights come from?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Five scope profiles — Kitchen & baths, Whole home, Basement / ADU, Exterior & curb appeal, and Energy & systems — split 100% of the budget across 8 areas: kitchen, bathrooms, flooring and living areas, windows/doors/siding/deck, electrical/plumbing/HVAC, paint/trim/drywall, permits/design/GC fee, and fixtures/lighting/appliances. They are KoraKit planning weights, not quotes; refine them with the 85 estimate lines in the N°58 workbook." } },
+    { "@type": "Question", "name": "What is in the N°58 Home Renovation OS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An eight-tab Excel and Google Sheets workbook (2,566 formulas) plus a 14-page playbook, $17.90: 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator. It is on Etsy (listing 4644142674) and Payhip (payhip.com/b/GnwaR)." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#F5F1EA; --ink:#19232A; --muted:#5D666B; --faint:#8D9599; --rule:#D8CFC4;
+    --panel:#EDE6DE; --panel2:#E2D8CD; --accent:#B0512B; --accent2:#2F5563; --good:#2E6B4F; --bad:#9E2F22;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .meta-row{display:flex;justify-content:space-between;gap:12px;padding:22px 0 10px;border-bottom:1px solid var(--rule);
+    font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .meta-row a{color:var(--accent2);text-decoration:none;letter-spacing:.12em}
+  .meta-row a:hover{text-decoration:underline}
+  .hero{padding:30px 0 6px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:780px;color:var(--muted);font-size:clamp(15px,1.7vw,18.5px);margin:0 0 8px}
+  .lede b{color:var(--ink)}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start;margin-top:26px}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px}
+  .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-weight:700}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .field .hint{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px}
+  .input-wrap{position:relative}
+  .input-wrap .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-family:var(--mono);font-size:14px}
+  input[type=number],select{width:100%;padding:10px 12px 10px 30px;border:1px solid #C9BEB1;border-radius:8px;background:#FCFAF6;
+    font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:600;-moz-appearance:textfield;appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  select{padding-left:12px;font-family:var(--sans);font-weight:600;font-size:14px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .presets button{cursor:pointer;border:1px solid #C4B7A8;background:#FCFAF6;border-radius:999px;padding:6px 12px;font-family:var(--sans);
+    font-size:12.5px;font-weight:600;color:var(--muted)}
+  .presets button:hover{border-color:var(--accent);color:var(--ink)}
+  details.adv{border-top:1px dashed var(--rule);padding-top:12px;margin-top:6px}
+  details.adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent2)}
+
+  /* results */
+  .result{background:var(--ink);color:#F2EFE6;border-radius:14px;padding:24px;border:1px solid var(--ink)}
+  .result h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3C7;margin:0 0 12px;font-weight:700}
+  .bignum{font-family:var(--mono);font-weight:700;font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-.02em;color:#E9C46A}
+  .biglab{font-size:12.5px;letter-spacing:.04em;color:#A4B0B5;margin-top:6px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stat{background:#202C34;border:1px solid #2E3C46;border-radius:10px;padding:12px 12px 10px}
+  .stat .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8C9AA1;font-weight:700}
+  .stat .v{font-family:var(--mono);font-weight:700;font-size:21px;margin-top:4px}
+  .stat .v.acc{color:#8FE3B0}
+  .stat .v.gold{color:#E9C46A}
+  .stat .v.neg{color:#FF9A85}
+  .stat .s{font-size:11px;color:#85959C;margin-top:2px}
+
+  /* inline next-step CTA — full spreadsheet OS */
+  .res-cta{margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:#F5F1EA;color:var(--ink);border:1px solid #E9C46A;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .res-cta .rc-k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+  .res-cta .rc-line{font-size:14px;line-height:1.5;color:var(--ink);margin:0 0 10px}
+  .res-cta .rc-line b{font-family:var(--mono);font-weight:700}
+  .res-cta .rc-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;padding:10px 14px;border-radius:8px}
+  .res-cta .rc-btn:hover{background:var(--ink)}
+  .res-cta .rc-more{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .res-cta .rc-more a{color:var(--accent2);font-weight:600}
+  @media (max-width:560px){ .res-cta{padding:12px} .res-cta .rc-btn{display:block;text-align:center} }
+
+  table.ledger{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  table.ledger td{padding:7px 0;border-bottom:1px solid #2B3841;vertical-align:top}
+  table.ledger td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.ledger tr.total td{border-bottom:none;border-top:1px solid #3B4A54;font-weight:700;padding-top:10px}
+  table.ledger tr.total td.r{color:#E9C46A}
+  table.ledger tr.due td{border-bottom:none;border-top:1px solid #3B4A54;font-weight:700;padding-top:10px}
+  table.ledger tr.due td.r{color:#8FE3B0}
+  table.ledger .sub{display:block;font-size:11px;color:#85959C;font-weight:400;margin-top:1px}
+  table.ledger tr.sep td{border-top:1px solid #3B4A54;padding-top:10px}
+  table.ledger td.r.pos{color:#8FE3B0}
+  table.ledger td.r.neg{color:#FF9A85}
+
+  .callout{margin-top:14px;background:#202C34;border-left:4px solid #E9C46A;border-radius:8px;padding:12px 14px}
+  .callout .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;font-weight:700}
+  .callout .n{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:2px}
+  .callout .s{font-size:12px;color:#A8B4B9;margin-top:2px}
+  .callout.teal{border-left-color:#7FD1C0}.callout.teal .t{color:#7FD1C0}
+  .callout.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .callout.two > div{min-width:0}
+  .warn{margin-top:12px;background:#3A2620;border-left:4px solid #E07A5F;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#F2C7BC}
+  .note-foot{font-size:11.5px;color:#85959C;margin-top:14px;line-height:1.5}
+  .note-foot a{color:#9FD3C7}
+
+  table.sched{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+  table.sched th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#85959C;text-align:left;padding:0 6px 6px 0;font-weight:700}
+  table.sched td{padding:8px 6px 8px 0;border-top:1px solid #2B3841;vertical-align:middle}
+  table.sched td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap}
+  table.sched .sub{display:block;font-size:10.5px;color:#85959C;font-weight:400;margin-top:1px}
+  table.sched tr.best td{background:rgba(233,196,106,.07)}
+  table.sched .st{font-size:10.5px;padding:2px 7px;border-radius:999px;display:inline-block;font-weight:600;white-space:nowrap;margin-left:4px}
+  table.sched .st.pick{background:#23372A;color:#8FE3B0}
+  table.sched td.r.neg{color:#FF9A85}
+  table.sched td.r.pos{color:#8FE3B0}
+
+  .ladder{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .ladder h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+  .ladder p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .ladder table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+  .ladder th,.ladder td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+  .ladder th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .ladder td.r,.ladder th.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+  .ladder tr.here td{font-weight:700;background:rgba(176,81,43,.10)}
+  .ladder tr.bestrow td{background:rgba(46,107,79,.09)}
+  .ladder tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .explain{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .explain h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:700}
+  .explain .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .explain .box{background:#FCFAF6;border:1px solid var(--rule);border-radius:10px;padding:14px}
+  .explain .box b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+  .explain .box p{font-size:13px;color:var(--muted);margin:0}
+
+  .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
+  .cta{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .cta .num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .cta h3{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0}
+  .cta p{font-size:13.5px;color:var(--muted);margin:0}
+  .cta .btn{align-self:flex-start;margin-top:6px;display:inline-block;background:var(--ink);color:#F2EFE6;text-decoration:none;font-weight:700;
+    padding:10px 16px;border-radius:8px;font-size:14px}
+  .cta .btn:hover{background:var(--accent)}
+  .cta .url{font-family:var(--mono);font-size:11.5px;color:var(--faint);word-break:break-all}
+  .cta .alt-links{font-size:12.5px;margin:2px 0 0}
+  .cta .alt-links a{color:var(--accent2);font-weight:600}
+
+  section.faq{margin-top:34px}
+  section.faq h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+  details.qa{border-bottom:1px solid var(--rule);padding:12px 0}
+  details.qa summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details.qa p{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:820px}
+
+  footer{margin:48px 0 0;padding:20px 0 34px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+
+  @media (max-width:920px){
+    .calc{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .card,.result{padding:18px;border-radius:12px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .stat-row .stat:first-child{grid-column:1 / -1}
+    .row2,.row3{grid-template-columns:1fr}
+    .callout.two{grid-template-columns:1fr}
+    .meta-row{flex-wrap:wrap}
+    table.ledger,table.sched{font-size:12.5px}
+  }
+  @media print{
+    body{background:#fff}
+    .cta-grid,.res-cta,.faq,footer,.presets,.meta-row{display:none}
+    .result{background:#fff;color:#000;border:1px solid #000}
+    .result h2,.bignum,.stat .v,.callout .n{color:#000}
+    .stat,.callout,table.sched .st{background:#f3f3f3;border-color:#999;color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-row">
+    <span>KORAKIT LAB &middot; FREE TOOL &middot; N&deg;58 &middot; 2026</span>
+    <span><a href="./kits.html">All 55 kits &rarr;</a></span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Home renovation &middot; 2026 ROI, contingency &amp; contractor bid calculator</p>
+    <h1>$60,000 budget, 15% contingency, three bids. <em>The lowest comes to $66,700 all-in &mdash; $6,700 over budget, with $75,000 of added value: 12.4% ROI.</em></h1>
+    <p class="lede">Enter your renovation budget, square feet, scope profile, contingency and three contractor bids, then today's home value and the value you expect after the work. See <b>each bid's all-in cost, the highest bid that fits the budget,
+      cost per square foot, the room-by-room split and the estimated resale ROI</b> &mdash; recomputed as you type. In your browser; nothing you type is sent anywhere.</p>
+  </header>
+
+  <main>
+    <div class="calc">
+      <!-- ============ INPUTS ============ -->
+      <form class="card" id="form" autocomplete="off" novalidate>
+        <h2>Your renovation numbers</h2>
+
+        <div class="presets" role="group" aria-label="Example presets">
+          <button type="button" data-preset="kitchen">Kitchen &amp; baths &middot; $60,000</button>
+          <button type="button" data-preset="whole">Whole home &middot; $120,000</button>
+          <button type="button" data-preset="basement">Basement / ADU &middot; $45,000</button>
+          <button type="button" data-preset="outdoor">Exterior &amp; curb appeal &middot; $22,000</button>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="budget">Renovation budget (all-in)</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="budget" inputmode="decimal" min="0" step="1000" value="60000" />
+            </div>
+            <span class="hint">What you can spend including the contingency.</span>
+          </div>
+          <div class="field">
+            <label for="area">Finished area</label>
+            <div class="input-wrap"><span class="pre">#</span>
+              <input type="number" id="area" inputmode="numeric" min="0" step="50" value="1800" />
+            </div>
+            <span class="hint">Square feet touched by the project (whole-home uses total).</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="scope">Scope profile</label>
+            <select id="scope">
+              <option value="kitchen" selected>Kitchen &amp; baths</option>
+              <option value="whole">Whole home</option>
+              <option value="basement">Basement / ADU</option>
+              <option value="outdoor">Exterior &amp; curb appeal</option>
+              <option value="systems">Energy &amp; systems</option>
+            </select>
+            <span class="hint">Sets the benchmark share of each of the 8 areas.</span>
+          </div>
+          <div class="field">
+            <label for="contingency">Contingency</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="contingency" inputmode="decimal" min="0" max="60" step="1" value="15" />
+            </div>
+            <span class="hint">10&ndash;20% is the usual band (15% default).</span>
+          </div>
+        </div>
+
+        <div class="row3">
+          <div class="field">
+            <label for="bidA">Bid A</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="bidA" inputmode="decimal" min="0" step="500" value="58000" />
+            </div>
+            <span class="hint">Contractor's base bid.</span>
+          </div>
+          <div class="field">
+            <label for="bidB">Bid B</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="bidB" inputmode="decimal" min="0" step="500" value="63500" />
+            </div>
+            <span class="hint">Second quote.</span>
+          </div>
+          <div class="field">
+            <label for="bidC">Bid C</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="bidC" inputmode="decimal" min="0" step="500" value="71000" />
+            </div>
+            <span class="hint">Third quote.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="homeValue">Home value today</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="homeValue" inputmode="decimal" min="0" step="5000" value="520000" />
+            </div>
+            <span class="hint">Current estimate or recent comps.</span>
+          </div>
+          <div class="field">
+            <label for="afterValue">Expected value after renovation</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="afterValue" inputmode="decimal" min="0" step="5000" value="595000" />
+            </div>
+            <span class="hint">What a local agent thinks the home sells for afterwards.</span>
+          </div>
+        </div>
+
+        <p class="hint" style="margin:14px 0 0;color:var(--faint);font-size:11.5px">
+          Model: all-in cost = bid &times; (1 + contingency). The lowest bid drives the headline; all three are compared on all-in cost, budget gap, $/sq ft and ROI. Value added = expected value after &minus; value today;
+          ROI = (value added &minus; all-in) &divide; all-in; recouped = value added &divide; all-in. Room weights are KoraKit planning shares across five scope profiles, not quotes.
+          Estimate only, not financial or contractor advice.
+        </p>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="result" id="result" aria-live="polite">
+        <h2>Estimated resale ROI at the lowest bid</h2>
+        <div class="bignum" id="roiBig">12.4%</div>
+        <div class="biglab" id="roiLab">at Bid A &mdash; $66,700 all-in for $75,000 of added value &middot; $8,300 net gain</div>
+
+        <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
+          <div class="rc-k">N&deg;58 &middot; Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS &middot; $17.90</div>
+          <p class="rc-line">At the lowest bid (<span id="rcBidName">Bid A</span>, <b id="rcBid">$58,000</b>) the <b id="rcContPct">15%</b> contingency adds <b id="rcCont">$8,700</b> for a <b id="rcAllIn">$66,700</b> all-in cost &mdash; <b id="rcGap">$6,700</b> <span id="rcGapWord">over</span> your <b id="rcBudget">$60,000</b> budget, or <b id="rcSqft">$37.06</b> a sq ft. Against <b id="rcAdded">$75,000</b> of added resale value that is <b id="rcRoi">12.4%</b> ROI (<b id="rcRecoup">112.4%</b> recouped). The full OS runs 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator: 8 tabs, 2,566 formulas.</p>
+          <a class="rc-btn" href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener" data-kit="kit-58-renovation">Get the full Renovation OS &mdash; $17.90 on Etsy</a>
+          <p class="rc-more">Kit card on the hub: <a href="./kits.html#kit-58-renovation">N&deg;58 Home Renovation OS &mdash; $17.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/GnwaR" target="_blank" rel="noopener">Renovation OS &mdash; $17.90</a>.</p>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="k">All-in at lowest bid</div>
+            <div class="v gold" id="rsAllIn">$66,700</div>
+            <div class="s" id="rsAllInSub">Bid A $58,000 + 15% contingency $8,700</div>
+          </div>
+          <div class="stat">
+            <div class="k">Over / (under) budget</div>
+            <div class="v neg" id="rsGap">&minus;$6,700</div>
+            <div class="s" id="rsGapSub">budget $60,000 &middot; max bid $52,174</div>
+          </div>
+          <div class="stat">
+            <div class="k">Resale value added</div>
+            <div class="v acc" id="rsAdded">$75,000</div>
+            <div class="s" id="rsAddedSub">$520,000 &rarr; $595,000 &middot; recoups 112.4%</div>
+          </div>
+        </div>
+
+        <table class="ledger" aria-label="Renovation cost and ROI">
+          <tbody>
+            <tr><td>Renovation budget</td><td class="r" id="lBudget">$60,000</td></tr>
+            <tr><td>Finished area<span class="sub" id="lAreaSub">budget per sq ft $33.33</span></td><td class="r" id="lArea">1,800 sq ft</td></tr>
+            <tr><td>Lowest bid<span class="sub" id="lBidSub">Bid A &middot; $32.22 a sq ft before contingency</span></td><td class="r" id="lBid">$58,000</td></tr>
+            <tr><td>Contingency<span class="sub" id="lContSub">15% &times; $58,000 &mdash; hold it back for change orders</span></td><td class="r" id="lCont">$8,700</td></tr>
+            <tr class="total"><td>All-in project cost<span class="sub" id="lAllInSub">bid + contingency</span></td><td class="r" id="lAllIn">$66,700</td></tr>
+            <tr><td>vs budget<span class="sub" id="lGapSub">highest bid that fits $60,000 at 15% is $52,174</span></td><td class="r neg" id="lGap">&minus;$6,700</td></tr>
+            <tr class="sep"><td>Home value today</td><td class="r" id="lHome">$520,000</td></tr>
+            <tr><td>Expected value after renovation</td><td class="r" id="lAfter">$595,000</td></tr>
+            <tr><td>Resale value added<span class="sub" id="lAddedSub">14.4% of today&rsquo;s value</span></td><td class="r" id="lAdded">$75,000</td></tr>
+            <tr class="due"><td>Net gain after all-in cost<span class="sub" id="lNetSub">value added &minus; all-in</span></td><td class="r" id="lNet">+$8,300</td></tr>
+            <tr><td>ROI on all-in cost<span class="sub" id="lRoiSub">(value added &minus; all-in) &divide; all-in</span></td><td class="r" id="lRoi">12.4%</td></tr>
+            <tr><td>Value recouped<span class="sub" id="lRecoupSub">$75,000 &divide; $66,700</span></td><td class="r" id="lRecoup">112.4%</td></tr>
+            <tr><td>All-in cost per sq ft<span class="sub" id="lSqftSub">$66,700 &divide; 1,800 sq ft</span></td><td class="r" id="lSqft">$37.06</td></tr>
+          </tbody>
+        </table>
+
+        <table class="sched" aria-label="Contractor bids, all-in">
+          <thead><tr><th>Bidder</th><th class="r" style="text-align:right">All-in</th><th class="r" style="text-align:right">vs budget</th><th class="r" style="text-align:right">ROI</th></tr></thead>
+          <tbody id="bidBody"></tbody>
+        </table>
+
+        <div class="callout two">
+          <div>
+            <div class="t">Contingency reserve</div>
+            <div class="n" id="cgCont">$8,700</div>
+            <div class="s" id="cgContSub">15% of $58,000 &mdash; change orders draw from it</div>
+          </div>
+          <div>
+            <div class="t">Max bid to stay on budget</div>
+            <div class="n" id="cgMax">$52,174</div>
+            <div class="s" id="cgMaxSub">$60,000 &divide; 1.15 &mdash; any higher bid breaks the budget</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warn" hidden></div>
+
+        <p class="note-foot">
+          All-in = lowest base bid &times; (1 + contingency). Room weights are planning shares &mdash; use your own quotes for real numbers. Zonda's 2025 Cost vs. Value report is a national average at resale; local agents, your home's
+          condition and the price range of the neighborhood move the resale number far more than any formula. Estimate only, not financial or contractor advice.
+          Planning the wedding instead? <a href="./wedding-budget-vendor-calculator.html">Wedding budget, guest cost &amp; vendor split calculator &rarr;</a>
+        </p>
+        <p class="note-foot" id="sources">
+          <b>Sources &amp; last checked: 20 December 2026.</b> Zonda 2025 Cost vs. Value Report (38th annual, 18 September 2025) national averages: minor kitchen remodel cost $28,458, resale $32,141, 112.9% recouped; midrange bathroom remodel $26,138 &rarr; $20,915, 80.0%; midrange major kitchen $82,793 &rarr; $42,130, 50.9%; upscale major kitchen 35.7%; fiber-cement siding 113.7%; garage door 267.7%.
+          Room weights, the 10&ndash;20% contingency band and the scope profiles are KoraKit Lab planning assumptions, not survey data.
+          <a href="https://zondahome.com/2025-cost-vs-value-report/" target="_blank" rel="noopener">Zonda 2025 Cost vs. Value Report</a> &middot;
+          <a href="https://www.jlconline.com/cost-vs-value/2025/" target="_blank" rel="noopener">JLC 2025 Cost vs. Value projects</a>
+        </p>
+      </section>
+    </div>
+
+    <section class="ladder" aria-label="Contractor bid comparison">
+      <h3>Contractor bids side by side &mdash; base bid, contingency, all-in, ROI</h3>
+      <p>Three bids are compared on the same scope: all-in cost is what you actually pay once contingency is set aside. The lowest bid is highlighted.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Bid</th><th class="r">Base bid</th><th class="r">Contingency</th><th class="r">All-in</th><th class="r">vs budget</th><th class="r">$/sq ft</th><th class="r">ROI</th><th class="r">Recouped</th></tr></thead>
+          <tbody id="bidLadderBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">All-in = base bid &times; (1 + contingency %). ROI = (value added &minus; all-in) &divide; all-in. Recouped = value added &divide; all-in. Blanks are bids not entered.</p>
+    </section>
+
+    <section class="ladder" aria-label="Room-by-room budget split">
+      <h3>Room-by-room split &mdash; where the budget goes in this scope profile</h3>
+      <p>The scope profile spreads your budget across eight areas; the $/sq ft column divides each line by the finished area. The N&deg;58 workbook carries the same split with 10 room budgets and 85 estimate lines.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Area</th><th class="r">Scope share</th><th class="r">Budget plan</th><th class="r">$/sq ft</th></tr></thead>
+          <tbody id="roomBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Budget plan = renovation budget &times; scope share. At the lowest bid's all-in cost the same split scales up by contingency &mdash; see the all-in $/sq ft in the result panel.</p>
+    </section>
+
+    <section class="ladder" aria-label="Contingency sensitivity">
+      <h3>What each contingency level does to the all-in cost</h3>
+      <p>The same lowest bid with different contingency rates. Your current rate is the bold row. 10&ndash;20% is the usual band for renovations.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Contingency</th><th class="r">Reserve</th><th class="r">All-in</th><th class="r">vs budget</th><th class="r">ROI</th></tr></thead>
+          <tbody id="contBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Reserve = lowest bid &times; contingency. A lower contingency makes the budget look better today; it does not remove the surprise later.</p>
+    </section>
+
+    <section class="ladder" aria-label="Resale gain sensitivity">
+      <h3>What each resale gain does to the ROI</h3>
+      <p>Same all-in cost, different value added as a percent of today&rsquo;s home value. Your current expected gain is the bold row.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Gain vs today</th><th class="r">Value added</th><th class="r">Net gain</th><th class="r">ROI</th><th class="r">Recouped</th></tr></thead>
+          <tbody id="gainBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Value added = home value today &times; gain %. Net gain = value added &minus; all-in cost.</p>
+    </section>
+
+    <section class="explain" aria-label="How the numbers are built">
+      <h3>How the renovation numbers are built &mdash; four layers</h3>
+      <div class="grid">
+        <div class="box">
+          <b>1 &middot; Bid + contingency</b>
+          <p>All-in = base bid &times; (1 + contingency). Sample: $58,000 &times; 1.15 = $66,700, of which $8,700 is the reserve. 10&ndash;20% is the usual band; older homes and structural work lean to 20%.</p>
+        </div>
+        <div class="box">
+          <b>2 &middot; Budget envelope</b>
+          <p>The highest hard-cost bid that fits = budget &divide; (1 + contingency): $60,000 &divide; 1.15 = $52,174. Bid A at $58,000 breaks it by $6,700 all-in. Compare bids on all-in, not base bid.</p>
+        </div>
+        <div class="box">
+          <b>3 &middot; Room-by-room split</b>
+          <p>Five scope profiles split 100% of the budget across eight areas. Kitchen &amp; baths puts 34% in the kitchen: $20,400 on $60,000, or $11.33 per sq ft of the 1,800 sq ft home.</p>
+        </div>
+        <div class="box">
+          <b>4 &middot; Resale ROI</b>
+          <p>Added value = $595,000 &minus; $520,000 = $75,000. ROI = ($75,000 &minus; $66,700) &divide; $66,700 = 12.4%; recouped = 112.4%. Zonda 2025 averages: minor kitchen 112.9%, midrange bath 80.0%, major kitchen 50.9%.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-grid" aria-label="Next step">
+      <div class="cta">
+        <span class="num">N&deg;58 &middot; $17.90 &middot; Etsy</span>
+        <h3>Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS (2026)</h3>
+        <p>Eight-tab workbook + 14-page playbook: 2,566 formulas. 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator. Excel &amp; Google Sheets, no macros.</p>
+        <a class="btn" href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener" data-kit="kit-58-renovation">Get the workbook &mdash; $17.90</a>
+        <span class="url">etsy.com/listing/4644142674</span>
+        <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-58-renovation">N&deg;58 Home Renovation OS</a> &middot; Also on <a href="https://payhip.com/b/GnwaR" target="_blank" rel="noopener">Payhip</a></p>
+      </div>
+      <div class="cta">
+        <span class="num">N&deg;57 &middot; $16.90 &middot; Etsy</span>
+        <h3>Wedding &amp; Event Budget, Vendor Payment &amp; Day-Of Timeline OS (2026)</h3>
+        <p>Another big household line? Eight tabs, 2,840 formulas: 24 vendor quotes scored across 8 categories, 33 payments on a due-date clock, 96 guests, 10 tables, a 36-cue day-of timeline and 26 gifts. Free tool: the wedding budget &amp; vendor split calculator.</p>
+        <a class="btn" href="https://www.etsy.com/listing/4644141598/wedding-budget-spreadsheet-vendor" target="_blank" rel="noopener" data-kit="kit-57-wedding">See the Wedding OS &mdash; $16.90</a>
+        <span class="url">etsy.com/listing/4644141598 &middot; Also on <a href="https://payhip.com/b/V4C9I" target="_blank" rel="noopener">Payhip</a> &middot; <a href="./wedding-budget-vendor-calculator.html">Wedding budget calculator &rarr;</a></span>
+        <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-57-wedding">N&deg;57 Wedding &amp; Event Budget OS</a></p>
+      </div>
+      <div class="cta">
+        <span class="num">All 55 kits</span>
+        <h3>KoraKit Lab &mdash; every kit in one place</h3>
+        <p>Etsy &amp; Airbnb profit spreadsheets, import and food-cost OS kits, SaaS finance, clinic margin OS kits, creator kits and Chrome extensions. $12&ndash;$29, instant download.</p>
+        <a class="btn" href="./kits.html">Browse the hub &rarr;</a>
+        <span class="url">lewis4800.github.io/feedgrid-mvp/kits.html</span>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions homeowners ask before signing a contractor bid</h2>
+      <details class="qa"><summary>How is the renovation ROI calculated?</summary>
+        <p>Value added = expected value after renovation &minus; home value today: $595,000 &minus; $520,000 = <b>$75,000</b>. All-in cost = lowest bid &times; (1 + contingency %): $58,000 &times; 1.15 = <b>$66,700</b>. ROI = (value added &minus; all-in) &divide; all-in = $8,300 &divide; $66,700 = <b>12.4%</b>. Value recouped = value added &divide; all-in = 112.4%.</p></details>
+      <details class="qa"><summary>How much contingency should I hold for a renovation?</summary>
+        <p>10&ndash;20% of the hard cost is the usual band, with 15% as the default here. On the $58,000 sample bid, 15% is an <b>$8,700</b> reserve and an all-in cost of $66,700. Older homes, structural or plumbing surprises lean toward 20%; cosmetic refreshes can sit at 10%.</p></details>
+      <details class="qa"><summary>How do I compare three contractor bids?</summary>
+        <p>Compare all-in cost (base bid + contingency), the gap to your budget, cost per square foot and ROI &mdash; not the base bid alone. On the sample, bids of $58,000, $63,500 and $71,000 come to $66,700, $73,025 and $81,650 all-in; the $13,000 spread (22.4%) is a cue to check that all three cover the same line-for-line scope. The N&deg;58 workbook carries a 20-line bid scorecard for three contractors.</p></details>
+      <details class="qa"><summary>What is the highest contractor bid I can accept and stay on budget?</summary>
+        <p>Budget &divide; (1 + contingency). On a $60,000 budget with a 15% contingency, the highest hard-cost bid is $60,000 &divide; 1.15 = <b>$52,174</b>. Bid A at $58,000 breaks that by $5,826 before contingency, or $6,700 on the all-in cost.</p></details>
+      <details class="qa"><summary>Where do the room weights come from?</summary>
+        <p>Five scope profiles &mdash; Kitchen &amp; baths, Whole home, Basement / ADU, Exterior &amp; curb appeal, and Energy &amp; systems &mdash; split 100% of the budget across 8 areas: kitchen, bathrooms, flooring and living areas, windows/doors/siding/deck, electrical/plumbing/HVAC, paint/trim/drywall, permits/design/GC fee, and fixtures/lighting/appliances. They are KoraKit planning weights, not quotes; refine them with the 85 estimate lines in the N&deg;58 workbook.</p></details>
+      <details class="qa"><summary>What is in the N&deg;58 Home Renovation OS?</summary>
+        <p>An eight-tab Excel and Google Sheets workbook (2,566 formulas) plus a 14-page playbook, $17.90: 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator. It is on <a href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener">Etsy (listing 4644142674)</a> and <a href="https://payhip.com/b/GnwaR" target="_blank" rel="noopener">Payhip (payhip.com/b/GnwaR)</a>.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 KoraKit Lab &middot; Free tool &middot; Built by An Man &middot; <a href="mailto:polo4800@gmail.com">polo4800@gmail.com</a></span>
+    <span><a href="./kits.html">All kits</a> &middot; <a href="./etsy-fee-calculator.html">Etsy fee</a> &middot; <a href="./1099-tax-calculator.html">1099 tax</a> &middot; <a href="./airbnb-cohost-calculator.html">Airbnb co-host</a> &middot; <a href="./homebuyer-cash-to-close-calculator.html">Homebuyer cash-to-close</a> &middot; <a href="./import-tariff-landed-cost-calculator.html">Import landed cost</a> &middot; <a href="./restaurant-food-cost-calculator.html">Restaurant food cost</a> &middot; <a href="./saas-unit-economics-runway-calculator.html">SaaS runway</a> &middot; <a href="./tiktok-shop-margin-calculator.html">TikTok Shop margin</a> &middot; <a href="./debt-snowball-avalanche-fire-calculator.html">Debt snowball &amp; FIRE</a> &middot; <a href="./small-business-quarterly-tax-calculator.html">Quarterly tax</a> &middot; <a href="./wedding-budget-vendor-calculator.html">Wedding budget</a> &middot; <a href="./home-renovation-roi-bid-calculator.html">Renovation ROI</a> &middot; <a href="./privacy.html">Privacy</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var CATS = [
+    { id: "kitchen", label: "Kitchen" },
+    { id: "baths", label: "Bathrooms" },
+    { id: "flooring", label: "Flooring & living areas" },
+    { id: "exterior", label: "Windows, doors, siding & deck" },
+    { id: "sys", label: "Electrical, plumbing & HVAC" },
+    { id: "surfaces", label: "Paint, trim & drywall" },
+    { id: "fees", label: "Permits, design & GC fee" },
+    { id: "fixtures", label: "Fixtures, lighting & appliances" }
+  ];
+
+  var SCOPES = {
+    kitchen: { label: "Kitchen & baths", weights: { kitchen: 0.34, baths: 0.22, flooring: 0.12, exterior: 0.08, sys: 0.07, surfaces: 0.06, fees: 0.06, fixtures: 0.05 } },
+    whole: { label: "Whole home", weights: { kitchen: 0.18, baths: 0.14, flooring: 0.18, exterior: 0.14, sys: 0.12, surfaces: 0.09, fees: 0.08, fixtures: 0.07 } },
+    basement: { label: "Basement / ADU", weights: { kitchen: 0.10, baths: 0.12, flooring: 0.20, exterior: 0.10, sys: 0.16, surfaces: 0.10, fees: 0.10, fixtures: 0.12 } },
+    outdoor: { label: "Exterior & curb appeal", weights: { kitchen: 0.04, baths: 0.04, flooring: 0.10, exterior: 0.40, sys: 0.08, surfaces: 0.06, fees: 0.10, fixtures: 0.18 } },
+    systems: { label: "Energy & systems", weights: { kitchen: 0.02, baths: 0.04, flooring: 0.06, exterior: 0.22, sys: 0.42, surfaces: 0.08, fees: 0.10, fixtures: 0.06 } }
+  };
+
+  var BID_NAMES = ["Bid A", "Bid B", "Bid C"];
+
+  function num(el, fallback) { var v = parseFloat(el && el.value); return isFinite(v) ? v : fallback; }
+  function max0(v) { return Math.max(0, isFinite(v) ? v : 0); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function rh(x) { return Math.floor(x + 0.5 + 1e-9); }
+  function round2(v) { return rh(v * 100) / 100; }
+
+  function money0(v) {
+    var neg = v < 0;
+    var s = Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function money2(v) {
+    var neg = v < 0;
+    var s = round2(Math.abs(v)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function signedMoney0(v) {
+    if (Math.abs(v) < 0.005) return "$0";
+    return (v > 0 ? "+" : "\u2212") + "$" + Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function pct1(v) { return (v * 100).toFixed(1) + "%"; }
+  function roiStr(v) { return (v < 0 ? "\u2212" : "") + (Math.abs(v) * 100).toFixed(1) + "%"; }
+  function pctW(w) { return (w * 100).toFixed(1).replace(/\.0$/, "") + "%"; }
+  function intStr(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  /* ---------- pure: renovation ---------- */
+  function calculateRenovation(inp) {
+    var skey = SCOPES[inp.scope] ? inp.scope : "kitchen";
+    var scope = SCOPES[skey];
+    var w = scope.weights;
+
+    var budget = round2(max0(inp.budget));
+    var area = max0(inp.area);
+    var contPct = clamp(max0(inp.contingencyPct), 0, 100) / 100;
+    var homeValue = round2(max0(inp.homeValue));
+    var afterValue = round2(max0(inp.afterValue));
+
+    var inputs = [max0(inp.bidA), max0(inp.bidB), max0(inp.bidC)];
+    var bids = [];
+    for (var i = 0; i < 3; i++) {
+      if (inputs[i] > 0) {
+        var b = round2(inputs[i]);
+        var cAmt = round2(b * contPct);
+        var all = round2(b + cAmt);
+        bids.push({ idx: i, name: BID_NAMES[i], bid: b, contingency: cAmt, allIn: all });
+      }
+    }
+
+    var minBid = 0, maxBidVal = 0, bestIdx = -1, maxBidAllowed = 0;
+    if (bids.length) {
+      minBid = bids[0].bid; maxBidVal = bids[0].bid; bestIdx = 0;
+      for (var j = 1; j < bids.length; j++) {
+        if (bids[j].bid < minBid) { minBid = bids[j].bid; bestIdx = j; }
+        if (bids[j].bid > maxBidVal) maxBidVal = bids[j].bid;
+      }
+    }
+    if (budget > 0) maxBidAllowed = round2(budget / (1 + contPct));
+
+    var valueAdded = round2(afterValue - homeValue);
+    var gainPct = homeValue > 0 ? valueAdded / homeValue : 0;
+
+    var bestBid = 0, bestName = "", contAmt = 0, allIn = 0, budgetGap = 0, netGain = 0, roi = 0, recoup = 0;
+    var costPerSqft = 0, bidPerSqft = 0, budgetPerSqft = area > 0 ? budget / area : 0;
+    var spread = 0, spreadPct = 0, overBudget = false, overAmt = 0, bidCount = bids.length;
+
+    for (var k = 0; k < bids.length; k++) {
+      var x = bids[k];
+      x.isBest = (k === bestIdx);
+      x.valueAdded = valueAdded;
+      x.budgetGap = round2(budget - x.allIn);
+      x.over = budget > 0 && x.allIn > budget + 0.005;
+      x.netGain = round2(valueAdded - x.allIn);
+      x.roi = x.allIn > 0 ? x.netGain / x.allIn : 0;
+      x.recoup = x.allIn > 0 ? valueAdded / x.allIn : 0;
+      x.perSqft = area > 0 ? x.allIn / area : 0;
+      x.bidPerSqft = area > 0 ? x.bid / area : 0;
+    }
+
+    if (bids.length) {
+      var best = bids[bestIdx];
+      bestBid = best.bid; bestName = best.name; contAmt = best.contingency; allIn = best.allIn;
+      budgetGap = best.budgetGap; overBudget = best.over; overAmt = overBudget ? round2(best.allIn - budget) : 0;
+      netGain = best.netGain; roi = best.roi; recoup = best.recoup;
+      costPerSqft = best.perSqft; bidPerSqft = best.bidPerSqft;
+      spread = round2(maxBidVal - minBid);
+      spreadPct = minBid > 0 ? spread / minBid : 0;
+    }
+
+    var cats = [];
+    for (var c = 0; c < CATS.length; c++) {
+      var cat = CATS[c];
+      var cw = w[cat.id];
+      var plan = round2(budget * cw);
+      cats.push({ id: cat.id, label: cat.label, weight: cw, plan: plan, perSqft: area > 0 ? plan / area : 0 });
+    }
+
+    return {
+      scope: skey, scopeLabel: scope.label,
+      budget: budget, area: area, contingencyPct: contPct, homeValue: homeValue, afterValue: afterValue,
+      bids: bids, bidCount: bidCount, bestName: bestName, bestBid: bestBid,
+      contingencyAmt: contAmt, allIn: allIn, budgetGap: budgetGap, overBudget: overBudget, overAmt: overAmt,
+      maxBidAllowed: maxBidAllowed, valueAdded: valueAdded, gainPct: gainPct, netGain: netGain,
+      roi: roi, recoup: recoup, costPerSqft: costPerSqft, bidPerSqft: bidPerSqft, budgetPerSqft: budgetPerSqft,
+      spread: spread, spreadPct: spreadPct, cats: cats
+    };
+  }
+
+  function read() {
+    return {
+      budget: Math.max(0, num($("budget"), 0)),
+      area: Math.max(0, num($("area"), 0)),
+      scope: $("scope").value,
+      contingencyPct: clamp(num($("contingency"), 0), 0, 60),
+      bidA: Math.max(0, num($("bidA"), 0)),
+      bidB: Math.max(0, num($("bidB"), 0)),
+      bidC: Math.max(0, num($("bidC"), 0)),
+      homeValue: Math.max(0, num($("homeValue"), 0)),
+      afterValue: Math.max(0, num($("afterValue"), 0))
+    };
+  }
+
+  function renderBids(r) {
+    var html = "";
+    if (!r.bids.length) {
+      html = "<tr><td colspan='4'>Enter at least one contractor bid.</td></tr>";
+    } else {
+      for (var i = 0; i < r.bids.length; i++) {
+        var b = r.bids[i];
+        html += "<tr" + (b.isBest ? ' class="best"' : "") + ">" +
+          "<td><b>" + b.name + "</b>" + (b.isBest ? "<span class='st pick'>lowest</span>" : "") +
+          "<span class='sub'>" + money0(b.bid) + " + " + money0(b.contingency) + " contingency</span></td>" +
+          '<td class="r">' + money0(b.allIn) + "</td>" +
+          '<td class="r ' + (b.budgetGap < 0 ? "neg" : "pos") + '">' + signedMoney0(b.budgetGap) + "</td>" +
+          '<td class="r">' + roiStr(b.roi) + "</td></tr>";
+      }
+    }
+    $("bidBody").innerHTML = html;
+
+    var lad = "";
+    for (var k = 0; k < r.bids.length; k++) {
+      var x = r.bids[k];
+      lad += "<tr" + (x.isBest ? ' class="bestrow"' : "") + ">" +
+        "<td><b>" + x.name + "</b></td>" +
+        '<td class="r">' + money0(x.bid) + "</td>" +
+        '<td class="r">' + money0(x.contingency) + "</td>" +
+        '<td class="r">' + money0(x.allIn) + "</td>" +
+        '<td class="r">' + signedMoney0(x.budgetGap) + "</td>" +
+        '<td class="r">' + money2(x.perSqft) + "</td>" +
+        '<td class="r">' + roiStr(x.roi) + "</td>" +
+        '<td class="r">' + pct1(x.recoup) + "</td></tr>";
+    }
+    if (!r.bids.length) lad = "<tr><td colspan='8'>Enter at least one contractor bid to compare.</td></tr>";
+    $("bidLadderBody").innerHTML = lad;
+  }
+
+  function renderRooms(r) {
+    var html = "";
+    for (var i = 0; i < r.cats.length; i++) {
+      var c = r.cats[i];
+      html += "<tr><td>" + c.label + "</td>" +
+        '<td class="r">' + pctW(c.weight) + "</td>" +
+        '<td class="r">' + money0(c.plan) + "</td>" +
+        '<td class="r">' + money2(c.perSqft) + "</td></tr>";
+    }
+    html += '<tr class="total"><td>Total</td><td class="r">100%</td><td class="r">' + money0(r.budget) + "</td>" +
+      '<td class="r">' + money2(r.budgetPerSqft) + "</td></tr>";
+    $("roomBody").innerHTML = html;
+  }
+
+  function contRow(pct, inp, isHere) {
+    var x = calculateRenovation(Object.assign({}, inp, { contingencyPct: pct }));
+    return "<tr" + (isHere ? ' class="here"' : "") + ">" +
+      "<td>" + pct.toFixed(1).replace(/\.0$/, "") + "%</td>" +
+      '<td class="r">' + money0(x.contingencyAmt) + "</td>" +
+      '<td class="r">' + money0(x.allIn) + "</td>" +
+      '<td class="r">' + signedMoney0(x.budgetGap) + "</td>" +
+      '<td class="r">' + roiStr(x.roi) + "</td></tr>";
+  }
+
+  function gainRow(pct, inp, isHere) {
+    var x = calculateRenovation(inp);
+    var added = round2(x.homeValue * pct);
+    var roi = x.allIn > 0 ? (added - x.allIn) / x.allIn : 0;
+    var recoup = x.allIn > 0 ? added / x.allIn : 0;
+    return "<tr" + (isHere ? ' class="here"' : "") + ">" +
+      "<td>" + pctW(pct) + "</td>" +
+      '<td class="r">' + money0(added) + "</td>" +
+      '<td class="r">' + signedMoney0(added - x.allIn) + "</td>" +
+      '<td class="r">' + roiStr(roi) + "</td>" +
+      '<td class="r">' + pct1(recoup) + "</td></tr>";
+  }
+
+  function render() {
+    var inp = read();
+    var r = calculateRenovation(inp);
+
+    /* big number */
+    if (r.bids.length) {
+      $("roiBig").textContent = roiStr(r.roi);
+      $("roiLab").textContent = "at " + r.bestName + " \u2014 " + money0(r.allIn) + " all-in for " + money0(r.valueAdded) + " of added value \u00b7 " + signedMoney0(r.netGain) + " net";
+    } else {
+      $("roiBig").textContent = "\u2014";
+      $("roiLab").textContent = "enter at least one contractor bid to compare";
+    }
+
+    /* res CTA */
+    $("rcBidName").textContent = r.bestName || "Bid A";
+    $("rcBid").textContent = money0(r.bestBid);
+    $("rcContPct").textContent = (r.contingencyPct * 100).toFixed(1).replace(/\.0$/, "") + "%";
+    $("rcCont").textContent = money0(r.contingencyAmt);
+    $("rcAllIn").textContent = money0(r.allIn);
+    $("rcGap").textContent = money0(r.bids.length ? Math.abs(r.budgetGap) : 0);
+    $("rcGapWord").textContent = r.bids.length ? (r.budgetGap < -0.005 ? "over" : (r.budgetGap > 0.005 ? "under" : "exactly on")) : "against";
+    $("rcBudget").textContent = money0(r.budget);
+    $("rcSqft").textContent = money2(r.costPerSqft);
+    $("rcAdded").textContent = money0(r.valueAdded);
+    $("rcRoi").textContent = roiStr(r.roi);
+    $("rcRecoup").textContent = pct1(r.recoup);
+
+    /* stats */
+    $("rsAllIn").textContent = money0(r.allIn);
+    $("rsAllInSub").textContent = (r.bestName || "Bid A") + " " + money0(r.bestBid) + " + " + (r.contingencyPct * 100).toFixed(1).replace(/\.0$/, "") + "% contingency " + money0(r.contingencyAmt);
+    $("rsGap").textContent = signedMoney0(r.budgetGap);
+    $("rsGap").className = "v " + (r.budgetGap < 0 ? "neg" : "acc");
+    $("rsGapSub").textContent = "budget " + money0(r.budget) + " \u00b7 max bid " + money0(r.maxBidAllowed);
+    $("rsAdded").textContent = money0(r.valueAdded);
+    $("rsAddedSub").textContent = money0(r.homeValue) + " \u2192 " + money0(r.afterValue) + " \u00b7 recoups " + pct1(r.recoup);
+
+    /* ledger */
+    $("lBudget").textContent = money0(r.budget);
+    $("lArea").textContent = intStr(r.area) + " sq ft";
+    $("lAreaSub").textContent = "budget per sq ft " + money2(r.budgetPerSqft);
+    $("lBid").textContent = money0(r.bestBid);
+    $("lBidSub").textContent = (r.bestName || "lowest bid") + " \u00b7 " + money2(r.bidPerSqft) + " a sq ft before contingency";
+    $("lCont").textContent = money0(r.contingencyAmt);
+    $("lContSub").textContent = (r.contingencyPct * 100).toFixed(1).replace(/\.0$/, "") + "% \u00d7 " + money0(r.bestBid) + " \u2014 hold it back for change orders";
+    $("lAllIn").textContent = money0(r.allIn);
+    $("lAllInSub").textContent = "bid + contingency";
+    $("lGap").textContent = signedMoney0(r.budgetGap);
+    $("lGap").className = "r " + (r.budgetGap < 0 ? "neg" : "pos");
+    $("lGapSub").textContent = "highest bid that fits " + money0(r.budget) + " at " + (r.contingencyPct * 100).toFixed(1).replace(/\.0$/, "") + "% is " + money0(r.maxBidAllowed);
+    $("lHome").textContent = money0(r.homeValue);
+    $("lAfter").textContent = money0(r.afterValue);
+    $("lAdded").textContent = money0(r.valueAdded);
+    $("lAddedSub").textContent = pct1(r.gainPct) + " of today\u2019s value";
+    $("lNet").textContent = signedMoney0(r.netGain);
+    $("lRoi").textContent = roiStr(r.roi);
+    $("lRecoup").textContent = pct1(r.recoup);
+    $("lRecoupSub").textContent = money0(r.valueAdded) + " \u00f7 " + money0(r.allIn);
+    $("lSqft").textContent = money2(r.costPerSqft);
+    $("lSqftSub").textContent = r.area > 0 ? money0(r.allIn) + " \u00f7 " + intStr(r.area) + " sq ft" : "enter the finished area in sq ft";
+
+    renderBids(r);
+    renderRooms(r);
+
+    /* callouts */
+    $("cgCont").textContent = money0(r.contingencyAmt);
+    $("cgContSub").textContent = (r.contingencyPct * 100).toFixed(1).replace(/\.0$/, "") + "% of " + money0(r.bestBid) + " \u2014 change orders draw from it";
+    $("cgMax").textContent = money0(r.maxBidAllowed);
+    $("cgMaxSub").textContent = money0(r.budget) + " \u00f7 " + (1 + r.contingencyPct).toFixed(2) + " \u2014 any higher bid breaks the budget";
+
+    /* ladders */
+    var cs = [10, 12, 15, 18, 20];
+    var curC = Math.round(r.contingencyPct * 1000) / 10;
+    if (cs.indexOf(curC) === -1 && curC > 0) cs.push(curC);
+    cs.sort(function (a, b) { return a - b; });
+    $("contBody").innerHTML = cs.map(function (c) { return contRow(c, inp, Math.abs(c / 100 - r.contingencyPct) < 0.0005); }).join("");
+
+    var gs = [0.05, 0.08, 0.10, 0.15, 0.20];
+    var curG = Math.round(r.gainPct * 1000) / 1000;
+    if (curG > 0 && gs.indexOf(curG) === -1) gs.push(curG);
+    gs.sort(function (a, b) { return a - b; });
+    $("gainBody").innerHTML = gs.map(function (g) { return gainRow(g, inp, Math.abs(g - r.gainPct) < 0.0005 || Math.abs(g - curG) < 0.0005); }).join("");
+
+    /* warnings */
+    var msgs = [];
+    if (r.budget <= 0) msgs.push("Enter a renovation budget to compare bids and split the rooms.");
+    if (!r.bids.length) msgs.push("Enter at least one contractor bid to compare (three quotes is the usual practice).");
+    if (r.area <= 0) msgs.push("Enter the finished area in sq ft to see cost per square foot.");
+    if (r.bidCount === 1) msgs.push("Only one bid entered \u2014 three quotes are the usual comparison; the other two bid columns are blank.");
+    if (r.overBudget && r.bids.length) {
+      msgs.push(r.bestName + "'s all-in " + money0(r.allIn) + " is " + money0(r.overAmt) + " over your " + money0(r.budget) + " budget. At " + (r.contingencyPct * 100).toFixed(1).replace(/\.0$/, "") + "% contingency the highest bid that stays on budget is " + money0(r.maxBidAllowed) + " \u2014 or raise the budget to " + money0(r.allIn) + ".");
+    } else if (r.bids.length && r.budgetGap > 0.005) {
+      msgs.push(r.bestName + "'s all-in " + money0(r.allIn) + " leaves " + money0(r.budgetGap) + " under your " + money0(r.budget) + " budget (max bid " + money0(r.maxBidAllowed) + ").");
+    }
+    if (r.contingencyPct < 0.10) msgs.push("Contingency is " + pctW(r.contingencyPct) + " \u2014 below the 10\u201320% band usually held back for renovations (15% is the default). Older homes or structural work lean to 20%.");
+    if (r.contingencyPct > 0.20) msgs.push("Contingency is " + pctW(r.contingencyPct) + " \u2014 above the usual 10\u201320% band; make sure it is padding for unknowns and not covering missing scope lines.");
+    if (r.bids.length >= 2 && r.spreadPct > 0.20) {
+      var maxName = "", minName = "";
+      var maxB = -1;
+      for (var m = 0; m < r.bids.length; m++) {
+        if (r.bids[m].bid > maxB) { maxB = r.bids[m].bid; maxName = r.bids[m].name; }
+        if (r.bids[m].isBest) minName = r.bids[m].name;
+      }
+      msgs.push(maxName + " is " + pct1(r.spreadPct) + " above " + minName + " (" + money0(r.spread) + " spread) \u2014 check that all three bids cover the same line-for-line scope before treating the lowest as apples to apples.");
+    }
+    if (r.bids.length) {
+      if (r.valueAdded <= 0) msgs.push("Expected value after renovation (" + money0(r.afterValue) + ") is not above today\u2019s value (" + money0(r.homeValue) + ") \u2014 value added is " + signedMoney0(r.valueAdded) + ", so the ROI is negative at this bid.");
+      else if (r.roi < 0) msgs.push("At " + r.bestName + " the added value (" + money0(r.valueAdded) + ") does not cover the " + money0(r.allIn) + " all-in cost: ROI is " + roiStr(r.roi) + " (" + pct1(r.recoup) + " recouped).");
+    }
+    var wEl = $("warn");
+    if (msgs.length) { wEl.hidden = false; wEl.textContent = msgs.join(" "); } else { wEl.hidden = true; wEl.textContent = ""; }
+  }
+
+  /* ---------- presets ---------- */
+  var PRESETS = {
+    kitchen:  { budget: 60000, area: 1800, scope: "kitchen", contingency: 15, bidA: 58000, bidB: 63500, bidC: 71000, homeValue: 520000, afterValue: 595000 },
+    whole:    { budget: 120000, area: 2400, scope: "whole", contingency: 15, bidA: 112000, bidB: 124000, bidC: 139500, homeValue: 480000, afterValue: 615000 },
+    basement: { budget: 45000, area: 900, scope: "basement", contingency: 20, bidA: 46000, bidB: 43000, bidC: 49000, homeValue: 560000, afterValue: 612000 },
+    outdoor:  { budget: 22000, area: 1600, scope: "outdoor", contingency: 10, bidA: 21500, bidB: 24000, bidC: 26500, homeValue: 430000, afterValue: 462000 }
+  };
+
+  document.querySelectorAll(".presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")];
+      if (!p) return;
+      Object.keys(p).forEach(function (k) {
+        var el = $(k);
+        if (el) el.value = p[k];
+      });
+      render();
+    });
+  });
+
+  ["budget", "area", "scope", "contingency", "bidA", "bidB", "bidC", "homeValue", "afterValue"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  render();
+
+  /* Expose for testing (no effect on the page) */
+  window.KoraKitRenovation = { calculateRenovation: calculateRenovation, SCOPES: SCOPES, CATS: CATS };
+})();
+</script>
+</body>
+</html>
