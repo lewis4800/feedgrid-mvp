@@ -422,7 +422,7 @@ STATES = [
       "Does Montana charge sales tax on a remodel?",
       "No — Montana has no general sales tax, so a remodel carries no state sales tax on materials or labour. Montana's Department of Labor & Industry does require construction contractor registration once a contractor has employees (a $70 application and workers' comp for the crew), and electrical and plumbing work is state-licensed. On the {home} median Montana home a {minor} minor kitchen is priced off the regional cost index of {index} with no tax line.",
       "Montana Department of Labor & Industry — Construction Contractor Registration",
-      "https://erd.dli.mt.gov/work-comp-regulations/montana-contractor/construction-contractor-registration"),
+      "https://erd.dli.mt.gov/work-comp-regulations/montana-contractor"),
 
     R("Nebraska", "NE", "nebraska", "west-north-central", None, 5.50, 5.50, "materials",
       "Nebraska's state sales tax is 5.5% (local rates average 1.48%, 6.98% combined). Contractor labour has not been taxable since October 2007; the contractor pays tax on materials as the consumer (depending on the contractor option chosen).",
@@ -624,7 +624,7 @@ STATES = [
       "West Virginia's licence starts at $5,000 on a home — check the Contractor Licensing Board number, and make sure the contract is written as a capital improvement so labour is not taxed.",
       "When does a West Virginia remodel need a contractor licence?",
       "The West Virginia Contractor Licensing Board licenses residential contractors for jobs of $5,000 or more (commercial from $25,000), with painting and landscaping excluded under W. Va. Code 30-42. Repair and non-capital improvements are taxed on labour and materials, while a capital improvement is not taxed on the invoice and the contractor pays tax on materials. On the {home} median West Virginia home a {minor} minor kitchen is above the $5,000 line, so check the licence and the capital-improvement language in the contract.",
-      "West Virginia Contractor Licensing Board (W. Va. Code 30-42)", "https://code.wvlegislature.gov/30-42-3/"),
+      "West Virginia Contractor Licensing Board (W. Va. Code 30-42)", "https://www.wvlegislature.gov/wvcode/ChapterEntire.cfm?chap=30&art=42"),
 
     R("Wisconsin", "WI", "wisconsin", "east-north-central", "Milwaukee", 5.00, 5.00, "materials",
       "Wisconsin's state sales tax is 5% (local rates average 0.72%, 5.72% combined). Real property repair is not taxable (furnaces, AC units and water heaters are), and landscaping and lawn care are taxed; the contractor pays tax on materials as the consumer.",
