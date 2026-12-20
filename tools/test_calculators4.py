@@ -294,7 +294,7 @@ def main():
             log(body.count("-calculator.html") >= 10, "sitemap.xml: 계산기 10종 URL", str(body.count("-calculator.html")))
             page.goto(base + "kits.html", wait_until="domcontentloaded")
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 14 and any("tiktok-shop-margin-calculator.html" in h for h in hrefs),
+            log(len(hrefs) == 15 and any("tiktok-shop-margin-calculator.html" in h for h in hrefs),
                 "kits.html: 무료 계산기 카드 14개", str(len(hrefs)))
 
             browser.close()

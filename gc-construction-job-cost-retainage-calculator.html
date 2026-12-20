@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GC Job Cost, Retainage &amp; Draw Schedule Calculator 2026 — Current Draw &amp; Margin | KoraKit Lab</title>
+<meta name="description" content="Free 2026 contractor calculator: contract, change orders, billing % complete, retainage % and paid to date, material, labor and subcontract cost → current draw due, retainage held, cash received, net margin and break-even % complete. No signup." />
+<meta name="keywords" content="construction job cost calculator, retainage calculator, progress billing calculator, draw schedule calculator, contractor margin calculator, pay application calculator, construction break even calculator, change order calculator, contractor job costing, retainage held, gc calculator" />
+<meta name="author" content="KoraKit Lab" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#F1EFE8" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/gc-construction-job-cost-retainage-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="GC Job Cost, Retainage &amp; Draw Schedule Calculator 2026 — current draw, retainage held, margin" />
+<meta property="og:description" content="$349,314 revised contract at 62% complete, 10% retainage and $162,495 paid → $32,422 current draw due, $21,657 retainage held, 27.4% net margin and 72.6% break-even." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/gc-construction-job-cost-retainage-calculator.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GC Job Cost, Retainage &amp; Draw Schedule Calculator 2026 — free" />
+<meta name="twitter:description" content="Contract, approved change orders, % complete, retainage %, paid to date and material / labor / subcontract cost → current draw due, retainage held, cash received, net margin and break-even % complete." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KoraKit GC Job Cost, Retainage & Draw Schedule Calculator (2026)",
+  "url": "https://lewis4800.github.io/feedgrid-mvp/gc-construction-job-cost-retainage-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free 2026 general contractor calculator: contract value, approved change orders, billing % complete, retainage % (flat or 10% to 5% step-down after 50% complete), paid to date and material, labor and subcontract cost → current draw due, retainage held, cash received, project net margin and break-even % complete. Runs entirely in the browser.",
+  "featureList": [
+    "Revised contract from contract value plus approved change orders",
+    "Progress billing: gross billings to date at the % complete",
+    "Retainage withheld, released and held — flat rate or 10% to 5% step-down after 50% complete",
+    "Current draw due = earned billings minus retainage held minus paid to date",
+    "Cash actually received after this draw and % of the revised contract",
+    "Project gross profit, net margin % and cost headroom",
+    "Revenue break-even % complete and cash break-even after retainage",
+    "Sensitivity tables for % complete, retainage rate and cost overruns",
+    "Works offline after load, no signup, no data sent"
+  ],
+  "publisher": { "@type": "Organization", "name": "KoraKit Lab", "url": "https://lewis4800.github.io/feedgrid-mvp/kits.html" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How is retainage calculated on a construction pay application?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Retainage is a percentage of each billing the owner holds back until the job is substantially complete and lien waivers are in. On the flat 10% sample: $349,314 revised contract × 62% complete = $216,574.68 of billings, × 10% = $21,657.47 withheld and held. Many contracts step down: the N°48 workbook default is 10% until 50% complete, then 5% — on the same job that holds $19,561.58 (a blended 9.03% of billings) and puts $2,096 more in this draw. Federal work caps retainage at 10% of the payment when progress is unsatisfactory (FAR 52.232-5(e))." } },
+    { "@type": "Question", "name": "What is a current draw and how is it calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is the amount due on this pay application (AIA G702 / G703). Gross billings to date = revised contract × % complete. Less retainage held, less what has already been paid: $216,574.68 − $21,657.47 − $162,495 = $32,422.21. If paid to date is more than earned less retainage, nothing is due this cycle. Cash actually received after this draw is $194,917.21 — the retained $21,657.47 is not in the bank yet." } },
+    { "@type": "Question", "name": "Do change orders change the contract and the draw?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only approved change orders do. Revised contract = contract + approved COs: $312,500 + $36,814 = $349,314. Price = cost × (1 + markup by type) — owner request 18%, unforeseen condition 15%, allowance selection 12%, design change 18%, owner credit 0% on the N°48 workbook Settings. Pending and rejected orders stay out of both the contract and the billing." } },
+    { "@type": "Question", "name": "What is the difference between revenue break-even and cash break-even?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Revenue break-even = job cost ÷ revised contract = $253,446 ÷ $349,314 = 72.6% complete. Cash break-even adds the retainage lag: the same cost ÷ (revised contract × (1 − retainage rate)) = $253,446 ÷ $314,382.60 = 80.6%. Until then, billing ahead of cost does not mean cash ahead of cost — the 10% is held until release." } },
+    { "@type": "Question", "name": "Which costs belong in a contractor job cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Material, labor (with burden), subcontract and equipment — the four mixes on the N°48 Job Cost tab. For whole-job margin enter the projected final cost; for margin to date enter actual cost. The workbook projects final = material + labor + equipment + MAX(committed, subcontract invoiced), so a job is never projected to finish below money already committed or billed." } },
+    { "@type": "Question", "name": "When is retainage released, and what stops a final draw?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually at substantial completion or after punch list and final lien waivers (AIA A201 §9.8.5 and §9.10; lien waiver types G901–G904). Before releasing a subcontractor's hold, check licence expiry, certificate of insurance, W-9 and whether the latest lien waiver is on file — on the N°48 sample 5 of 30 subcontract ledger lines are on hold and $46,055 is retained across eight jobs. Retainage law varies by state; confirm the contract terms." } },
+    { "@type": "Question", "name": "What is in the N°48 GC Job Cost, Retainage & Draw Schedule OS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A nine-tab Excel and Google Sheets workbook (1,750 formulas, 6 charts) plus a 14-page playbook, $13.90: Dashboard KPIs, 80-row Job Cost across 8 jobs and 10 cost codes, 28 change orders, 12 subcontractors with 30 ledger lines and lien-waiver holds, Retainage at 10% → 5%, 26 pay applications, 22 bank draws, a 13-week cash forecast and the new What-If Scenario Studio. It is on Etsy (listing 4643290794), Ko-fi (ko-fi.com/s/a1d7dd7cbc) and Payhip (payhip.com/b/XP4eo)." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#F1EFE8; --ink:#17242B; --muted:#5C696F; --faint:#8C989D; --rule:#D5D1C3;
+    --panel:#EAE7DA; --panel2:#DFDCCB; --accent:#1F4E79; --accent2:#B45309; --good:#1D6B4A; --bad:#9E2F22;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .meta-row{display:flex;justify-content:space-between;gap:12px;padding:22px 0 10px;border-bottom:1px solid var(--rule);
+    font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .meta-row a{color:var(--accent2);text-decoration:none;letter-spacing:.12em}
+  .meta-row a:hover{text-decoration:underline}
+  .hero{padding:30px 0 6px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:780px;color:var(--muted);font-size:clamp(15px,1.7vw,18.5px);margin:0 0 8px}
+  .lede b{color:var(--ink)}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start;margin-top:26px}
+  .calc > *{min-width:0}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px;min-width:0}
+  .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-weight:700}
+  .card h2.sub-h{margin-top:22px;padding-top:14px;border-top:1px dashed var(--rule)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .field .hint{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px}
+  .input-wrap{position:relative}
+  .input-wrap .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-family:var(--mono);font-size:14px}
+  input[type=number],select{width:100%;padding:10px 12px 10px 30px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:600;-moz-appearance:textfield;appearance:textfield}
+  input[type=text]{width:100%;padding:10px 12px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--sans);font-size:14px;color:var(--ink);font-weight:600}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  select{padding-left:12px;font-family:var(--sans);font-weight:600;font-size:14px}
+  input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px;border-color:var(--accent2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .presets button{cursor:pointer;border:1px solid #C9BFa6;background:#FCFAF4;border-radius:999px;padding:6px 12px;font-family:var(--sans);
+    font-size:12.5px;font-weight:600;color:var(--muted)}
+  .presets button:hover{border-color:var(--accent2);color:var(--ink)}
+  details.adv{border-top:1px dashed var(--rule);padding-top:12px;margin-top:6px}
+  details.adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent2)}
+  details.adv .row3,details.adv .row2{margin-top:12px}
+
+  /* results */
+  .result{background:var(--ink);color:#F4EFE3;border-radius:14px;padding:24px;border:1px solid var(--ink);min-width:0}
+  .result h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3C7;margin:0 0 12px;font-weight:700}
+  .result h2.mt{margin-top:22px;padding-top:16px;border-top:1px solid #2C3338}
+  .bignum{font-family:var(--mono);font-weight:700;font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-.02em}
+  .bignum.pos{color:#8FE3B0}.bignum.neg{color:#FF9A85}
+  .biglab{font-size:12.5px;letter-spacing:.06em;color:#9AA6A8;margin-top:6px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stat{background:#1E2327;border:1px solid #2C3338;border-radius:10px;padding:12px 12px 10px}
+  .stat .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8A979B;font-weight:700}
+  .stat .v{font-family:var(--mono);font-weight:700;font-size:22px;margin-top:4px}
+  .stat .v.acc{color:#E9C46A}
+  .stat .v.pos{color:#8FE3B0}.stat .v.neg{color:#FF9A85}
+  .stat .s{font-size:11px;color:#7F8C90;margin-top:2px}
+
+  /* inline next-step CTA — full spreadsheet OS */
+  .res-cta{margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:#F7F3E9;color:var(--ink);border:1px solid #E9C46A;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .res-cta .rc-k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+  .res-cta .rc-line{font-size:14px;line-height:1.45;color:var(--ink);margin:0 0 10px}
+  .res-cta .rc-line b{font-family:var(--mono);font-weight:700}
+  .res-cta .rc-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;padding:10px 14px;border-radius:8px}
+  .res-cta .rc-btn:hover{background:var(--ink)}
+  .res-cta .rc-more{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .res-cta .rc-more a{color:var(--accent2);font-weight:600}
+  @media (max-width:560px){ .res-cta{padding:12px} .res-cta .rc-btn{display:block;text-align:center} }
+
+  table.ledger{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+  table.ledger td{padding:7px 0;border-bottom:1px solid #2A3135;vertical-align:top}
+  table.ledger td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.ledger tr.total td{border-bottom:none;border-top:1px solid #3A4348;font-weight:700;padding-top:10px}
+  table.ledger tr.total td.r{color:#8FE3B0}
+  table.ledger .sub{display:block;font-size:11px;color:#7F8C90;font-weight:400;margin-top:1px}
+
+  table.cmp{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px;min-width:520px}
+  table.cmp th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#7F8C90;text-align:right;padding:0 0 6px 10px;font-weight:700}
+  table.cmp th:first-child{text-align:left;padding-left:0}
+  table.cmp td{padding:7px 0;border-bottom:1px solid #2A3135;vertical-align:top}
+  table.cmp td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.cmp tr.total td{border-bottom:none;border-top:1px solid #3A4348;font-weight:700;padding-top:10px}
+  table.cmp tr.total td.r.acc{color:#E9C46A}
+  table.cmp tr.total td.r.pos{color:#8FE3B0}
+
+  .callout{margin-top:16px;background:#1E2327;border-left:4px solid #E9C46A;border-radius:8px;padding:12px 14px}
+  .callout .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;font-weight:700}
+  .callout .n{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:2px}
+  .callout .s{font-size:12px;color:#A9B3B5;margin-top:2px}
+  .callout.teal{border-left-color:#7FD1C0}.callout.teal .t{color:#7FD1C0}
+  .callout.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .callout.two > div{min-width:0}
+  .warn{margin-top:12px;background:#3A2320;border-left:4px solid #E07A5F;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#F2C7BC}
+  .note-foot{font-size:11.5px;color:#7F8C90;margin-top:14px;line-height:1.5}
+
+  .ladder{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .ladder h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+  .ladder p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .ladder table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ladder th,.ladder td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+  .ladder th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .ladder td.r,.ladder th.r{text-align:right;font-family:var(--mono)}
+  .ladder tr.here td{font-weight:700;background:rgba(31,78,121,.10)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .order-table{font-size:13px}
+  .order-table td, .order-table th{padding:6px 8px}
+  .order-table td.r{text-align:right;font-family:var(--mono);white-space:nowrap}
+
+  .explain{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .explain h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:700}
+  .explain .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .explain .box{background:#FCFAF4;border:1px solid var(--rule);border-radius:10px;padding:14px}
+  .explain .box b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+  .explain .box p{font-size:13px;color:var(--muted);margin:0}
+
+  .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
+  .cta{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .cta .num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .cta h3{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0}
+  .cta p{font-size:13.5px;color:var(--muted);margin:0}
+  .cta .btn{align-self:flex-start;margin-top:6px;display:inline-block;background:var(--ink);color:#F4EFE3;text-decoration:none;font-weight:700;
+    padding:10px 16px;border-radius:8px;font-size:14px}
+  .cta .btn:hover{background:var(--accent)}
+  .cta .url{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .cta .alt-links{font-size:12.5px;margin:2px 0 0}
+  .cta .alt-links a{color:var(--accent2);font-weight:600}
+
+  section.faq{margin-top:34px}
+  section.faq h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+  details.qa{border-bottom:1px solid var(--rule);padding:12px 0}
+  details.qa summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details.qa p{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:820px}
+
+  footer{margin:48px 0 0;padding:20px 0 34px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+
+  @media (max-width:920px){
+    .calc{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .card,.result{padding:18px;border-radius:12px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .stat-row .stat:first-child{grid-column:1 / -1}
+    .row2,.row3{grid-template-columns:1fr}
+    .callout.two{grid-template-columns:1fr}
+    .meta-row{flex-wrap:wrap}
+    table.ledger{font-size:12.5px}
+    .ladder{padding:16px}
+  }
+  @media print{
+    body{background:#fff}
+    .cta-grid,.res-cta,.faq,footer,.presets,.meta-row{display:none}
+    .result{background:#fff;color:#000;border:1px solid #000}
+    .result h2,.bignum,.stat .v,.callout .n{color:#000}
+    .stat,.callout{background:#f3f3f3;border-color:#999;color:#000}
+  }
+
+  /* conversion: kit preview shot + launch-sale flag */
+  .cta-main{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:center;padding:16px}
+  .cta-main .cta-shot{margin:0;min-width:0}
+  .cta-main .cta-prev{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);box-shadow:0 10px 24px rgba(0,0,0,.16);background:#fff}
+  .cta-main .cta-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .sale-flag{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.03em;line-height:1.25;padding:5px 10px;border-radius:999px}
+  .sale-flag:hover{background:var(--ink)}
+  .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
+  .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
+  .res-cta .rc-sale:hover{background:var(--ink)}
+  .res-cta .rc-price{display:inline-block;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:5px 9px;margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .res-cta .rc-price s{color:var(--muted);font-weight:600}
+  .res-cta .rc-price b{font-family:var(--mono);font-size:14.5px;color:var(--accent);font-weight:800}
+  .res-cta .rc-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .res-cta .rc-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .cta-main .cta-sale-price{display:inline-block;width:fit-content;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:0;font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .cta-main .cta-sale-price s{color:var(--muted);font-weight:600}
+  .cta-main .cta-sale-price b{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:800}
+  .cta-main .cta-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .cta-main .cta-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+  @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-row">
+    <span>KORAKIT LAB &middot; FREE TOOL &middot; N&deg;48 &middot; 2026</span>
+    <span><a href="./kits.html">All 55 kits &rarr;</a></span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Construction job costing &middot; 2026 progress billing, retainage &amp; draw schedule</p>
+    <h1>62% built. <em>$32,422 you can draw today.</em> $21,657 is still retained.</h1>
+    <p class="lede">Enter the contract value, approved change orders, % complete, retainage rate, what you have been paid and your material, labor and subcontract cost.
+      See the <b>current draw due</b>, <b>retainage held</b>, <b>cash actually received</b>, <b>project net margin</b> and the <b>break-even % complete</b> &mdash;
+      recalculated as you type. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <main>
+    <div class="calc">
+      <!-- ============ INPUTS ============ -->
+      <form class="card" id="form" autocomplete="off" novalidate>
+        <h2>The job &mdash; contract, change orders and billing</h2>
+
+        <div class="presets" role="group" aria-label="Example presets">
+          <button type="button" data-preset="bellview">Bellview whole-home &middot; 62% billed</button>
+          <button type="button" data-preset="stepdown">Step-down retainage &middot; 10% &rarr; 5%</button>
+          <button type="button" data-preset="final">100% billed &middot; retainage released</button>
+          <button type="button" data-preset="overrun">Cost overrun &middot; loss</button>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="contract">Contract value</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="contract" inputmode="decimal" min="0" step="1000" value="312500" />
+            </div>
+            <span class="hint">The signed contract sum before change orders &mdash; $312,500 on the sample job J-2602.</span>
+          </div>
+          <div class="field">
+            <label for="changeOrders">Approved change orders</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="changeOrders" inputmode="decimal" min="0" step="100" value="36814" />
+            </div>
+            <span class="hint">Only approved COs add to the contract &mdash; the four approved on J-2602 total $36,814.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="progressPct">Billed to date &mdash; % complete</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="progressPct" inputmode="decimal" min="0" max="100" step="0.1" value="62" />
+            </div>
+            <span class="hint">Work put in place and billed on the schedule of values &mdash; 62% on the sample.</span>
+          </div>
+          <div class="field">
+            <label for="retainagePct">Retainage rate %</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="retainagePct" inputmode="decimal" min="0" max="100" step="0.5" value="10" />
+            </div>
+            <span class="hint">Withheld from each pay application &mdash; 10% is standard (FAR 52.232-5 caps federal work at 10%).</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="paidToDate">Paid to date</label>
+          <div class="input-wrap"><span class="pre">$</span>
+            <input type="number" id="paidToDate" inputmode="decimal" min="0" step="100" value="162495" />
+          </div>
+          <span class="hint">Cash the owner has actually paid you on this job &mdash; $162,495 on the sample (four paid pay applications).</span>
+        </div>
+
+        <h2 class="sub-h">Job cost &mdash; material, labor and subcontract</h2>
+
+        <div class="row3">
+          <div class="field">
+            <label for="material">Material cost</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="material" inputmode="decimal" min="0" step="100" value="94610" />
+            </div>
+            <span class="hint">Whole-job projected final.</span>
+          </div>
+          <div class="field">
+            <label for="labor">Labor cost</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="labor" inputmode="decimal" min="0" step="100" value="57910" />
+            </div>
+            <span class="hint">Own crews, with burden.</span>
+          </div>
+          <div class="field">
+            <label for="subcontract">Subcontract cost</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="subcontract" inputmode="decimal" min="0" step="100" value="88760" />
+            </div>
+            <span class="hint">Sub contracts, whole job.</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>Retainage step-down, released retainage and equipment cost</summary>
+          <div class="row3">
+            <div class="field">
+              <label for="stepDown">Retainage step-down</label>
+              <select id="stepDown" aria-label="Retainage step-down">
+                <option value="no" selected>No &mdash; flat rate on every billing</option>
+                <option value="yes">Yes &mdash; N&deg;48 default: rate to 50%, then half</option>
+              </select>
+              <span class="hint">Step-down holds 10% until 50% complete, then 5%.</span>
+            </div>
+            <div class="field">
+              <label for="retainageReleased">Retainage released to date</label>
+              <div class="input-wrap"><span class="pre">$</span>
+                <input type="number" id="retainageReleased" inputmode="decimal" min="0" step="100" value="0" />
+              </div>
+              <span class="hint">Paid back to you on release &mdash; held = withheld &minus; released.</span>
+            </div>
+            <div class="field">
+              <label for="otherCost">Equipment &amp; other cost</label>
+              <div class="input-wrap"><span class="pre">$</span>
+                <input type="number" id="otherCost" inputmode="decimal" min="0" step="100" value="12166" />
+              </div>
+              <span class="hint">Equipment, permits, other job cost.</span>
+            </div>
+          </div>
+        </details>
+
+        <p class="hint" style="margin:14px 0 0;color:var(--faint);font-size:11.5px">
+          Revised contract = contract value + approved change orders &middot; gross billings to date = revised contract &times; % complete &middot;
+          retainage withheld = billings &times; rate (step-down: the rate to 50% complete, half the rate after) &middot; retainage held = withheld &minus; released &middot;
+          current draw due = gross billings &minus; retainage held &minus; paid to date &middot; cash received after this draw = paid to date + current draw due &middot;
+          job cost = material + labor + subcontract + equipment &middot; net margin = (revised contract &minus; job cost) &divide; revised contract &middot;
+          revenue break-even = job cost &divide; revised contract &middot; cash break-even = job cost &divide; (revised contract &times; (1 &minus; full-completion retainage rate)).
+        </p>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="result" id="result" aria-live="polite">
+        <h2>Current draw, retainage held and job margin</h2>
+        <div id="drawBig" class="bignum pos">$32,422</div>
+        <div class="biglab" id="drawLab">current draw due &middot; 62% billed &middot; $216,575 earned &minus; $21,657 retainage &minus; $162,495 paid</div>
+
+        <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
+          <a class="rc-sale" href="https://www.etsy.com/listing/4643290794" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$13.90</s> &rarr; <b>$11.12</b></p>
+          <div class="rc-k">N&deg;48 &middot; GC Job Cost, Change Order &amp; Draw Schedule OS &middot; $13.90 Launch Price</div>
+          <p class="rc-line">This job carries <b id="rcDraw">$32,422</b> in current draw due and <b id="rcHeld">$21,657</b> in retainage held at <b id="rcProg">62%</b> complete. The full OS runs 80 job-cost lines across 8 jobs, 28 change orders, 30 subcontract ledger lines, 26 pay applications and 22 bank draws with a 13-week cash forecast, plus the new What-If Scenario Studio: 9 tabs, 1,750 formulas.</p>
+          <a class="rc-btn" href="https://ko-fi.com/s/a1d7dd7cbc" target="_blank" rel="noopener" data-kit="kit-48">Get the full GC Job Cost OS (Excel + Google Sheets)</a>
+          <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 1,750 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
+          <p class="rc-more">Kit card on the hub: <a href="./kits.html#kit-48">N&deg;48 GC Job Cost &amp; Draw Schedule OS &mdash; $13.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/XP4eo" target="_blank" rel="noopener">GC Job Cost OS &mdash; $13.90</a> &middot; on Etsy: <a href="https://www.etsy.com/listing/4643290794" target="_blank" rel="noopener">Contractor Job Cost Spreadsheet &mdash; $13.90</a>.</p>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="k">Retainage held &middot; cumulative</div>
+            <div class="v acc" id="rsHeld">$21,657</div>
+            <div class="s" id="rsHeldSub">10% of $216,575 earned &middot; released $0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Cash received &middot; after this draw</div>
+            <div class="v pos" id="rsCash">$194,917</div>
+            <div class="s" id="rsCashSub">$162,495 paid + $32,422 this draw &middot; 55.8% of revised contract</div>
+          </div>
+          <div class="stat">
+            <div class="k">Project net margin</div>
+            <div class="v" id="rsMargin">27.4%</div>
+            <div class="s" id="rsMarginSub">GP $95,868 on $349,314 revised &middot; cost $253,446</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="cmp" aria-label="Flat retainage vs step-down retainage">
+            <thead><tr><th>At <span id="cmpProg">62%</span> complete</th><th>Flat retainage</th><th>Step-down after 50%</th></tr></thead>
+            <tbody>
+              <tr><td>Retainage rate on billings to date</td><td class="r" id="cmpFlatRate">10.00%</td><td class="r" id="cmpStepRate">9.03%</td></tr>
+              <tr><td>Retainage withheld</td><td class="r" id="cmpFlatWithheld">$21,657.47</td><td class="r" id="cmpStepWithheld">$19,561.58</td></tr>
+              <tr><td>Retainage released</td><td class="r" id="cmpFlatReleased">$0.00</td><td class="r" id="cmpStepReleased">$0.00</td></tr>
+              <tr><td>Retainage held</td><td class="r" id="cmpFlatHeld">$21,657.47</td><td class="r" id="cmpStepHeld">$19,561.58</td></tr>
+              <tr><td>Net billable to date</td><td class="r" id="cmpFlatNet">$194,917.21</td><td class="r" id="cmpStepNet">$197,013.10</td></tr>
+              <tr><td>Current draw due</td><td class="r" id="cmpFlatDraw">$32,422.21</td><td class="r" id="cmpStepDraw">$34,518.10</td></tr>
+              <tr><td>Cash received after this draw</td><td class="r" id="cmpFlatCash">$194,917.21</td><td class="r" id="cmpStepCash">$197,013.10</td></tr>
+              <tr><td>Cash break-even progress</td><td class="r" id="cmpFlatBe">80.6%</td><td class="r" id="cmpStepBe">78.4%</td></tr>
+              <tr class="total"><td>Step-down adds to this draw</td><td class="r">&mdash;</td><td class="r pos" id="cmpStepGain">+$2,096</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <table class="ledger" aria-label="Contract, billing, retainage and job cost ledger">
+          <tbody>
+            <tr><td>Contract value</td><td class="r" id="lContract">$312,500</td></tr>
+            <tr><td>Approved change orders</td><td class="r" id="lCo">+$36,814</td></tr>
+            <tr class="total"><td>Revised contract</td><td class="r" id="lRevised">$349,314</td></tr>
+            <tr><td>Gross billings to date<span class="sub" id="lEarnedSub">62% complete &times; $349,314 revised contract</span></td><td class="r" id="lEarned">$216,574.68</td></tr>
+            <tr><td>Retainage withheld<span class="sub" id="lWithheldSub">10% of billings to date</span></td><td class="r" id="lWithheld">$21,657.47</td></tr>
+            <tr><td>Retainage released<span class="sub">paid back to date on release</span></td><td class="r" id="lReleased">$0.00</td></tr>
+            <tr><td>Retainage held<span class="sub">withheld &minus; released</span></td><td class="r" id="lHeld">$21,657.47</td></tr>
+            <tr><td>Net billable to date<span class="sub">gross billings &minus; retainage held</span></td><td class="r" id="lNet">$194,917.21</td></tr>
+            <tr><td>Less: paid to date</td><td class="r" id="lPaid">&minus;$162,495.00</td></tr>
+            <tr class="total"><td>Current draw due<span class="sub" id="lDrawSub">net billable &minus; paid to date</span></td><td class="r" id="lDraw">$32,422.21</td></tr>
+            <tr><td>Cash received after this draw<span class="sub">paid to date + current draw due</span></td><td class="r" id="lCash">$194,917.21</td></tr>
+            <tr><td>Job cost<span class="sub" id="lCostSub">material $94,610 + labor $57,910 + subcontract $88,760 + equipment $12,166</span></td><td class="r" id="lCost">$253,446</td></tr>
+            <tr><td>Gross profit &middot; net margin<span class="sub" id="lGpSub">27.44% of the revised contract</span></td><td class="r" id="lGp">$95,868</td></tr>
+            <tr><td>Break-even progress<span class="sub">job cost &divide; revised contract</span></td><td class="r" id="lBe">72.6%</td></tr>
+            <tr><td>Cash break-even progress<span class="sub" id="lBeCashSub">job cost &divide; (revised contract &times; (1 &minus; 10% retainage))</span></td><td class="r" id="lBeCash">80.6%</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout two">
+          <div>
+            <div class="t">Revenue break-even &middot; % complete</div>
+            <div class="n" id="coBeBig">72.6%</div>
+            <div class="s" id="coBeSub">earned billings cover $253,446 of job cost at 72.6% complete &middot; 10.6 points beyond today's 62%</div>
+          </div>
+          <div>
+            <div class="t">Cash break-even after retainage</div>
+            <div class="n" id="coBeCashBig">80.6%</div>
+            <div class="s" id="coBeCashSub">with 10% retainage, cash received covers $253,446 of cost at 80.6% complete &middot; 18.6 points beyond today's 62%</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warn" hidden></div>
+
+        <p class="note-foot">
+          Sample figures are editable and come from one fictional job &mdash; J-2602 Bellview Whole-Home Renovation of Sutton Ridge Builders (fictional sample, USD) &mdash; matched to the N&deg;48 workbook.
+          Retainage rates, costs and % complete are assumptions, not predictions or advice. Not legal, tax or accounting advice &mdash; confirm contract terms and lien-waiver law with your attorney and CPA.
+        </p>
+        <p class="note-foot" id="sources">
+          <b>Sources &amp; last checked: 20 December 2026.</b> Progress billing form and schedule of values &mdash; AIA Document G702 (Application and Certificate for Payment) and G703 (Continuation Sheet); retainage at substantial completion and final payment conditions &mdash; AIA A201 General Conditions &sect;9.8.5 and &sect;9.10; conditional and unconditional progress and final lien waivers &mdash; AIA G901&ndash;G904; federal retainage capped at 10% of the payment until satisfactory progress and released at substantial completion &mdash; FAR 52.232-5(e) (48 CFR); percentage-of-completion and exempt home-construction contracts &mdash; IRC &sect;460 and Treas. Reg. &sect;&sect;1.460-3, 1.460-4; accounting methods &mdash; IRS Publication 538.
+          <a href="https://help.aiacontracts.com/hc/en-us/articles/1500009387461-summary-g702-1992-application-and-certificate-for-payment" target="_blank" rel="noopener">AIA G702 summary</a> &middot;
+          <a href="https://contractdocs.aia.org/PreviewFiles/Preview_G703-1992.pdf" target="_blank" rel="noopener">AIA G703 sample</a> &middot;
+          <a href="https://contractdocs.aia.org/PreviewFiles/Preview_A201-2017.pdf" target="_blank" rel="noopener">AIA A201-2017</a> &middot;
+          <a href="https://learn.aiacontracts.com/articles/types-of-lien-waivers/" target="_blank" rel="noopener">AIA lien waiver types (G901&ndash;G904)</a> &middot;
+          <a href="https://www.acquisition.gov/far/52.232-5" target="_blank" rel="noopener">FAR 52.232-5</a> &middot;
+          <a href="https://www.irs.gov/pub/irs-pdf/p538.pdf" target="_blank" rel="noopener">IRS Publication 538</a> &middot;
+          <a href="https://www.ecfr.gov/current/title-26/section-1.460-3" target="_blank" rel="noopener">Treas. Reg. &sect;1.460-3</a> &middot;
+          <a href="https://www.ecfr.gov/current/title-26/section-1.460-4" target="_blank" rel="noopener">Treas. Reg. &sect;1.460-4</a>
+        </p>
+      </section>
+    </div>
+
+    <section class="ladder" aria-label="Billing percent complete sensitivity">
+      <h3>What each billing % complete does</h3>
+      <p>Same contract, retainage and cost &mdash; only the % complete changes. Your current <b id="ladderProgNote">62%</b> is the bold row; paid to date stays at $162,495.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>% complete</th><th class="r">Gross billings</th><th class="r">Retainage held</th><th class="r">Net billable</th><th class="r">Current draw due</th></tr></thead>
+          <tbody id="progressBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Current draw due = net billable &minus; paid to date, floored at $0. Rows below today&rsquo;s billing show $0 &mdash; you cannot draw a negative amount.</p>
+    </section>
+
+    <section class="ladder" aria-label="Retainage rate sensitivity">
+      <h3>What each retainage rate does</h3>
+      <p>The same job at different holdbacks. Your current rate is the bold row. Cash break-even is the % complete where cash actually received covers the $253,446 job cost.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Retainage rate</th><th class="r">Retainage held</th><th class="r">Net billable</th><th class="r">Current draw due</th><th class="r">Cash break-even</th></tr></thead>
+          <tbody id="retainageBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">0% retainage makes cash break-even equal revenue break-even. Above 100% means the job needs the released retainage to get back to cash break-even.</p>
+    </section>
+
+    <section class="ladder" aria-label="Cost overrun sensitivity">
+      <h3>What each cost overrun does</h3>
+      <p>Same contract and billing &mdash; only the job cost moves. Your current cost is the bold row.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Cost change</th><th class="r">Job cost</th><th class="r">Gross profit</th><th class="r">Net margin</th><th class="r">Break-even % complete</th></tr></thead>
+          <tbody id="costBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Break-even % complete = job cost &divide; revised contract. Past 100% the job loses money at any billing level.</p>
+    </section>
+
+    <section class="explain" aria-label="How the numbers work">
+      <h3>How the numbers work</h3>
+      <div class="grid">
+        <div class="box">
+          <b>1 &middot; Revised contract, not contract value</b>
+          <p>Contract value + approved change orders &mdash; $312,500 + $36,814 = <b>$349,314</b>. Only approved orders count; pending and rejected COs wait. Price = cost &times; (1 + markup by type): owner request 18%, unforeseen condition 15%, allowance 12%, design change 18%, owner credit 0% in the N&deg;48 workbook.</p>
+        </div>
+        <div class="box">
+          <b>2 &middot; Progress billing and retainage</b>
+          <p>Gross billings = revised contract &times; % complete &mdash; $349,314 &times; 62% = $216,574.68. Retainage is withheld from each pay application: 10% flat, or the N&deg;48 step-down &mdash; 10% until 50% complete, 5% after. Held = withheld &minus; released: <b>$21,657.47</b> flat, $19,561.58 with step-down.</p>
+        </div>
+        <div class="box">
+          <b>3 &middot; Current draw due</b>
+          <p>Earned billings &minus; retainage held &minus; paid to date: $216,574.68 &minus; $21,657.47 &minus; $162,495 = <b>$32,422.21</b>. That is what the owner pays on this application (AIA G702 / G703). Cash actually received after it is <b>$194,917</b> &mdash; the rest is retainage held until release.</p>
+        </div>
+        <div class="box">
+          <b>4 &middot; Net margin and break-even</b>
+          <p>Net margin = (revised contract &minus; job cost) &divide; revised contract = $95,868 &divide; $349,314 = <b>27.4%</b>. Revenue break-even = job cost &divide; revised contract = <b>72.6%</b> complete. With 10% retained, cash only covers cost at <b>80.6%</b> complete &mdash; the last $21,657 comes back on release.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-grid" aria-label="Next step">
+      <div class="cta cta-main">
+        <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-48.webp" width="640" height="480" decoding="async" alt="GC Job Cost, Change Order &amp; Draw Schedule OS — dashboard preview" /></figure>
+        <div class="cta-body">
+          <a class="sale-flag" href="https://www.etsy.com/listing/4643290794" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$13.90</s> &rarr; <b>$11.12</b></p>
+          <span class="num">N&deg;48 &middot; $13.90 Launch Price &middot; Ko-fi</span>
+          <h3>Contractor Job Cost, Change Order, Subcontractor Retainage &amp; Draw Schedule OS (2026)</h3>
+          <p>Nine-tab workbook + 14-page playbook: 1,750 live formulas, 6 charts, plus the new What-If Scenario Studio. 80-row job cost across 8 jobs and 10 cost codes, 28 change orders, 12 subcontractors and 30 ledger lines with lien-waiver holds, retainage at 10% &rarr; 5%, 26 pay applications, 22 bank draws and a 13-week cash forecast. Excel &amp; Google Sheets, no macros.</p>
+          <p class="cta-export">Export your numbers into the full 9-tab Excel &amp; Google Sheets OS</p>
+          <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 1,750 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
+          <a class="btn" href="https://ko-fi.com/s/a1d7dd7cbc" target="_blank" rel="noopener" data-kit="kit-48">Get the workbook &mdash; $13.90</a>
+          <span class="url">ko-fi.com/s/a1d7dd7cbc</span>
+          <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-48">N&deg;48 GC Job Cost &amp; Draw Schedule OS</a> &middot; Also on <a href="https://payhip.com/b/XP4eo" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://www.etsy.com/listing/4643290794" target="_blank" rel="noopener">Etsy</a></p>
+        </div>
+      </div>
+      <div class="cta">
+        <span class="num">N&deg;58 &middot; $11.90 &middot; Etsy</span>
+        <h3>Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS (2026)</h3>
+        <p>Bidding the whole remodel? Nine tabs, 2,622 formulas plus the new What-If Scenario Studio: 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator. Free tool: the renovation ROI &amp; bid calculator.</p>
+        <a class="btn" href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener" data-kit="kit-58-renovation">See the Renovation OS &mdash; $11.90</a>
+        <span class="url">etsy.com/listing/4644142674 &middot; Also on <a href="https://payhip.com/b/GnwaR" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://ko-fi.com/s/f93cff4a3a" target="_blank" rel="noopener">Ko-fi</a> &middot; <a href="./home-renovation-roi-bid-calculator.html">Renovation ROI calculator &rarr;</a></span>
+        <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-58-renovation">N&deg;58 Home Renovation OS</a></p>
+      </div>
+      <div class="cta">
+        <span class="num">All 55 kits</span>
+        <h3>KoraKit Lab &mdash; every kit in one place</h3>
+        <p>Etsy &amp; Airbnb profit spreadsheets, import and food-cost OS kits, SaaS finance, contractor and renovation kits, creator kits and Chrome extensions. $7.90&ndash;$29, instant download.</p>
+        <a class="btn" href="./kits.html">Browse the hub &rarr;</a>
+        <span class="url">lewis4800.github.io/feedgrid-mvp/kits.html</span>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions contractors ask before the next pay application</h2>
+      <details class="qa"><summary>How is retainage calculated on a construction pay application?</summary>
+        <p>Retainage is a percentage of each billing the owner holds back until the job is substantially complete and lien waivers are in. On the flat 10% sample &mdash; $349,314 revised contract &times; 62% complete = $216,574.68 of billings, &times; 10% = <b>$21,657.47</b> withheld and held. Many contracts step down: the N&deg;48 workbook default is <b>10% until 50% complete, then 5%</b> &mdash; on the same job that holds $19,561.58 (a blended 9.03% of billings) and puts <b>$2,096</b> more in this draw. Federal work caps retainage at 10% of the payment when progress is unsatisfactory (FAR 52.232-5(e)).</p></details>
+      <details class="qa"><summary>What is a current draw and how is it calculated?</summary>
+        <p>It is the amount due on this pay application (AIA G702 / G703). Gross billings to date = revised contract &times; % complete. Less retainage held, less what has already been paid: $216,574.68 &minus; $21,657.47 &minus; $162,495 = <b>$32,422.21</b>. If paid to date is more than earned less retainage, nothing is due this cycle. Cash actually received after this draw is $194,917.21 &mdash; the retained $21,657.47 is not in the bank yet.</p></details>
+      <details class="qa"><summary>Do change orders change the contract and the draw?</summary>
+        <p>Only approved change orders do. Revised contract = contract + approved COs: $312,500 + $36,814 = <b>$349,314</b>. Price = cost &times; (1 + markup by type) &mdash; owner request 18%, unforeseen condition 15%, allowance selection 12%, design change 18%, owner credit 0% on the N&deg;48 workbook Settings. Pending and rejected orders stay out of both the contract and the billing.</p></details>
+      <details class="qa"><summary>What is the difference between revenue break-even and cash break-even?</summary>
+        <p>Revenue break-even = job cost &divide; revised contract = $253,446 &divide; $349,314 = <b>72.6%</b> complete. Cash break-even adds the retainage lag: the same cost &divide; (revised contract &times; (1 &minus; retainage rate)) = $253,446 &divide; $314,382.60 = <b>80.6%</b>. Until then, billing ahead of cost does not mean cash ahead of cost &mdash; the 10% is held until release.</p></details>
+      <details class="qa"><summary>Which costs belong in a contractor job cost?</summary>
+        <p><b>Material, labor</b> (with burden), <b>subcontract</b> and <b>equipment</b> &mdash; the four mixes on the N&deg;48 Job Cost tab. For whole-job margin enter the projected final cost; for margin to date enter actual cost. The workbook projects final = material + labor + equipment + MAX(committed, subcontract invoiced), so a job is never projected to finish below money already committed or billed.</p></details>
+      <details class="qa"><summary>When is retainage released, and what stops a final draw?</summary>
+        <p>Usually at substantial completion or after punch list and final lien waivers (AIA A201 &sect;9.8.5 and &sect;9.10; lien waiver types G901&ndash;G904). Before releasing a subcontractor&rsquo;s hold, check licence expiry, certificate of insurance, W-9 and whether the latest lien waiver is on file &mdash; on the N&deg;48 sample 5 of 30 subcontract ledger lines are on hold and $46,055 is retained across eight jobs. Retainage law varies by state; confirm the contract terms.</p></details>
+      <details class="qa"><summary>What is in the N&deg;48 GC Job Cost, Retainage &amp; Draw Schedule OS?</summary>
+        <p>A nine-tab Excel and Google Sheets workbook (1,750 formulas, 6 charts) plus a 14-page playbook, $13.90: Dashboard KPIs, 80-row Job Cost across 8 jobs and 10 cost codes, 28 change orders, 12 subcontractors with 30 ledger lines and lien-waiver holds, Retainage at 10% &rarr; 5%, 26 pay applications, 22 bank draws, a 13-week cash forecast and the new What-If Scenario Studio. It is on <a href="https://www.etsy.com/listing/4643290794" target="_blank" rel="noopener">Etsy (listing 4643290794)</a>, <a href="https://ko-fi.com/s/a1d7dd7cbc" target="_blank" rel="noopener">Ko-fi</a> and <a href="https://payhip.com/b/XP4eo" target="_blank" rel="noopener">Payhip (payhip.com/b/XP4eo)</a>.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 KoraKit Lab &middot; Free tool &middot; Built by An Man &middot; <a href="mailto:polo4800@gmail.com">polo4800@gmail.com</a></span>
+    <span><a href="./kits.html">All kits</a> &middot; <a href="./etsy-fee-calculator.html">Etsy fee</a> &middot; <a href="./1099-tax-calculator.html">1099 tax</a> &middot; <a href="./airbnb-cohost-calculator.html">Airbnb co-host</a> &middot; <a href="./homebuyer-cash-to-close-calculator.html">Homebuyer cash-to-close</a> &middot; <a href="./import-tariff-landed-cost-calculator.html">Import landed cost</a> &middot; <a href="./restaurant-food-cost-calculator.html">Restaurant food cost</a> &middot; <a href="./saas-unit-economics-runway-calculator.html">SaaS runway</a> &middot; <a href="./tiktok-shop-margin-calculator.html">TikTok Shop margin</a> &middot; <a href="./debt-snowball-avalanche-fire-calculator.html">Debt snowball &amp; FIRE</a> &middot; <a href="./small-business-quarterly-tax-calculator.html">Quarterly tax</a> &middot; <a href="./wedding-budget-vendor-calculator.html">Wedding budget</a> &middot; <a href="./home-renovation-roi-bid-calculator.html">Renovation ROI</a> &middot; <a href="./airbnb-str-tax-depreciation-calculator.html">Airbnb STR tax</a> &middot; <a href="./youtube-rpm-creator-profit-calculator.html">YouTube RPM &amp; profit</a> &middot; <a href="./gc-construction-job-cost-retainage-calculator.html">GC retainage &amp; draw</a> &middot; <a href="./privacy.html">Privacy</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function num(el, fallback) {
+    var v = parseFloat(el && el.value);
+    return isFinite(v) ? v : fallback;
+  }
+  function max0(v) { return Math.max(0, isFinite(v) ? v : 0); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function rh(x) { return Math.floor(x + 0.5 + 1e-9); }
+  function round2(v) { return rh(v * 100) / 100; }
+
+  function money0(v) {
+    var neg = v < 0;
+    var s = Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function money2(v) {
+    var neg = v < 0;
+    var s = round2(Math.abs(v)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function signedMoney0(v) {
+    if (Math.abs(v) < 0.005) return "$0";
+    return (v > 0 ? "+" : "\u2212") + "$" + Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function signedMoney2(v) {
+    if (Math.abs(v) < 0.005) return "$0.00";
+    return (v > 0 ? "+" : "\u2212") + money2(Math.abs(v));
+  }
+  function pct1(v) { return (v * 100).toFixed(1) + "%"; }
+  function pct2(v) { return (v * 100).toFixed(2) + "%"; }
+  function pctW(w) { return (Math.round(w * 10) / 10).toFixed(1).replace(/\.0$/, "") + "%"; }
+  function beText(v) { return (v === null || !isFinite(v)) ? "\u2014" : pct1(v); }
+
+  /* ---------- pure: GC job cost, retainage and draw model ---------- */
+  function calculateGcJobCost(inp) {
+    var contract = max0(inp.contract);
+    var changeOrders = max0(inp.changeOrders);
+    var revised = contract + changeOrders;
+    var progressPct = clamp(isFinite(inp.progressPct) ? inp.progressPct : 0, 0, 100);
+    var p = progressPct / 100;
+    var ratePct = clamp(isFinite(inp.retainagePct) ? inp.retainagePct : 0, 0, 100);
+    var rate = ratePct / 100;
+    var paid = max0(inp.paidToDate);
+    var releasedIn = max0(inp.retainageReleased);
+    var stepDown = !!inp.stepDown;
+    var material = max0(inp.material), labor = max0(inp.labor), subcontract = max0(inp.subcontract), otherCost = max0(inp.otherCost);
+    var totalCost = material + labor + subcontract + otherCost;
+    var earnedRaw = revised * p;
+
+    function withheldAt(pp, step) {
+      if (step) {
+        var first = Math.min(pp, 0.5);
+        var second = Math.max(0, pp - 0.5);
+        return revised * (rate * first + (rate / 2) * second);
+      }
+      return revised * pp * rate;
+    }
+    function scenario(step) {
+      var withheldRaw = withheldAt(p, step);
+      var releasedRaw = Math.min(releasedIn, withheldRaw);
+      var heldRaw = withheldRaw - releasedRaw;
+      var netRaw = earnedRaw - heldRaw;
+      var drawRaw = netRaw - paid;
+      var drawDueRaw = Math.max(0, drawRaw);
+      var cashRaw = paid + drawDueRaw;
+      var fullBlend = step ? rate * 0.75 : rate;
+      var cashBe = (revised > 0 && (1 - fullBlend) > 1e-12) ? totalCost / (revised * (1 - fullBlend)) : null;
+      return {
+        withheldRaw: withheldRaw, releasedRaw: releasedRaw, heldRaw: heldRaw, netRaw: netRaw,
+        drawRaw: drawRaw, drawDueRaw: drawDueRaw, cashRaw: cashRaw, fullBlend: fullBlend, cashBreakEven: cashBe,
+        withheld: round2(withheldRaw), released: round2(releasedRaw), held: round2(heldRaw),
+        net: round2(netRaw), draw: round2(drawDueRaw), cash: round2(cashRaw),
+        rateOnBilled: earnedRaw > 0 ? withheldRaw / earnedRaw : 0
+      };
+    }
+    var cur = scenario(stepDown);
+    var flat = scenario(false);
+    var step = scenario(true);
+
+    var gpRaw = revised - totalCost;
+    var marginRaw = revised > 0 ? gpRaw / revised : 0;
+    var breakEven = revised > 0 ? totalCost / revised : null;
+
+    return {
+      contract: round2(contract), changeOrders: round2(changeOrders), revised: round2(revised),
+      progressPct: progressPct, progress: p, ratePct: ratePct, rate: rate, stepDown: stepDown,
+      paid: round2(paid), releasedIn: round2(releasedIn), releasedCapped: releasedIn > cur.withheldRaw + 1e-9,
+      material: round2(material), labor: round2(labor), subcontract: round2(subcontract), otherCost: round2(otherCost),
+      totalCost: round2(totalCost), earned: round2(earnedRaw),
+      withheld: cur.withheld, released: cur.released, held: cur.held, net: cur.net,
+      drawRaw: round2(cur.drawRaw), draw: cur.draw, cash: cur.cash, rateOnBilled: cur.rateOnBilled,
+      gp: round2(gpRaw), margin: marginRaw, breakEven: breakEven, cashBreakEven: cur.cashBreakEven,
+      fullBlend: cur.fullBlend, flat: flat, step: step
+    };
+  }
+
+  /* ---------- UI ---------- */
+  function read() {
+    return {
+      contract: Math.max(0, num($("contract"), 0)),
+      changeOrders: Math.max(0, num($("changeOrders"), 0)),
+      progressPct: clamp(num($("progressPct"), 0), 0, 100),
+      retainagePct: clamp(num($("retainagePct"), 0), 0, 100),
+      paidToDate: Math.max(0, num($("paidToDate"), 0)),
+      material: Math.max(0, num($("material"), 0)),
+      labor: Math.max(0, num($("labor"), 0)),
+      subcontract: Math.max(0, num($("subcontract"), 0)),
+      otherCost: Math.max(0, num($("otherCost"), 0)),
+      retainageReleased: Math.max(0, num($("retainageReleased"), 0)),
+      stepDown: $("stepDown").value === "yes"
+    };
+  }
+
+  var PROGRESS_LEVELS = [25, 50, 75, 100];
+  var RETAINAGE_LEVELS = [0, 5, 10, 15, 20];
+  var COST_LEVELS = [-10, -5, 0, 5, 10, 15];
+
+  function uniqSorted(arr) {
+    return arr.filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+  }
+
+  function progressRow(lv, inp, current) {
+    var x = calculateGcJobCost(Object.assign({}, inp, { progressPct: lv }));
+    var here = Math.abs(lv - current) < 0.05;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + pctW(lv) + " complete</td>" +
+      '<td class="r">' + money0(x.earned) + "</td>" +
+      '<td class="r">' + money0(x.held) + "</td>" +
+      '<td class="r">' + money0(x.net) + "</td>" +
+      '<td class="r">' + money0(x.draw) + "</td></tr>";
+  }
+
+  function retainageRow(rt, inp, current) {
+    var x = calculateGcJobCost(Object.assign({}, inp, { retainagePct: rt }));
+    var here = Math.abs(rt - current) < 0.05;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + pctW(rt) + " retainage</td>" +
+      '<td class="r">' + money0(x.held) + "</td>" +
+      '<td class="r">' + money0(x.net) + "</td>" +
+      '<td class="r">' + money0(x.draw) + "</td>" +
+      '<td class="r">' + beText(x.cashBreakEven) + "</td></tr>";
+  }
+
+  function costRow(delta, inp, currentCost) {
+    var f = 1 + delta / 100;
+    var x = calculateGcJobCost(Object.assign({}, inp, {
+      material: inp.material * f, labor: inp.labor * f, subcontract: inp.subcontract * f, otherCost: inp.otherCost * f
+    }));
+    var here = delta === 0;
+    var lab = delta < 0 ? ("\u2212" + Math.abs(delta) + "% cost") : (delta > 0 ? ("+" + delta + "% cost") : "0% cost");
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + lab + "</td>" +
+      '<td class="r">' + money0(x.totalCost) + "</td>" +
+      '<td class="r">' + signedMoney0(x.gp) + "</td>" +
+      '<td class="r">' + pct1(x.margin) + "</td>" +
+      '<td class="r">' + beText(x.breakEven) + "</td></tr>";
+  }
+
+  function render() {
+    var inp = read();
+    var r = calculateGcJobCost(inp);
+    var pW = pctW(r.progressPct);
+    var negative = r.drawRaw < -0.005;
+
+    /* headline: current draw due */
+    $("drawBig").textContent = money0(r.draw);
+    $("drawBig").className = "bignum " + (negative ? "neg" : "pos");
+    if (negative) {
+      $("drawLab").textContent = "no draw due \u2014 paid to date is " + money0(-r.drawRaw) + " above earned less retainage \u00b7 " + pW + " billed";
+    } else {
+      $("drawLab").textContent = "current draw due \u00b7 " + pW + " billed \u00b7 " + money0(r.earned) + " earned \u2212 " + money0(r.held) +
+        " retainage \u2212 " + money0(r.paid) + " paid";
+    }
+
+    /* res CTA */
+    $("rcDraw").textContent = money0(r.draw);
+    $("rcHeld").textContent = money0(r.held);
+    $("rcProg").textContent = pW;
+
+    /* stats */
+    $("rsHeld").textContent = money0(r.held);
+    $("rsHeldSub").textContent = (r.stepDown ? (pct2(r.rateOnBilled) + " blended of ") : (pctW(r.ratePct) + " of ")) +
+      money0(r.earned) + " earned \u00b7 released " + money0(r.released);
+    $("rsCash").textContent = money0(r.cash);
+    $("rsCashSub").textContent = money0(r.paid) + " paid + " + money0(r.draw) + " this draw \u00b7 " +
+      pct1(r.revised > 0 ? r.cash / r.revised : 0) + " of revised contract";
+    $("rsMargin").textContent = pct1(r.margin);
+    $("rsMargin").className = "v " + (r.margin < 0 ? "neg" : "");
+    $("rsMarginSub").textContent = "GP " + money0(r.gp) + " on " + money0(r.revised) + " revised \u00b7 cost " + money0(r.totalCost);
+
+    /* compare table: flat vs step-down */
+    $("cmpProg").textContent = pW;
+    $("cmpFlatRate").textContent = pct2(r.flat.rateOnBilled);
+    $("cmpStepRate").textContent = pct2(r.step.rateOnBilled);
+    $("cmpFlatWithheld").textContent = money2(r.flat.withheld);
+    $("cmpStepWithheld").textContent = money2(r.step.withheld);
+    $("cmpFlatReleased").textContent = money2(r.flat.released);
+    $("cmpStepReleased").textContent = money2(r.step.released);
+    $("cmpFlatHeld").textContent = money2(r.flat.held);
+    $("cmpStepHeld").textContent = money2(r.step.held);
+    $("cmpFlatNet").textContent = money2(r.flat.net);
+    $("cmpStepNet").textContent = money2(r.step.net);
+    $("cmpFlatDraw").textContent = money2(r.flat.draw);
+    $("cmpStepDraw").textContent = money2(r.step.draw);
+    $("cmpFlatCash").textContent = money2(r.flat.cash);
+    $("cmpStepCash").textContent = money2(r.step.cash);
+    $("cmpFlatBe").textContent = beText(r.flat.cashBreakEven);
+    $("cmpStepBe").textContent = beText(r.step.cashBreakEven);
+    $("cmpStepGain").textContent = signedMoney0(r.step.draw - r.flat.draw);
+
+    /* ledger */
+    $("lContract").textContent = money0(r.contract);
+    $("lCo").textContent = signedMoney0(r.changeOrders);
+    $("lRevised").textContent = money0(r.revised);
+    $("lEarnedSub").textContent = pW + " complete \u00d7 " + money0(r.revised) + " revised contract";
+    $("lEarned").textContent = money2(r.earned);
+    $("lWithheld").textContent = money2(r.withheld);
+    $("lWithheldSub").textContent = (r.stepDown ? (pct2(r.rateOnBilled) + " blended of billings to date") : (pctW(r.ratePct) + " of billings to date"));
+    $("lReleased").textContent = money2(r.released);
+    $("lHeld").textContent = money2(r.held);
+    $("lNet").textContent = money2(r.net);
+    $("lPaid").textContent = money2(-r.paid);
+    $("lDraw").textContent = money2(r.draw);
+    $("lDrawSub").textContent = negative ? ("nothing due \u2014 paid to date is " + money0(-r.drawRaw) + " ahead") : "net billable \u2212 paid to date";
+    $("lCash").textContent = money2(r.cash);
+    $("lCost").textContent = money0(r.totalCost);
+    $("lCostSub").textContent = "material " + money0(r.material) + " + labor " + money0(r.labor) + " + subcontract " +
+      money0(r.subcontract) + " + equipment " + money0(r.otherCost);
+    $("lGp").textContent = money0(r.gp);
+    $("lGpSub").textContent = pct2(r.margin) + " of the revised contract";
+    $("lBe").textContent = beText(r.breakEven);
+    $("lBeCash").textContent = beText(r.cashBreakEven);
+    $("lBeCashSub").textContent = "job cost \u00f7 (revised contract \u00d7 (1 \u2212 " + pctW(r.fullBlend * 100) + " retainage))";
+
+    /* callouts */
+    $("coBeBig").textContent = beText(r.breakEven);
+    if (r.breakEven === null) {
+      $("coBeSub").textContent = "enter a contract value and a job cost to see the break-even";
+    } else {
+      var pts = (r.breakEven - r.progress) * 100;
+      $("coBeSub").textContent = "earned billings cover " + money0(r.totalCost) + " of job cost at " + pct1(r.breakEven) + " complete" +
+        (Math.abs(pts) < 0.05 ? " \u2014 that is today's billing" :
+          (pts > 0 ? " \u00b7 " + pts.toFixed(1) + " points beyond today's " + pW :
+            " \u00b7 already past it at " + pW + " billed"));
+    }
+    $("coBeCashBig").textContent = beText(r.cashBreakEven);
+    if (r.cashBreakEven === null) {
+      $("coBeCashSub").textContent = "no cash is paid while 100% is retained \u2014 nothing to release until completion";
+    } else if (r.cashBreakEven > 1) {
+      $("coBeCashSub").textContent = "with " + (r.stepDown ? "step-down retainage" : pctW(r.ratePct) + " retainage") +
+        ", cash received does not cover " + money0(r.totalCost) + " of cost even at 100% billed \u2014 the retained amount returns on release";
+    } else {
+      var cpts = (r.cashBreakEven - r.progress) * 100;
+      $("coBeCashSub").textContent = "with " + (r.stepDown ? "step-down retainage" : pctW(r.ratePct) + " retainage") +
+        ", cash received covers " + money0(r.totalCost) + " of cost at " + pct1(r.cashBreakEven) + " complete" +
+        (Math.abs(cpts) < 0.05 ? " \u2014 that is today's billing" :
+          (cpts > 0 ? " \u00b7 " + cpts.toFixed(1) + " points beyond today's " + pW :
+            " \u00b7 already past it at " + pW + " billed"));
+    }
+
+    /* progress ladder */
+    var progLevels = uniqSorted(PROGRESS_LEVELS.concat([Math.round(r.progressPct * 10) / 10]));
+    $("progressBody").innerHTML = progLevels.map(function (lv) { return progressRow(lv, inp, r.progressPct); }).join("");
+    $("ladderProgNote").textContent = pW;
+
+    /* retainage ladder */
+    var rateLevels = uniqSorted(RETAINAGE_LEVELS.concat([Math.round(r.ratePct * 10) / 10]));
+    $("retainageBody").innerHTML = rateLevels.map(function (rt) { return retainageRow(rt, inp, r.ratePct); }).join("");
+
+    /* cost overrun ladder */
+    $("costBody").innerHTML = COST_LEVELS.map(function (d) { return costRow(d, inp, r.totalCost); }).join("");
+
+    /* warnings */
+    var msgs = [];
+    if (r.revised <= 0.005) msgs.push("Enter a contract value (plus any approved change orders) to see the draw and margin.");
+    if (r.totalCost <= 0.005) msgs.push("Enter material, labor and subcontract cost to see the net margin and break-even.");
+    if (negative) msgs.push("Paid to date (" + money0(r.paid) + ") is " + money0(-r.drawRaw) + " more than earned billings less retainage (" + money0(r.net) + ") \u2014 nothing is due on this billing.");
+    if (r.releasedCapped) msgs.push("Retainage released was capped at the amount withheld (" + money2(r.withheld) + ").");
+    if (r.gp < -0.005) msgs.push("Job cost is " + money0(-r.gp) + " over the revised contract \u2014 a projected loss of " + pct1(r.margin) + ". Break-even already needs " + beText(r.breakEven) + " complete.");
+    else if (r.totalCost > 0.005 && r.gp < r.totalCost * 0.05) msgs.push("Thin margin: job cost is " + pct1(r.totalCost / r.revised) + " of the revised contract \u2014 only " + money0(r.gp) + " of headroom before a loss.");
+    if (r.stepDown) {
+      if (r.progress > 0.5) msgs.push("Step-down is on: retainage drops to " + pctW(r.ratePct / 2) + " after 50% complete \u2014 blended " + pct2(r.rateOnBilled) + " on billings to date (" + money2(r.withheld) + " withheld).");
+      else msgs.push("Step-down is on: the " + pctW(r.ratePct) + " rate applies until 50% complete, then " + pctW(r.ratePct / 2) + ".");
+    }
+    if (r.cashBreakEven !== null && r.cashBreakEven > 1 && r.totalCost > 0.005) msgs.push("Even at 100% billed, cash received (" + money0(r.revised * (1 - r.fullBlend)) + ") does not cover the " + money0(r.totalCost) + " job cost \u2014 the retained amount comes back only on release.");
+    if (r.progressPct >= 99.999 && r.held > 0.005) msgs.push("100% billed with " + money0(r.held) + " retainage still held \u2014 release it at substantial completion / final lien waiver.");
+    var w = $("warn");
+    if (msgs.length) { w.hidden = false; w.textContent = msgs.join(" "); } else { w.hidden = true; w.textContent = ""; }
+
+    /* highlight the cost row at 0% */
+    Array.prototype.forEach.call(document.querySelectorAll("#costBody tr"), function (tr, i) {
+      tr.className = COST_LEVELS[i] === 0 ? "here" : "";
+    });
+  }
+
+  /* ---------- presets ---------- */
+  var PRESETS = {
+    bellview: { contract: 312500, changeOrders: 36814, progressPct: 62, retainagePct: 10, paidToDate: 162495, material: 94610, labor: 57910, subcontract: 88760, otherCost: 12166, retainageReleased: 0, stepDown: "no" },
+    stepdown: { contract: 312500, changeOrders: 36814, progressPct: 62, retainagePct: 10, paidToDate: 162495, material: 94610, labor: 57910, subcontract: 88760, otherCost: 12166, retainageReleased: 0, stepDown: "yes" },
+    final:    { contract: 312500, changeOrders: 36814, progressPct: 100, retainagePct: 10, paidToDate: 300000, material: 94610, labor: 57910, subcontract: 88760, otherCost: 12166, retainageReleased: 34931.4, stepDown: "no" },
+    overrun:  { contract: 312500, changeOrders: 36814, progressPct: 62, retainagePct: 10, paidToDate: 162495, material: 130000, labor: 80000, subcontract: 120000, otherCost: 30000, retainageReleased: 0, stepDown: "no" }
+  };
+
+  document.querySelectorAll(".presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")];
+      if (!p) return;
+      ["contract", "changeOrders", "progressPct", "retainagePct", "paidToDate", "material", "labor", "subcontract", "otherCost", "retainageReleased", "stepDown"].forEach(function (k) {
+        var el = $(k);
+        if (el) el.value = p[k];
+      });
+      render();
+    });
+  });
+
+  ["contract", "changeOrders", "progressPct", "retainagePct", "paidToDate", "material", "labor", "subcontract", "otherCost", "retainageReleased", "stepDown"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  render();
+
+  /* Expose for testing (no effect on the page) */
+  window.KoraKitGcJobCost = { calculateGcJobCost: calculateGcJobCost };
+})();
+</script>
+<script>
+/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
+</script>
+</body>
+</html>

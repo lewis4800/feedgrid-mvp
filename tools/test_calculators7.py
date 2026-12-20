@@ -50,6 +50,7 @@ CALCS = [
     ("home-renovation-roi-bid-calculator.html", "kit-58", 9, "etsy.com/listing/4644142674", "11.90", "9.52", "2,622", "14-page PDF playbook"),
     ("airbnb-str-tax-depreciation-calculator.html", "kit-42", 8, "etsy.com/listing/4643172770", "10.90", "8.72", "818", "14-page PDF playbook"),
     ("youtube-rpm-creator-profit-calculator.html", "kit-45", 9, "etsy.com/listing/4643270567", "9.90", "7.92", "1,073", "14-page PDF playbook"),
+    ("gc-construction-job-cost-retainage-calculator.html", "kit-48", 9, "etsy.com/listing/4643290794", "13.90", "11.12", "1,750", "14-page PDF playbook"),
 ]
 
 KIT_SPECS = {
@@ -103,10 +104,11 @@ KIT_CALC_LINKS = {
     "kit-58-renovation": "home-renovation-roi-bid-calculator.html",
     "kit-42": "airbnb-str-tax-depreciation-calculator.html",
     "kit-45": "youtube-rpm-creator-profit-calculator.html",
+    "kit-48": "gc-construction-job-cost-retainage-calculator.html",
 }
 
 SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
-V2_KITS = {"kit-42", "kit-43", "kit-44", "kit-45", "kit-51", "kit-55", "kit-56", "kit-57", "kit-58"}
+V2_KITS = {"kit-42", "kit-43", "kit-44", "kit-45", "kit-48", "kit-51", "kit-55", "kit-56", "kit-57", "kit-58"}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -363,11 +365,11 @@ def main():
                 };
             }""")
 
-            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "14 Free Calculators" in k["title"],
-                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 14 Free Calculators", k["title"])
-            log("58 products" in k["desc"] and "14 free" in k["desc"],
-                "kits.html: meta description 58 products · 14 free calculators", k["desc"][:110])
-            want_stats = ["55 digital kits", "3 Chrome extensions", "58 total products", "14 free calculators"]
+            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "15 Free Calculators" in k["title"],
+                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 15 Free Calculators", k["title"])
+            log("58 products" in k["desc"] and "15 free" in k["desc"],
+                "kits.html: meta description 58 products · 15 free calculators", k["desc"][:110])
+            want_stats = ["55 digital kits", "3 Chrome extensions", "58 total products", "15 free calculators"]
             log(all(any(w.lower() in st.lower() for st in k["stats"]) for w in want_stats),
                 "kits.html: 히어로 stats 55 kits · 3 extensions · 58 products · 12 calculators", str(k["stats"]))
             bt = norm(k["barText"])
@@ -420,7 +422,7 @@ def main():
             }""")
             link_ok = (len(got_links) == len(KIT_CALC_LINKS)
                        and all(got_links.get(k_) == "./" + v for k_, v in KIT_CALC_LINKS.items()))
-            log(link_ok, "kits.html: 키트 14종 카드에 무료 계산기 진입 링크", json.dumps(got_links))
+            log(link_ok, "kits.html: 키트 15종 카드에 무료 계산기 진입 링크", json.dumps(got_links))
 
             # store cards
             store_txt = " || ".join(k["stores"])
@@ -435,7 +437,7 @@ def main():
             stale = [s for s in ("Shop-Wide", "53 Digital Kits", "52 live listings", "30 live listings", "55 live listings", "$12\u2013$29", "$12&ndash;$29", "5,575 live formulas", "3,824 live formulas", "2,840 live formulas", "2,566 live formulas", "2,948 live formulas", "1,205 live formulas", "1,084 live formulas") if s in body_txt]
             log(len(stale) == 0, "kits.html: 구버전 문구(Shop-Wide · 52 live listings 등) 잔존 0", str(stale))
 
-            log(k["freeTools"] == 14, "kits.html: 무료 계산기 카드 14개 유지", str(k["freeTools"]))
+            log(k["freeTools"] == 15, "kits.html: 무료 계산기 카드 15개 유지", str(k["freeTools"]))
             bad = page.evaluate("Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)")
             log(len(bad) == 0, "kits.html: 이미지 로드 실패 0", str(bad))
             log(len(kerr) == 0, "kits.html: 데스크톱 콘솔 에러 0", str(kerr[:2]))
