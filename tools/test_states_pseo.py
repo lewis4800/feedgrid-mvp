@@ -161,7 +161,7 @@ def static_checks():
     # sitemap
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>(.*?)</loc>", sm)
-    root_calcs = [u for u in locs if u.endswith("-calculator.html") and "/states/" not in u and "/states-mortgage/" not in u]
+    root_calcs = [u for u in locs if u.endswith("-calculator.html") and "/states/" not in u and "/states-mortgage/" not in u and "/states-airbnb/" not in u]
     state_urls = [u for u in locs if "/states/" in u and u.endswith("-calculator.html")]
     hub_urls = [u for u in locs if u.endswith("/states/index.html")]
     log(len(root_calcs) == 21 and len(state_urls) == 51 and len(hub_urls) == 1 and len(locs) >= 73,
