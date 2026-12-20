@@ -246,6 +246,16 @@
   .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
   .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
   .res-cta .rc-sale:hover{background:var(--ink)}
+  .res-cta .rc-price{display:inline-block;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:5px 9px;margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .res-cta .rc-price s{color:var(--muted);font-weight:600}
+  .res-cta .rc-price b{font-family:var(--mono);font-size:14.5px;color:var(--accent);font-weight:800}
+  .res-cta .rc-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .res-cta .rc-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .cta-main .cta-sale-price{display:inline-block;width:fit-content;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:0;font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .cta-main .cta-sale-price s{color:var(--muted);font-weight:600}
+  .cta-main .cta-sale-price b{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:800}
+  .cta-main .cta-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .cta-main .cta-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
   @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
 </style>
 </head>
@@ -360,9 +370,11 @@
 
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
           <a class="rc-sale" href="https://www.etsy.com/listing/4644141598/wedding-budget-spreadsheet-vendor" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$16.90</s> &rarr; <b>$13.52</b></p>
           <div class="rc-k">N&deg;57 &middot; Wedding &amp; Event Budget, Vendor Payment &amp; Day-Of Timeline OS &middot; $16.90</div>
           <p class="rc-line">Catering for <b id="rcGuests">120</b> guests is <b id="rcCatering">$20,880</b> &mdash; <b id="rcPlate">$174</b> a guest including <b id="rcService">20%</b> service &amp; tax, <b id="rcPoints">12.4 points above</b> the <span id="rcRegion">Northeast / Mid-Atlantic metro</span> benchmark of 34%. That leaves <b id="rcLeft">$24,120</b> for the other seven categories, funded at <b id="rcScale">81.2%</b> of the regional benchmark. Deposits at <b id="rcDepPct">30%</b> come to <b id="rcDeposit">$13,500</b> at signing, with <b id="rcBalance">$31,500</b> due <b id="rcBalDate">May 13, 2027</b>. The full OS keeps 24 vendor quotes scored across 8 categories, 33 payments on a due-date clock, 96 guests, 10 tables, a 36-cue day-of timeline and 26 gifts: 8 tabs, 2,840 formulas.</p>
           <a class="rc-btn" href="https://www.etsy.com/listing/4644141598/wedding-budget-spreadsheet-vendor" target="_blank" rel="noopener" data-kit="kit-57-wedding">Get the full Wedding OS &mdash; $16.90 on Etsy</a>
+          <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 2,840 live formulas</span><span>8-tab Excel &amp; Google Sheets + 14-page PDF playbook</span></p>
           <p class="rc-more">Kit card on the hub: <a href="./kits.html#kit-57-wedding">N&deg;57 Wedding &amp; Event Budget OS &mdash; $16.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/V4C9I" target="_blank" rel="noopener">Wedding OS &mdash; $16.90</a>.</p>
         </div>
 
@@ -508,10 +520,12 @@
         <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-57.webp" width="640" height="480" decoding="async" alt="Wedding &amp; Event Budget, Vendor Payment &amp; Day-Of Timeline OS — dashboard preview" /></figure>
         <div class="cta-body">
           <a class="sale-flag" href="https://www.etsy.com/listing/4644141598/wedding-budget-spreadsheet-vendor" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$16.90</s> &rarr; <b>$13.52</b></p>
                   <span class="num">N&deg;57 &middot; $16.90 &middot; Etsy</span>
         <h3>Wedding &amp; Event Budget, Vendor Payment &amp; Day-Of Timeline OS (2026)</h3>
         <p>Eight-tab workbook + 14-page playbook: 2,840 formulas. 24 vendor quotes scored across 8 categories, 33 payments on a due-date clock, 96 guests, 10 tables, a 36-cue day-of timeline and 26 gifts. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Export your numbers into the full 8-tab Excel &amp; Google Sheets OS</p>
+          <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 2,840 live formulas</span><span>8-tab Excel &amp; Google Sheets + 14-page PDF playbook</span></p>
         <a class="btn" href="https://www.etsy.com/listing/4644141598/wedding-budget-spreadsheet-vendor" target="_blank" rel="noopener" data-kit="kit-57-wedding">Get the workbook &mdash; $16.90</a>
         <span class="url">etsy.com/listing/4644141598</span>
         <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-57-wedding">N&deg;57 Wedding &amp; Event Budget OS</a> &middot; Also on <a href="https://payhip.com/b/V4C9I" target="_blank" rel="noopener">Payhip</a></p>
@@ -922,7 +936,7 @@
 </script>
 <script>
 /* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale'), function(e){ e.remove(); }); } })();
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>

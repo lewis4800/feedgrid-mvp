@@ -235,6 +235,16 @@
   .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
   .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
   .res-cta .rc-sale:hover{background:var(--ink)}
+  .res-cta .rc-price{display:inline-block;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:5px 9px;margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .res-cta .rc-price s{color:var(--muted);font-weight:600}
+  .res-cta .rc-price b{font-family:var(--mono);font-size:14.5px;color:var(--accent);font-weight:800}
+  .res-cta .rc-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .res-cta .rc-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .cta-main .cta-sale-price{display:inline-block;width:fit-content;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:0;font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .cta-main .cta-sale-price s{color:var(--muted);font-weight:600}
+  .cta-main .cta-sale-price b{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:800}
+  .cta-main .cta-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .cta-main .cta-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
   @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
 </style>
 </head>
@@ -410,9 +420,11 @@
 
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
           <a class="rc-sale" href="https://www.etsy.com/listing/4643237222/restaurant-food-cost-spreadsheet-recipe" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$17.90</s> &rarr; <b>$14.32</b></p>
           <div class="rc-k">N&deg;44 &middot; Restaurant Food Cost, Yield &amp; Menu Engineering OS &middot; $17.90 Launch Price</div>
           <p class="rc-line">This plate costs <b id="rcCost">$3.78</b> at <b id="rcPct">37.8%</b> &mdash; the full OS costs 16 recipes from 57 ingredients on EP cost, builds the four-quadrant matrix from your own plate counts and finds the daily break-even: 7 tabs, 1,205 formulas.</p>
           <a class="rc-btn" href="https://ko-fi.com/s/5c50e6c3ac" target="_blank" rel="noopener">Get Full Restaurant OS (Excel + Google Sheets)</a>
+          <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 1,205 live formulas</span><span>7-tab Excel &amp; Google Sheets + 14-page PDF playbook</span></p>
           <p class="rc-more">Same kit on Etsy: <a href="https://www.etsy.com/listing/4643237222/restaurant-food-cost-spreadsheet-recipe" target="_blank" rel="noopener">Restaurant Food Cost Spreadsheet &mdash; $17.90</a></p>
         </div>
 
@@ -526,10 +538,12 @@
         <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-44.webp" width="640" height="480" decoding="async" alt="Restaurant Food Cost, Yield &amp; Menu Engineering OS — workbook preview" /></figure>
         <div class="cta-body">
           <a class="sale-flag" href="https://www.etsy.com/listing/4643237222/restaurant-food-cost-spreadsheet-recipe" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$17.90</s> &rarr; <b>$14.32</b></p>
                   <span class="num">N&deg;44 &middot; $17.90 Launch Price &middot; Ko-fi</span>
         <h3>Restaurant Food Cost, Yield &amp; Menu Engineering OS (2026)</h3>
         <p>Seven-tab workbook + 14-page playbook: 57 ingredients with yield, 16 recipe ledgers on EP cost per gram, food cost % per plate, the four-quadrant menu matrix, a daily P&amp;L and the daily break-even. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Export your numbers into the full 7-tab Excel &amp; Google Sheets OS</p>
+          <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 1,205 live formulas</span><span>7-tab Excel &amp; Google Sheets + 14-page PDF playbook</span></p>
         <a class="btn" href="https://ko-fi.com/s/5c50e6c3ac" target="_blank" rel="noopener">Get the workbook &mdash; $17.90</a>
         <span class="url">ko-fi.com/s/5c50e6c3ac</span>
       
@@ -825,7 +839,7 @@
 </script>
 <script>
 /* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale'), function(e){ e.remove(); }); } })();
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>

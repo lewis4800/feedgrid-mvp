@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""KoraKit Lab 무료 계산기 12종 구매전환 CTA 검증 — Playwright headless, 로컬 HTTP 서버 자체 기동.
+"""KoraKit Lab 무료 계산기 12종 구매전환(CRO) 고도화 검증 — Playwright headless, 로컬 HTTP 서버 자체 기동.
 
 실행:  python3 tools/test_calculators7.py
 검증:
   - 12종 각각: 하단 CTA 메인 카드에 assets/previews/kit-XX.webp(640px, 40~70KB) 삽입 · 이미지 로드 100%
-  - "Launch Sale: 20% Off on Etsy (Dec 20–27)" 배지(하단 카드 + 결과 직하 res-cta)와 Etsy 링크
+  - "Launch Sale: 20% Off on Etsy (Dec 20–27)" 배지(하단 카드 + 결과 직하 res-cta)와 Etsy 리스팅 링크
+  - "Etsy 20% Off Launch Sale (Dec 20–27): $17.90 → $14.32" 할인 실구매가 안내 (#resCta .rc-price + .cta-main .cta-sale-price)
+  - 신뢰 배지 요약: "Instant download" · "0 formula errors verified · N live formulas" · "N-tab Excel & Google Sheets + N-page PDF playbook"
   - "Export your numbers into the full N-tab Excel & Google Sheets OS" 문구
   - 데스크톱 1440px 2열(이미지 | 본문) 배치, 모바일 390px 세로 스택, 가로 넘침 0, 콘솔 에러 0
-  - kits.html: 상단 세일 배너(Dec 20–27 Launch Week · 20% Off Shop-Wide on Etsy · Etsy 링크),
-    주력 키트 17종 스펙 pill(N tabs · live formulas · instant download), 1440/390 넘침 없음
-  - 모든 이미지 로드 확인, 이미지 파일 실측 크기·포맷 확인
+  - 2026-12-27 23:59 KST 이후: .sale-flag/.rc-sale/.sale-only 자동 제거 · 신뢰 배지 유지 (Date.now 모킹)
+  - kits.html: title/meta/hero 55 Digital Kits + 3 Chrome Extensions (58 Total Products) · 12 Free Calculators,
+    상단 세일 배너(Launch Sale · 20% Off on Etsy through Dec 27), Etsy 20% Off Sale 필터(칩 클릭),
+    주력 키트 17종 스펙 pill(N tabs · live formulas · N-page PDF · instant download),
+    키트 12종 → 무료 계산기 진입 링크(.calc-link), 스토어 active listings 최신 수치(2026-12-20)
   - 스크린샷 저장 (screenshots/cta_*.png, kits_sale_*.png) — git add 하지 않음
 """
 import os
@@ -28,42 +32,60 @@ SHOTS = os.path.join(ROOT, "screenshots")
 os.makedirs(SHOTS, exist_ok=True)
 
 ETSY_SHOP = "https://korakitlab.etsy.com"
+SALE_END_JS = "Date.now = () => Date.parse('2026-12-28T00:00:05+09:00');"
 
-# file, kit preview, tabs, expected Etsy target (None -> shop link), expected label flavour
+# file, preview kit, tabs, Etsy listing substring, base price, 20% off price, formulas, PDF label
 CALCS = [
-    ("etsy-fee-calculator.html", "kit-03", 7, None),
-    ("1099-tax-calculator.html", "kit-20", 7, None),
-    ("airbnb-cohost-calculator.html", "kit-36", 6, "etsy.com/listing/4643059826"),
-    ("homebuyer-cash-to-close-calculator.html", "kit-27", 7, "etsy.com/listing/4642604465"),
-    ("import-tariff-landed-cost-calculator.html", "kit-43", 8, "etsy.com/listing/4643246721"),
-    ("restaurant-food-cost-calculator.html", "kit-44", 7, "etsy.com/listing/4643237222"),
-    ("saas-unit-economics-runway-calculator.html", "kit-47", 7, "etsy.com/listing/4643298873"),
-    ("tiktok-shop-margin-calculator.html", "kit-51", 8, "etsy.com/listing/4643958951"),
-    ("debt-snowball-avalanche-fire-calculator.html", "kit-55", 8, "etsy.com/listing/4644030847"),
-    ("small-business-quarterly-tax-calculator.html", "kit-56", 8, "etsy.com/listing/4644025326"),
-    ("wedding-budget-vendor-calculator.html", "kit-57", 8, "etsy.com/listing/4644141598"),
-    ("home-renovation-roi-bid-calculator.html", "kit-58", 8, "etsy.com/listing/4644142674"),
+    ("etsy-fee-calculator.html", "kit-03", 7, "etsy.com/listing/4642620070", "14.90", "11.92", "702", "2-page Quickstart PDF"),
+    ("1099-tax-calculator.html", "kit-20", 7, "etsy.com/listing/4642611136", "22.00", "17.60", "685", "18-page PDF playbook"),
+    ("airbnb-cohost-calculator.html", "kit-36", 6, "etsy.com/listing/4643059826", "24.90", "19.92", "377", "16-page PDF playbook"),
+    ("homebuyer-cash-to-close-calculator.html", "kit-27", 7, "etsy.com/listing/4642604465", "22.00", "17.60", "464", "16-page PDF playbook"),
+    ("import-tariff-landed-cost-calculator.html", "kit-43", 8, "etsy.com/listing/4643246721", "17.90", "14.32", "1,084", "14-page PDF playbook"),
+    ("restaurant-food-cost-calculator.html", "kit-44", 7, "etsy.com/listing/4643237222", "17.90", "14.32", "1,205", "14-page PDF playbook"),
+    ("saas-unit-economics-runway-calculator.html", "kit-47", 7, "etsy.com/listing/4643298873", "17.90", "14.32", "1,898", "14-page PDF playbook"),
+    ("tiktok-shop-margin-calculator.html", "kit-51", 8, "etsy.com/listing/4643958951", "17.90", "14.32", "2,948", "14-page PDF playbook"),
+    ("debt-snowball-avalanche-fire-calculator.html", "kit-55", 8, "etsy.com/listing/4644030847", "15.90", "12.72", "5,575", "14-page PDF playbook"),
+    ("small-business-quarterly-tax-calculator.html", "kit-56", 8, "etsy.com/listing/4644025326", "17.90", "14.32", "3,824", "14-page PDF playbook"),
+    ("wedding-budget-vendor-calculator.html", "kit-57", 8, "etsy.com/listing/4644141598", "16.90", "13.52", "2,840", "14-page PDF playbook"),
+    ("home-renovation-roi-bid-calculator.html", "kit-58", 8, "etsy.com/listing/4644142674", "17.90", "14.32", "2,566", "14-page PDF playbook"),
 ]
 
 KIT_SPECS = {
-    "kit-6": "7 tabs \u00b7 702 live formulas \u00b7 instant download",
-    "kit-20": "7 tabs \u00b7 685 live formulas \u00b7 instant download",
-    "kit-27": "7 tabs \u00b7 464 live formulas \u00b7 instant download",
-    "kit-36": "6 tabs \u00b7 377 live formulas \u00b7 instant download",
-    "kit-41": "8 tabs \u00b7 559 live formulas \u00b7 instant download",
-    "kit-42": "7 tabs \u00b7 762 live formulas \u00b7 instant download",
-    "kit-43": "8 tabs \u00b7 1,084 live formulas \u00b7 instant download",
-    "kit-44": "7 tabs \u00b7 1,205 live formulas \u00b7 instant download",
-    "kit-47": "7 tabs \u00b7 1,898 live formulas \u00b7 instant download",
-    "kit-51-tiktok": "8 tabs \u00b7 2,948 live formulas \u00b7 instant download",
-    "kit-52-medspa": "8 tabs \u00b7 2,452 live formulas \u00b7 instant download",
-    "kit-53-vet": "8 tabs \u00b7 6,022 live formulas \u00b7 instant download",
-    "kit-54-dental": "8 tabs \u00b7 6,022 live formulas \u00b7 instant download",
-    "kit-55-finance": "8 tabs \u00b7 5,575 live formulas \u00b7 instant download",
-    "kit-56-bookkeeping": "8 tabs \u00b7 3,824 live formulas \u00b7 instant download",
-    "kit-57-wedding": "8 tabs \u00b7 2,840 live formulas \u00b7 instant download",
-    "kit-58-renovation": "8 tabs \u00b7 2,566 live formulas \u00b7 instant download",
+    "kit-6": "7 tabs \u00b7 702 live formulas \u00b7 2-page PDF \u00b7 instant download",
+    "kit-20": "7 tabs \u00b7 685 live formulas \u00b7 18-page PDF \u00b7 instant download",
+    "kit-27": "7 tabs \u00b7 464 live formulas \u00b7 16-page PDF \u00b7 instant download",
+    "kit-36": "6 tabs \u00b7 377 live formulas \u00b7 16-page PDF \u00b7 instant download",
+    "kit-41": "8 tabs \u00b7 559 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-42": "7 tabs \u00b7 762 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-43": "8 tabs \u00b7 1,084 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-44": "7 tabs \u00b7 1,205 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-47": "7 tabs \u00b7 1,898 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-51-tiktok": "8 tabs \u00b7 2,948 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-52-medspa": "8 tabs \u00b7 2,452 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-53-vet": "8 tabs \u00b7 6,022 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-54-dental": "8 tabs \u00b7 6,022 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-55-finance": "8 tabs \u00b7 5,575 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-56-bookkeeping": "8 tabs \u00b7 3,824 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-57-wedding": "8 tabs \u00b7 2,840 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-58-renovation": "8 tabs \u00b7 2,566 live formulas \u00b7 14-page PDF \u00b7 instant download",
 }
+
+KIT_CALC_LINKS = {
+    "kit-6": "etsy-fee-calculator.html",
+    "kit-20": "1099-tax-calculator.html",
+    "kit-27": "homebuyer-cash-to-close-calculator.html",
+    "kit-36": "airbnb-cohost-calculator.html",
+    "kit-43": "import-tariff-landed-cost-calculator.html",
+    "kit-44": "restaurant-food-cost-calculator.html",
+    "kit-47": "saas-unit-economics-runway-calculator.html",
+    "kit-51-tiktok": "tiktok-shop-margin-calculator.html",
+    "kit-55-finance": "debt-snowball-avalanche-fire-calculator.html",
+    "kit-56-bookkeeping": "small-business-quarterly-tax-calculator.html",
+    "kit-57-wedding": "wedding-budget-vendor-calculator.html",
+    "kit-58-renovation": "home-renovation-roi-bid-calculator.html",
+}
+
+SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -92,6 +114,14 @@ def norm(t):
     return " ".join((t or "").replace("\u00a0", " ").split())
 
 
+def expected_trust(tabs, formulas, pdf):
+    return [
+        "Instant download",
+        "0 formula errors verified \u00b7 " + formulas + " live formulas",
+        str(tabs) + "-tab Excel & Google Sheets + " + pdf,
+    ]
+
+
 def main():
     srv, port = start_server()
     base = f"http://127.0.0.1:{port}/"
@@ -101,7 +131,12 @@ def main():
             ctx = browser.new_context(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             mob = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
 
-            for fname, kit, tabs, etsy in CALCS:
+            for fname, kit, tabs, etsy, base_price, sale_price, formulas, pdf in CALCS:
+                exp_label = SALE_LABEL
+                exp_rc_label = SALE_LABEL + " \u2192"
+                exp_price = f"Etsy 20% Off Launch Sale (Dec 20\u201327): ${base_price} \u2192 ${sale_price}"
+                exp_trust = expected_trust(tabs, formulas, pdf)
+
                 page = ctx.new_page()
                 errors = []
                 page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
@@ -124,6 +159,8 @@ def main():
                     const img = card.querySelector('img.cta-prev');
                     const flag = card.querySelector('a.sale-flag');
                     const exp = card.querySelector('.cta-export');
+                    const sp = card.querySelector('.cta-sale-price');
+                    const tr = card.querySelector('.cta-trust');
                     const body = card.querySelector('.cta-body');
                     const irc = img ? img.getBoundingClientRect() : null;
                     const brc = body ? body.getBoundingClientRect() : null;
@@ -134,6 +171,9 @@ def main():
                       w: img ? img.getBoundingClientRect().width : 0,
                       flag: flag ? flag.textContent.trim() : null,
                       flagHref: flag ? flag.getAttribute('href') : null,
+                      salePrice: sp ? sp.textContent.trim() : null,
+                      saleOnly: sp ? sp.classList.contains('sale-only') : false,
+                      trust: tr ? Array.from(tr.querySelectorAll('span')).map(s => s.textContent.trim()) : null,
                       exp: exp ? exp.textContent.trim() : null,
                       gridColumn: getComputedStyle(card).gridColumnStart + '/' + getComputedStyle(card).gridColumnEnd,
                       imgR: irc ? irc.right : 0, imgB: irc ? irc.bottom : 0, imgT: irc ? irc.top : 0,
@@ -146,12 +186,14 @@ def main():
                     log(info["src"] == f"assets/previews/{kit}.webp" and info["complete"]
                         and info["nw"] == 640 and info["nh"] == 480,
                         f"{kit}: 프리뷰 이미지 로드 100% (640x480)", f"{info['src']} nw={info['nw']}nh={info['nh']} w={info['w']:.0f}")
-                    exp_label = ("Launch Sale: 20% Off on Etsy (Dec 20\u201327)" if etsy
-                                 else "Launch Sale: 20% Off Shop-Wide on Etsy (Dec 20\u201327)")
                     log(norm(info["flag"]) == exp_label,
                         f"{kit}: 하단 카드 세일 배지 문구", norm(info["flag"]))
-                    href_ok = (etsy in (info["flagHref"] or "")) if etsy else (info["flagHref"] == ETSY_SHOP)
-                    log(href_ok, f"{kit}: 세일 배지 Etsy 링크", str(info["flagHref"]))
+                    log(etsy in (info["flagHref"] or ""),
+                        f"{kit}: 세일 배지 Etsy 리스팅 링크", str(info["flagHref"]))
+                    log(norm(info["salePrice"]) == exp_price and info["saleOnly"],
+                        f"{kit}: 하단 카드 할인 후 실구매가 안내", norm(info["salePrice"]))
+                    log(info["trust"] == exp_trust and len(exp_trust) == 3,
+                        f"{kit}: 하단 카드 신뢰 배지 3종", str(info["trust"]))
                     exp_txt = f"Export your numbers into the full {tabs}-tab Excel & Google Sheets OS"
                     log(norm(info["exp"]) == exp_txt, f"{kit}: Export 문구 ({tabs}-tab)", norm(info["exp"]))
                     # desktop 2 columns: image left, body right, same row
@@ -166,17 +208,24 @@ def main():
                     if (!c) return null;
                     const a = c.querySelector('a.rc-sale');
                     const btn = c.querySelector('a.rc-btn');
+                    const sp = c.querySelector('.rc-price');
+                    const tr = c.querySelector('.rc-trust');
                     return { flag: a ? a.textContent.trim() : null, href: a ? a.getAttribute('href') : null,
                              first: c.firstElementChild ? c.firstElementChild.className : '',
-                             hasBtn: !!btn };
+                             hasBtn: !!btn,
+                             salePrice: sp ? sp.textContent.trim() : null,
+                             saleOnly: sp ? sp.classList.contains('sale-only') : false,
+                             trust: tr ? Array.from(tr.querySelectorAll('span')).map(s => s.textContent.trim()) : null };
                 }""")
-                exp_rc = ("Launch Sale: 20% Off on Etsy (Dec 20\u201327) \u2192" if etsy
-                          else "Launch Sale: 20% Off Shop-Wide on Etsy (Dec 20\u201327) \u2192")
-                log(rc is not None and norm(rc["flag"]) == exp_rc and rc["first"].find("rc-sale") > -1
+                log(rc is not None and norm(rc["flag"]) == exp_rc_label and rc["first"].find("rc-sale") > -1
                     and rc["hasBtn"],
                     f"{kit}: 결과 직하 CTA 세일 배지 + 기존 버튼 유지", norm(rc["flag"]) if rc else "none")
-                href_ok = rc and ((etsy in (rc["href"] or "")) if etsy else rc["href"] == ETSY_SHOP)
-                log(bool(href_ok), f"{kit}: 결과 직하 세일 배지 Etsy 링크", str(rc["href"] if rc else None))
+                log(bool(rc) and etsy in (rc["href"] or ""),
+                    f"{kit}: 결과 직하 세일 배지 Etsy 링크", str(rc["href"] if rc else None))
+                log(bool(rc) and norm(rc["salePrice"]) == exp_price and rc["saleOnly"],
+                    f"{kit}: 결과 직하 할인 후 실구매가 안내", norm(rc["salePrice"]) if rc else "none")
+                log(bool(rc) and rc["trust"] == exp_trust,
+                    f"{kit}: 결과 직하 신뢰 배지 3종", str(rc["trust"] if rc else None))
 
                 # --- all images loaded on page
                 bad = page.evaluate("Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)")
@@ -189,6 +238,7 @@ def main():
                 if kit in ("kit-43", "kit-57"):
                     page.locator("section.cta-grid .cta-main").screenshot(path=os.path.join(SHOTS, f"cta_{kit}_desktop.png"))
                     page.screenshot(path=os.path.join(SHOTS, f"cta_{kit}_full_desktop.png"), full_page=True)
+                    page.locator("#resCta").screenshot(path=os.path.join(SHOTS, f"rescta_{kit}_desktop.png"))
                 page.close()
 
                 # --- mobile 390
@@ -203,15 +253,19 @@ def main():
                     const img = card.querySelector('img.cta-prev');
                     const body = card.querySelector('.cta-body');
                     const flag = card.querySelector('a.sale-flag');
+                    const sp = card.querySelector('.cta-sale-price');
+                    const tr = card.querySelector('.cta-trust');
                     const ir = img.getBoundingClientRect(), br = body.getBoundingClientRect(), fr = flag.getBoundingClientRect();
+                    const sr = sp.getBoundingClientRect(), trc = tr.getBoundingClientRect();
                     return { imgB: ir.bottom, imgW: ir.width, bodyT: br.top, bodyL: br.left, bodyR: br.right,
-                             flagR: fr.right, flagW: fr.width,
+                             flagR: fr.right, flagW: fr.width, priceR: sr.right, trustR: trc.right,
                              cols: getComputedStyle(card).gridTemplateColumns };
                 }""")
                 stacked = mi["imgB"] <= mi["bodyT"] + 0.5
                 log(stacked, f"{kit}: 모바일 390px 세로 스택", f"imgB={mi['imgB']:.0f} bodyT={mi['bodyT']:.0f} cols={mi['cols']}")
-                log(mi["flagR"] <= 390 and mi["bodyR"] <= 390,
-                    f"{kit}: 모바일 배지·본문 화면 폭 안", f"flagR={mi['flagR']:.0f} bodyR={mi['bodyR']:.0f}")
+                log(mi["flagR"] <= 390 and mi["bodyR"] <= 390 and mi["priceR"] <= 390 and mi["trustR"] <= 390,
+                    f"{kit}: 모바일 배지·가격·신뢰배지 화면 폭 안",
+                    f"flagR={mi['flagR']:.0f} priceR={mi['priceR']:.0f} trustR={mi['trustR']:.0f} bodyR={mi['bodyR']:.0f}")
                 msw = mp.evaluate("document.documentElement.scrollWidth")
                 miw = mp.evaluate("window.innerWidth")
                 log(msw <= miw, f"{kit}: 모바일 390px 가로 넘침 없음", f"{msw} <= {miw}")
@@ -220,6 +274,34 @@ def main():
                     mp.locator("section.cta-grid .cta-main").screenshot(path=os.path.join(SHOTS, f"cta_{kit}_mobile.png"))
                 mp.close()
 
+            # ===================================================== expiry: after 2026-12-27 23:59 KST
+            exp_ctx = browser.new_context(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            exp_ctx.add_init_script(SALE_END_JS)
+            ep = exp_ctx.new_page()
+            for fname, kit, tabs, etsy, base_price, sale_price, formulas, pdf in CALCS:
+                ep.goto(base + fname, wait_until="networkidle")
+                ep.wait_for_timeout(80)
+                e = ep.evaluate("""() => ({
+                    sale: document.querySelectorAll('.sale-flag, .rc-sale, .sale-only').length,
+                    rt: !!document.querySelector('.rc-trust'),
+                    ct: !!document.querySelector('.cta-trust'),
+                    price: document.querySelectorAll('.rc-price, .cta-sale-price').length
+                })""")
+                log(e["sale"] == 0 and e["price"] == 0 and e["rt"] and e["ct"],
+                    f"{kit}: 세일 종료(12-27 23:59 KST) 후 세일 배지·할인가 자동 제거 · 신뢰 배지 유지", json.dumps(e))
+            ep.goto(base + "kits.html", wait_until="networkidle")
+            ep.wait_for_timeout(80)
+            ek = ep.evaluate("""() => ({
+                bar: document.querySelectorAll('.sale-bar').length,
+                saleOnly: document.querySelectorAll('.sale-only').length,
+                filters: document.querySelectorAll('.chip').length,
+                cards: document.querySelectorAll('#grid .card').length
+            })""")
+            log(ek["bar"] == 0 and ek["saleOnly"] == 0 and ek["filters"] >= 13 and ek["cards"] == 59,
+                "kits.html: 세일 종료 후 상단 세일 배너 자동 제거 · 필터·카드 유지", json.dumps(ek))
+            ep.screenshot(path=os.path.join(SHOTS, "kits_after_sale_desktop.png"))
+            exp_ctx.close()
+
             # ===================================================== kits.html
             page = ctx.new_page()
             kerr = []
@@ -227,32 +309,97 @@ def main():
             page.on("pageerror", lambda e: kerr.append(str(e)))
             page.goto(base + "kits.html", wait_until="networkidle")
             page.wait_for_timeout(250)
+
             k = page.evaluate("""() => {
                 const bar = document.querySelector('.sale-bar');
                 const head = document.querySelector('.site-head');
                 const a = bar ? bar.querySelector('a') : null;
                 const specs = Array.from(document.querySelectorAll('#grid .card .spec')).map(s => s.textContent.trim());
-                const first = document.querySelector('#grid .card');
                 const b = bar ? bar.getBoundingClientRect() : null;
                 const h = head ? head.getBoundingClientRect() : null;
+                const stats = Array.from(document.querySelectorAll('.stats .stat')).map(s => s.textContent.trim());
+                const desc = document.querySelector('meta[name="description"]') ? document.querySelector('meta[name="description"]').getAttribute('content') : '';
+                const chip = document.querySelector('.chip[data-f="sale"]');
+                const stores = Array.from(document.querySelectorAll('#stores .store')).map(s => s.textContent.replace(/\\s+/g, ' ').trim());
+                const saleLinks = Array.from(document.querySelectorAll('#grid .card')).filter(c => c.querySelector('a[href*="etsy.com"]')).length;
                 return {
+                  title: document.title,
+                  desc,
                   barText: bar ? bar.textContent.replace(/\\s+/g, ' ').trim() : null,
                   barHref: a ? a.getAttribute('href') : null,
                   above: !!(b && h && b.top < h.top),
                   barW: b ? b.width : 0, barH: b ? b.height : 0,
                   nSpecs: specs.length, specs,
-                  freeTools: document.querySelectorAll('#free-tools a').length
+                  stats,
+                  saleChip: chip ? chip.textContent.replace(/\\s+/g, ' ').trim() : null,
+                  saleLinks,
+                  stores,
+                  freeTools: document.querySelectorAll('#free-tools a').length,
+                  storeCounts: (document.getElementById('store-counts') || {}).textContent || ''
                 };
             }""")
+
+            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "12 Free Calculators" in k["title"],
+                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 12 Free Calculators", k["title"])
+            log("58 products" in k["desc"] and "12 free" in k["desc"],
+                "kits.html: meta description 58 products · 12 free calculators", k["desc"][:110])
+            want_stats = ["55 digital kits", "3 Chrome extensions", "58 total products", "12 free calculators"]
+            log(all(any(w.lower() in st.lower() for st in k["stats"]) for w in want_stats),
+                "kits.html: 히어로 stats 55 kits · 3 extensions · 58 products · 12 calculators", str(k["stats"]))
             bt = norm(k["barText"])
-            log(k["barText"] is not None and "Dec 20\u201327 Launch Week" in bt
-                and "20% Off Shop-Wide on Etsy" in bt and k["barHref"] == ETSY_SHOP,
+            log(k["barText"] is not None and "Launch Sale" in bt and "20% Off on Etsy through Dec 27" in bt
+                and k["barHref"] == ETSY_SHOP,
                 "kits.html: 상단 세일 배너 문구 + Etsy 링크", bt[:120])
             log(k["above"] and k["barH"] < 80, "kits.html: 세일 배너가 사이트 헤더 위 · 슬림 바", f"h={k['barH']:.0f} w={k['barW']:.0f}")
             log(k["nSpecs"] == len(KIT_SPECS), "kits.html: 주력 키트 스펙 pill 17개", str(k["nSpecs"]))
             missing = [kid for kid, txt in KIT_SPECS.items()
                        if page.evaluate("(id) => { const el = document.querySelector('#' + id + ' .spec'); return el ? el.textContent.trim() : null; }", kid) != txt]
-            log(len(missing) == 0, "kits.html: 키트별 스펙 문구 일치 (N tabs · live formulas · instant download)", str(missing))
+            log(len(missing) == 0, "kits.html: 키트별 스펙 문구 일치 (N tabs · live formulas · N-page PDF · instant download)", str(missing))
+            log(k["saleChip"] is not None and "Etsy 20% Off Sale" in k["saleChip"],
+                "kits.html: Etsy 20% Off Sale 필터 칩 존재", str(k["saleChip"]))
+            log(k["saleChip"] is not None and str(k["saleLinks"]) in k["saleChip"],
+                "kits.html: 세일 필터 카운트 = Etsy 링크 카드 수", f"{k['saleLinks']} / {k['saleChip']}")
+            # click the sale filter
+            page.click('button.chip[data-f="sale"]')
+            page.wait_for_timeout(150)
+            vis = page.evaluate("""() => ({
+                visible: Array.from(document.querySelectorAll('#grid .card')).filter(c => !c.hidden).length,
+                count: document.getElementById('count').textContent.trim(),
+                pressed: document.querySelector('.chip[data-f="sale"]').getAttribute('aria-pressed')
+            })""")
+            log(vis["visible"] == k["saleLinks"] and vis["visible"] == 25 and vis["pressed"] == "true",
+                "kits.html: Etsy 20% Off Sale 필터 클릭 → Etsy 카드만 노출", json.dumps(vis))
+            page.click('button.chip[data-f="all"]')
+            page.wait_for_timeout(120)
+            back = page.evaluate("document.getElementById('count').textContent.trim()")
+            log(back == "59 of 59 products shown", "kits.html: All products 필터 복귀", back)
+
+            # calculator cross-links on kit cards
+            got_links = page.evaluate("""() => {
+                const out = {};
+                document.querySelectorAll('#grid .card').forEach(c => {
+                    const a = c.querySelector('.calc-link a');
+                    if (a) out[c.id] = a.getAttribute('href');
+                });
+                return out;
+            }""")
+            link_ok = (len(got_links) == len(KIT_CALC_LINKS)
+                       and all(got_links.get(k_) == "./" + v for k_, v in KIT_CALC_LINKS.items()))
+            log(link_ok, "kits.html: 키트 12종 카드에 무료 계산기 진입 링크", json.dumps(got_links))
+
+            # store cards
+            store_txt = " || ".join(k["stores"])
+            log("52 active listings" in store_txt and "20% off through Dec 27" in store_txt
+                and "55 active listings" in store_txt and "30 active listings" in store_txt,
+                "kits.html: 스토어 카드 active listings 최신화 + Etsy 세일 표기", store_txt[:150])
+            log("58 products live" in k["storeCounts"] and "Etsy 52" in k["storeCounts"],
+                "kits.html: 스토어 하단 카운트 안내 (58 products live · Etsy 52)", k["storeCounts"][:120])
+
+            # stale copy must be gone
+            body_txt = page.inner_text("body")
+            stale = [s for s in ("Shop-Wide", "53 Digital Kits", "52 live listings", "30 live listings", "55 live listings") if s in body_txt]
+            log(len(stale) == 0, "kits.html: 구버전 문구(Shop-Wide · 52 live listings 등) 잔존 0", str(stale))
+
             log(k["freeTools"] == 12, "kits.html: 무료 계산기 카드 12개 유지", str(k["freeTools"]))
             bad = page.evaluate("Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)")
             log(len(bad) == 0, "kits.html: 이미지 로드 실패 0", str(bad))
@@ -262,6 +409,7 @@ def main():
             log(sw <= iw, "kits.html: 데스크톱 가로 넘침 없음", f"{sw} <= {iw}")
             page.screenshot(path=os.path.join(SHOTS, "kits_sale_desktop.png"))
             page.locator("#kit-43").screenshot(path=os.path.join(SHOTS, "kits_kit43_card.png"))
+            page.locator("#free-tools").screenshot(path=os.path.join(SHOTS, "kits_free_tools.png"))
             page.close()
 
             mp = mob.new_page()
@@ -274,7 +422,7 @@ def main():
             miw = mp.evaluate("window.innerWidth")
             log(msw <= miw, "kits.html: 모바일 390px 가로 넘침 없음", f"{msw} <= {miw}")
             barR = mp.evaluate("(() => { const b = document.querySelector('.sale-bar').getBoundingClientRect(); return {r: b.right, h: b.height}; })()")
-            log(barR["r"] <= 390, "kits.html: 모바일 세일 배너 화면 폭 안", json.dumps({k: round(v) for k, v in barR.items()}))
+            log(barR["r"] <= 390, "kits.html: 모바일 세일 배너 화면 폭 안", json.dumps({k_: round(v) for k_, v in barR.items()}))
             log(len(mkerr) == 0, "kits.html: 모바일 콘솔 에러 0", str(mkerr[:2]))
             mp.screenshot(path=os.path.join(SHOTS, "kits_sale_mobile.png"))
             mp.close()

@@ -250,6 +250,16 @@
   .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
   .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
   .res-cta .rc-sale:hover{background:var(--ink)}
+  .res-cta .rc-price{display:inline-block;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:5px 9px;margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .res-cta .rc-price s{color:var(--muted);font-weight:600}
+  .res-cta .rc-price b{font-family:var(--mono);font-size:14.5px;color:var(--accent);font-weight:800}
+  .res-cta .rc-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .res-cta .rc-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .cta-main .cta-sale-price{display:inline-block;width:fit-content;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:0;font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .cta-main .cta-sale-price s{color:var(--muted);font-weight:600}
+  .cta-main .cta-sale-price b{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:800}
+  .cta-main .cta-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .cta-main .cta-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
   @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
 </style>
 </head>
@@ -374,9 +384,11 @@
 
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
           <a class="rc-sale" href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$17.90</s> &rarr; <b>$14.32</b></p>
           <div class="rc-k">N&deg;58 &middot; Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS &middot; $17.90</div>
           <p class="rc-line">At the lowest bid (<span id="rcBidName">Bid A</span>, <b id="rcBid">$58,000</b>) the <b id="rcContPct">15%</b> contingency adds <b id="rcCont">$8,700</b> for a <b id="rcAllIn">$66,700</b> all-in cost &mdash; <b id="rcGap">$6,700</b> <span id="rcGapWord">over</span> your <b id="rcBudget">$60,000</b> budget, or <b id="rcSqft">$37.06</b> a sq ft. Against <b id="rcAdded">$75,000</b> of added resale value that is <b id="rcRoi">12.4%</b> ROI (<b id="rcRecoup">112.4%</b> recouped). The full OS runs 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator: 8 tabs, 2,566 formulas.</p>
           <a class="rc-btn" href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener" data-kit="kit-58-renovation">Get the full Renovation OS &mdash; $17.90 on Etsy</a>
+          <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 2,566 live formulas</span><span>8-tab Excel &amp; Google Sheets + 14-page PDF playbook</span></p>
           <p class="rc-more">Kit card on the hub: <a href="./kits.html#kit-58-renovation">N&deg;58 Home Renovation OS &mdash; $17.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/GnwaR" target="_blank" rel="noopener">Renovation OS &mdash; $17.90</a>.</p>
         </div>
 
@@ -525,10 +537,12 @@
         <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-58.webp" width="640" height="480" decoding="async" alt="Home Renovation, Contractor Bid Comparison &amp; Room Budget OS — dashboard preview" /></figure>
         <div class="cta-body">
           <a class="sale-flag" href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$17.90</s> &rarr; <b>$14.32</b></p>
                   <span class="num">N&deg;58 &middot; $17.90 &middot; Etsy</span>
         <h3>Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS (2026)</h3>
         <p>Eight-tab workbook + 14-page playbook: 2,566 formulas. 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Export your numbers into the full 8-tab Excel &amp; Google Sheets OS</p>
+          <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 2,566 live formulas</span><span>8-tab Excel &amp; Google Sheets + 14-page PDF playbook</span></p>
         <a class="btn" href="https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet" target="_blank" rel="noopener" data-kit="kit-58-renovation">Get the workbook &mdash; $17.90</a>
         <span class="url">etsy.com/listing/4644142674</span>
         <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-58-renovation">N&deg;58 Home Renovation OS</a> &middot; Also on <a href="https://payhip.com/b/GnwaR" target="_blank" rel="noopener">Payhip</a></p>
@@ -939,7 +953,7 @@
 </script>
 <script>
 /* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale'), function(e){ e.remove(); }); } })();
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>

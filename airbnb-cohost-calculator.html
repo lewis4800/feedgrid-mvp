@@ -222,6 +222,16 @@
   .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
   .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
   .res-cta .rc-sale:hover{background:var(--ink)}
+  .res-cta .rc-price{display:inline-block;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:5px 9px;margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .res-cta .rc-price s{color:var(--muted);font-weight:600}
+  .res-cta .rc-price b{font-family:var(--mono);font-size:14.5px;color:var(--accent);font-weight:800}
+  .res-cta .rc-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .res-cta .rc-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .cta-main .cta-sale-price{display:inline-block;width:fit-content;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:0;font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .cta-main .cta-sale-price s{color:var(--muted);font-weight:600}
+  .cta-main .cta-sale-price b{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:800}
+  .cta-main .cta-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .cta-main .cta-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
   @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
 </style>
 </head>
@@ -365,9 +375,11 @@
 
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
           <a class="rc-sale" href="https://www.etsy.com/listing/4643059826/airbnb-co-host-fee-owner-report" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$24.90</s> &rarr; <b>$19.92</b></p>
           <div class="rc-k">N&deg;36 &middot; Airbnb Co-Host Pitch, Fee &amp; Owner Report OS &middot; $24.90</div>
           <p class="rc-line">Your <b id="rcNet">$1,820</b> owner net is one month &mdash; the full OS compares five fee structures, writes the fee base into the agreement and builds the owner report that renews it.</p>
           <a class="rc-btn" href="https://ko-fi.com/s/5cb2f6cd04" target="_blank" rel="noopener">Get Full Spreadsheet OS (Excel + Google Sheets)</a>
+          <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 377 live formulas</span><span>6-tab Excel &amp; Google Sheets + 16-page PDF playbook</span></p>
           <p class="rc-more">Annual tax: <a href="https://ko-fi.com/s/3b7522ee9b" target="_blank" rel="noopener">Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS &mdash; $17.90 Launch Price</a></p>
         </div>
 
@@ -460,10 +472,12 @@
         <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-36.webp" width="640" height="480" decoding="async" alt="Airbnb Co-Host Pitch, Fee &amp; Owner Report OS — workbook preview" /></figure>
         <div class="cta-body">
           <a class="sale-flag" href="https://www.etsy.com/listing/4643059826/airbnb-co-host-fee-owner-report" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$24.90</s> &rarr; <b>$19.92</b></p>
                   <span class="num">N&deg;36 &middot; $24.90 &middot; Ko-fi</span>
         <h3>Airbnb Co-Host Pitch, Fee &amp; Owner Report OS (2026)</h3>
         <p>Six-tab workbook + 16-page playbook: five fee structures compared on one property, the fee base named in the agreement, the pitch built from the owner&rsquo;s own numbers, and the one-page owner report that renews the contract.</p>
           <p class="cta-export">Export your numbers into the full 6-tab Excel &amp; Google Sheets OS</p>
+          <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 377 live formulas</span><span>6-tab Excel &amp; Google Sheets + 16-page PDF playbook</span></p>
         <a class="btn" href="https://ko-fi.com/s/5cb2f6cd04" target="_blank" rel="noopener">Get the Co-Host OS &mdash; $24.90</a>
         <span class="url">ko-fi.com/s/5cb2f6cd04</span>
       
@@ -727,7 +741,7 @@
 </script>
 <script>
 /* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale'), function(e){ e.remove(); }); } })();
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
