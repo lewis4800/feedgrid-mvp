@@ -1173,7 +1173,9 @@ def main():
             page.goto(base + "sitemap.xml", wait_until="domcontentloaded")
             body = page.inner_text("body")
             log(NEW18 in body and NEW19 in body and NEW20 in body and NEW21 in body, "sitemap.xml: 18\u00b721\ud638 URL \ud3ec\ud568", "")
-            log(body.count("-calculator.html") == 21, "sitemap.xml: 계산기 21종 URL", str(body.count("-calculator.html")))
+            _locs = page.evaluate("Array.from(document.querySelectorAll('loc')).map(l => l.textContent)")
+            _root_calcs = len([u for u in _locs if u.endswith('-calculator.html') and '/states/' not in u])
+            log(_root_calcs == 21, "sitemap.xml: 루트 계산기 21종 URL (주별 51개는 /states/)", str(_root_calcs))
             page.close()
 
             # index.html
