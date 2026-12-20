@@ -661,7 +661,7 @@ def main():
             page.goto(base + "kits.html", wait_until="networkidle")
             page.wait_for_timeout(200)
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 15 and any("debt-snowball-avalanche-fire-calculator.html" in h for h in hrefs)
+            log(len(hrefs) == 17 and any("debt-snowball-avalanche-fire-calculator.html" in h for h in hrefs)
                 and any("small-business-quarterly-tax-calculator.html" in h for h in hrefs)
                 and any("wedding-budget-vendor-calculator.html" in h for h in hrefs)
                 and any("home-renovation-roi-bid-calculator.html" in h for h in hrefs),

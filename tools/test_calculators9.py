@@ -41,7 +41,9 @@ CALCS15 = ["etsy-fee-calculator.html", "1099-tax-calculator.html", "airbnb-cohos
            "small-business-quarterly-tax-calculator.html", "wedding-budget-vendor-calculator.html",
            "home-renovation-roi-bid-calculator.html", "airbnb-str-tax-depreciation-calculator.html",
            "youtube-rpm-creator-profit-calculator.html",
-           "gc-construction-job-cost-retainage-calculator.html"]
+           "gc-construction-job-cost-retainage-calculator.html",
+           "mortgage-extra-payment-payoff-calculator.html",
+           "llc-vs-scorp-tax-savings-calculator.html"]
 
 
 # ------------------------------------------------------------------ formatting (JS parity)
@@ -651,8 +653,8 @@ def main():
                 cards: document.querySelectorAll('#grid .card').length,
                 freeTools: document.querySelectorAll('#free-tools a').length
             })""")
-            log(ek["bar"] == 0 and ek["saleOnly"] == 0 and ek["filters"] >= 13 and ek["cards"] == 59 and ek["freeTools"] == 15,
-                "kits.html: 세일 종료 후 상단 세일 배너 자동 제거 \u00b7 필터\u00b7카드 59 \u00b7 무료 도구 15 유지", json.dumps(ek))
+            log(ek["bar"] == 0 and ek["saleOnly"] == 0 and ek["filters"] >= 13 and ek["cards"] == 59 and ek["freeTools"] == 17,
+                "kits.html: 세일 종료 후 상단 세일 배너 자동 제거 \u00b7 필터\u00b7카드 59 \u00b7 무료 도구 17 유지", json.dumps(ek))
             exp_ctx.close()
 
             # ===================================================== kits.html / sitemap / index / cross-links
@@ -674,23 +676,23 @@ def main():
                          count: document.getElementById('count').textContent.trim(),
                          cards: document.querySelectorAll('#grid .card').length };
             }""")
-            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "15 Free Calculators" in k["title"],
-                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 15 Free Calculators", k["title"])
-            log("58 products" in k["desc"] and "15 free" in k["desc"],
-                "kits.html: meta description 58 products \u00b7 15 free calculators", k["desc"][:110])
-            want_stats = ["55 digital kits", "3 chrome extensions", "58 total products", "15 free calculators"]
+            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "17 Free Calculators" in k["title"],
+                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 17 Free Calculators", k["title"])
+            log("58 products" in k["desc"] and "17 free" in k["desc"],
+                "kits.html: meta description 58 products \u00b7 17 free calculators", k["desc"][:110])
+            want_stats = ["55 digital kits", "3 chrome extensions", "58 total products", "17 free calculators"]
             log(all(any(w in st.lower() for st in k["stats"]) for w in want_stats),
-                "kits.html: 히어로 stats 55 kits \u00b7 3 extensions \u00b7 58 products \u00b7 15 calculators", str(k["stats"]))
-            log(len(k["freeHrefs"]) == 15 and any(NEW in h for h in k["freeHrefs"]),
-                "kits.html: 무료 계산기 카드 15개 (15호 포함)", str(len(k["freeHrefs"])))
-            log("Fifteen working calculators" in k["ft"] and "Fourteen working" not in k["ft"],
-                "kits.html: Fifteen working calculators 문구", "")
+                "kits.html: 히어로 stats 55 kits \u00b7 3 extensions \u00b7 58 products \u00b7 17 calculators", str(k["stats"]))
+            log(len(k["freeHrefs"]) == 17 and any(NEW in h for h in k["freeHrefs"]) and any("mortgage-extra-payment-payoff-calculator.html" in h for h in k["freeHrefs"]) and any("llc-vs-scorp-tax-savings-calculator.html" in h for h in k["freeHrefs"]),
+                "kits.html: 무료 계산기 카드 17개 (15·16·17호 포함)", str(len(k["freeHrefs"])))
+            log("Seventeen working calculators" in k["ft"] and "Fifteen working" not in k["ft"],
+                "kits.html: Seventeen working calculators 문구", "")
             log(k["c48"] == "./" + NEW and k["p48"].strip() == "$13.90",
                 "kits.html: kit-48 카드 calc-link + v2 가격 ($13.90)", f"{k['c48']} | {k['p48']}")
             log(k["cards"] == 59 and k["count"].startswith("59"), "kits.html: 카드 59개 \u00b7 count 59", f"{k['cards']} / {k['count']}")
             body_txt = page.inner_text("body")
-            stale = [s for s in ("14 Free Calculators", "14 free calculators", "Fourteen working calculators", "14 free interactive calculators") if s in body_txt]
-            log(len(stale) == 0, "kits.html: 구버전 14종 문구 잔존 0", str(stale))
+            stale = [s for s in ("15 Free Calculators", "15 free calculators", "Fifteen working calculators", "15 free interactive calculators", "14 Free Calculators", "14 free calculators", "Fourteen working calculators", "14 free interactive calculators") if s in body_txt]
+            log(len(stale) == 0, "kits.html: 구버전 14·15종 문구 잔존 0", str(stale))
             log(len(kerr) == 0, "kits.html: 데스크톱 콘솔 에러 0", str(kerr[:2]))
             sw = page.evaluate("document.documentElement.scrollWidth")
             iw = page.evaluate("window.innerWidth")
@@ -704,7 +706,7 @@ def main():
             page.goto(base + "sitemap.xml", wait_until="domcontentloaded")
             body = page.inner_text("body")
             log(NEW in body, "sitemap.xml: 15호 URL 포함", "")
-            log(body.count("-calculator.html") == 15, "sitemap.xml: 계산기 15종 URL", str(body.count("-calculator.html")))
+            log(body.count("-calculator.html") == 17, "sitemap.xml: 계산기 17종 URL", str(body.count("-calculator.html")))
             page.close()
 
             # index.html
