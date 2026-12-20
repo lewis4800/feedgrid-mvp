@@ -824,16 +824,16 @@ def main():
             body = page.inner_text("body")
             log("wedding-budget-vendor-calculator.html" in body and "home-renovation-roi-bid-calculator.html" in body,
                 "sitemap.xml: 신규 2종 URL 포함", "")
-            log(body.count("-calculator.html") == 17, "sitemap.xml: 계산기 17종 URL", str(body.count("-calculator.html")))
+            log(body.count("-calculator.html") == 19, "sitemap.xml: 계산기 19종 URL", str(body.count("-calculator.html")))
 
             page.goto(base + "kits.html", wait_until="networkidle")
             page.wait_for_timeout(200)
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 17 and any("wedding-budget-vendor-calculator.html" in h for h in hrefs)
+            log(len(hrefs) == 19 and any("wedding-budget-vendor-calculator.html" in h for h in hrefs)
                 and any("home-renovation-roi-bid-calculator.html" in h for h in hrefs),
-                "kits.html: 무료 계산기 카드 17개", str(len(hrefs)))
+                "kits.html: 무료 계산기 카드 19개", str(len(hrefs)))
             ft_txt = page.inner_text("#free-tools")
-            log("Seventeen working calculators" in ft_txt, "kits.html: Seventeen working calculators 문구", "")
+            log("Nineteen working calculators" in ft_txt, "kits.html: Nineteen working calculators 문구", "")
             c57 = page.evaluate("""() => { const c = document.querySelector('#kit-57-wedding');
                 return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
             c58 = page.evaluate("""() => { const c = document.querySelector('#kit-58-renovation');

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Etsy vs Shopify Fee &amp; Profit Calculator 2026 — Profit per Order, Break-Even Orders &amp; Effective Fee Rate | KoraKit Lab</title>
+<meta name="description" content="Free 2026 Etsy vs Shopify calculator: item price, shipping, COGS, monthly orders and Offsite Ads → Etsy fees ($0.20 listing + 6.5% transaction + 3% + $0.25 processing + Offsite Ads) vs Shopify Basic ($39/mo + 2.9% + $0.30): profit per order, monthly net profit, break-even order count and effective fee rate. No signup." />
+<meta name="keywords" content="etsy vs shopify calculator, etsy or shopify, shopify basic fees calculator, etsy fees 2026 calculator, etsy transaction fee 6.5%, etsy offsite ads 15%, shopify processing fees 2.9% + 30 cents, etsy vs shopify profit margin, break even shopify, ecommerce fee comparison, should i sell on etsy or shopify" />
+<meta name="author" content="KoraKit Lab" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#F4F1EC" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/etsy-vs-shopify-profit-margin-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Etsy vs Shopify Calculator 2026 — Shopify Basic keeps $302 more a month at 80 orders" />
+<meta property="og:description" content="$32 item + $5 shipping, 30% Offsite Ads, 80 orders/mo: Etsy fees $5.63 an order (15.2%) vs Shopify Basic $1.37 (5.0%) + $39/mo → Shopify nets $1,467 vs Etsy $1,166. Break-even: 10 orders a month." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/etsy-vs-shopify-profit-margin-calculator.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Etsy vs Shopify Fee &amp; Profit Calculator 2026 — free" />
+<meta name="twitter:description" content="Item price, shipping, COGS, monthly orders and Offsite Ads → Etsy fees vs Shopify Basic: profit per order, monthly net profit, break-even orders and effective fee rate." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KoraKit Etsy vs Shopify Profit Margin Calculator (2026)",
+  "url": "https://lewis4800.github.io/feedgrid-mvp/etsy-vs-shopify-profit-margin-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free 2026 Etsy vs Shopify fee calculator: item price, shipping charged, COGS, shipping cost, monthly orders and Offsite Ads → Etsy (listing $0.20 + 6.5% transaction on item and shipping + 3% + $0.25 payment processing + Offsite Ads 15%/12%) vs Shopify Basic ($39 a month + 2.9% + $0.30): profit per order, monthly net profit, break-even order count where Shopify becomes cheaper and effective fee rate. Runs entirely in the browser.",
+  "featureList": [
+    "Etsy fees: $0.20 listing, 6.5% transaction on item + shipping, 3% + $0.25 payment processing (US), Offsite Ads 15% or 12% with the $100 per-order cap",
+    "Shopify Basic: $39 a month plan fee + Shopify Payments 2.9% + $0.30 online standard card rate",
+    "Profit per order and monthly net profit for both platforms after COGS, shipping cost and ad spend",
+    "Break-even monthly order count where Shopify Basic becomes more profitable than Etsy",
+    "Effective fee rate on order revenue for each platform",
+    "Order volume, item price and Offsite Ads share sensitivity tables",
+    "Works offline after load, no signup, no data sent"
+  ],
+  "publisher": { "@type": "Organization", "name": "KoraKit Lab", "url": "https://lewis4800.github.io/feedgrid-mvp/kits.html" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Etsy cheaper than Shopify?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on order volume. At a $32 item + $5 shipping, $15.30 of COGS and shipping cost, 30% of Etsy orders from Offsite Ads at 15% and $120 of monthly ad spend: Etsy costs $5.63 per order (listing $0.20 + 6.5% transaction $2.41 + 3% + $0.25 processing $1.36 + Offsite Ads $1.67) = 15.2% of revenue. Shopify Basic costs $1.37 per order (2.9% + $0.30) plus the $39 monthly plan = 5.0% effective at 80 orders. Etsy wins below 9.2 orders a month; at 80 orders Shopify keeps $302 more a month ($1,467 vs $1,166)." } },
+    { "@type": "Question", "name": "How much does Etsy take from a sale in 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Etsy charges a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping you charge, and a payment processing fee of 3% + $0.25 (US bank account). If the buyer came through an Offsite Ad, Etsy adds 15% of the order total (12% once your shop has made $10,000 in the past 365 days), never more than $100 per order. On the $37 sample order that is $5.63 — 15.2% — with 30% of orders from Offsite Ads." } },
+    { "@type": "Question", "name": "How much does Shopify Basic cost per month in 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "$39 a month on monthly billing in the US ($29 a month billed yearly). With Shopify Payments, the online standard card rate is 2.9% + $0.30, so a $37 order costs $1.37 to process — no transaction fee on top. Using a third-party payment gateway instead adds Shopify's 2% third-party transaction fee on Basic, which this calculator does not model." } },
+    { "@type": "Question", "name": "How many orders a month before Shopify beats Etsy?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide the $39 Basic plan by the fee you save on every order. On the sample, Etsy fees are $5.63 and Shopify fees are $1.37, so Shopify saves $4.26 an order: $39 ÷ $4.26 = 9.2 orders. From about 10 orders a month Shopify Basic costs less in total. A higher item price or a bigger Offsite Ads share widens the gap per order and lowers the break-even count." } },
+    { "@type": "Question", "name": "Does Etsy charge its transaction fee on shipping?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Etsy's 6.5% transaction fee applies to the total order amount — item price plus shipping and gift wrap that you charge the buyer. The payment processing fee (3% + $0.25 in the US) is also taken from the item's total sale price including shipping. That is why the calculator follows the shipping you charge as order revenue, separate from the $5.80 postage and packaging cost you pay." } },
+    { "@type": "Question", "name": "How do Etsy Offsite Ads fees work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Offsite Ads fees apply only to orders that come from Etsy's ads on other sites — a buyer who clicks one of those ads and orders within 30 days. You pay 15% of the order total if your shop made under $10,000 in the past 365 days (you can then opt out), or 12% once you reach $10,000 (after that it is mandatory). The fee never exceeds $100 per order. Enter the share of your Etsy orders that come from Offsite Ads — 30% on the sample — because only that share pays the fee." } },
+    { "@type": "Question", "name": "What is in the N°43 Import Landed Cost, Tariff, FBA & SKU Margin OS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A nine-tab Excel and Google Sheets workbook (1,140 formulas, 7 charts) plus a 14-page playbook, $12.90 ($10.32 with the 20% Etsy sale through Dec 27): landed cost for six SKUs nine lines at a time, one bill of lading allocated by CBM or kg, duty stacks, the ±10 / +20 tariff shock table, a 12-month P&L, the 42-day cash cycle and the new What-If Scenario Studio. It is on Etsy (listing 4643246721), Ko-fi (ko-fi.com/s/bf3f6613f7) and Payhip (payhip.com/b/lOoC2)." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#F4F1EC; --ink:#1A1B26; --muted:#5F6070; --faint:#8F909C; --rule:#D6D1C9;
+    --panel:#EBE8E0; --panel2:#E0DBD1; --accent:#3B3A7A; --accent2:#9A5B1E; --good:#1D6B4A; --bad:#9E2F22;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .meta-row{display:flex;justify-content:space-between;gap:12px;padding:22px 0 10px;border-bottom:1px solid var(--rule);
+    font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .meta-row a{color:var(--accent2);text-decoration:none;letter-spacing:.12em}
+  .meta-row a:hover{text-decoration:underline}
+  .hero{padding:30px 0 6px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:780px;color:var(--muted);font-size:clamp(15px,1.7vw,18.5px);margin:0 0 8px}
+  .lede b{color:var(--ink)}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start;margin-top:26px}
+  .calc > *{min-width:0}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px;min-width:0}
+  .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-weight:700}
+  .card h2.sub-h{margin-top:22px;padding-top:14px;border-top:1px dashed var(--rule)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .field .hint{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px}
+  .input-wrap{position:relative}
+  .input-wrap .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-family:var(--mono);font-size:14px}
+  input[type=number],select{width:100%;padding:10px 12px 10px 30px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:600;-moz-appearance:textfield;appearance:textfield}
+  input[type=text]{width:100%;padding:10px 12px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--sans);font-size:14px;color:var(--ink);font-weight:600}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  select{padding-left:12px;font-family:var(--sans);font-weight:600;font-size:14px}
+  input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px;border-color:var(--accent2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .presets button{cursor:pointer;border:1px solid #C9BFA6;background:#FCFAF4;border-radius:999px;padding:6px 12px;font-family:var(--sans);
+    font-size:12.5px;font-weight:600;color:var(--muted)}
+  .presets button:hover{border-color:var(--accent2);color:var(--ink)}
+  details.adv{border-top:1px dashed var(--rule);padding-top:12px;margin-top:6px}
+  details.adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent2)}
+  details.adv .row3,details.adv .row2{margin-top:12px}
+
+  /* results */
+  .result{background:var(--ink);color:#F4EFE3;border-radius:14px;padding:24px;border:1px solid var(--ink);min-width:0}
+  .result h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#B9B8F0;margin:0 0 12px;font-weight:700}
+  .result h2.mt{margin-top:22px;padding-top:16px;border-top:1px solid #2C2D3A}
+  .bignum{font-family:var(--mono);font-weight:700;font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-.02em}
+  .bignum.pos{color:#8FE3B0}.bignum.neg{color:#FF9A85}
+  .biglab{font-size:12.5px;letter-spacing:.06em;color:#A3A5B2;margin-top:6px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stat{background:#20212E;border:1px solid #2E2F3D;border-radius:10px;padding:12px 12px 10px}
+  .stat .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8C8EA0;font-weight:700}
+  .stat .v{font-family:var(--mono);font-weight:700;font-size:22px;margin-top:4px}
+  .stat .v.acc{color:#E9C46A}
+  .stat .v.pos{color:#8FE3B0}.stat .v.neg{color:#FF9A85}
+  .stat .s{font-size:11px;color:#7F8090;margin-top:2px}
+
+  /* inline next-step CTA — full spreadsheet OS */
+  .res-cta{margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:#F7F3E9;color:var(--ink);border:1px solid #E9C46A;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .res-cta .rc-k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+  .res-cta .rc-line{font-size:14px;line-height:1.45;color:var(--ink);margin:0 0 10px}
+  .res-cta .rc-line b{font-family:var(--mono);font-weight:700}
+  .res-cta .rc-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;padding:10px 14px;border-radius:8px}
+  .res-cta .rc-btn:hover{background:var(--ink)}
+  .res-cta .rc-more{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .res-cta .rc-more a{color:var(--accent2);font-weight:600}
+  @media (max-width:560px){ .res-cta{padding:12px} .res-cta .rc-btn{display:block;text-align:center} }
+
+  table.ledger{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+  table.ledger td{padding:6px 0;border-bottom:1px solid #2E2F3D;vertical-align:top}
+  table.ledger td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.ledger tr.total td{border-bottom:none;border-top:1px solid #3A3B4A;font-weight:700;padding-top:10px}
+  table.ledger tr.total td.r{color:#8FE3B0}
+  table.ledger tr.total td.r.neg{color:#FF9A85}
+  table.ledger .sub{display:block;font-size:10.5px;color:#7F8090;font-weight:400;margin-top:1px;line-height:1.35}
+  .stack-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:14px 0 0;color:#E9C46A}
+  .stack-title.indigo{color:#B9B8F0}
+
+  table.cmp{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;min-width:0}
+  .result .two-col{grid-template-columns:1fr;gap:0}
+  .result .two-col .stack-title{margin-top:18px}
+  table.cmp th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8C8EA0;text-align:right;padding:0 0 6px 10px;font-weight:700}
+  table.cmp th:first-child{text-align:left;padding-left:0}
+  table.cmp td{padding:7px 0;border-bottom:1px solid #2E2F3D;vertical-align:top}
+  table.cmp td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.cmp tr.total td{border-bottom:none;border-top:1px solid #3A3B4A;font-weight:700;padding-top:10px}
+  table.cmp tr.total td.r.acc{color:#E9C46A}
+  table.cmp tr.total td.r.pos{color:#8FE3B0}
+  table.cmp tr.total td.r.neg{color:#FF9A85}
+
+  .callout{margin-top:16px;background:#20212E;border-left:4px solid #E9C46A;border-radius:8px;padding:12px 14px}
+  .callout .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;font-weight:700}
+  .callout .n{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:2px}
+  .callout .s{font-size:12px;color:#A9ABB8;margin-top:2px}
+  .callout.teal{border-left-color:#7FD1C0}.callout.teal .t{color:#7FD1C0}
+  .callout.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .callout.two > div{min-width:0}
+  .warn{margin-top:12px;background:#3A2320;border-left:4px solid #E07A5F;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#F2C7BC}
+  .note-foot{font-size:11.5px;color:#7F8090;margin-top:14px;line-height:1.5}
+
+  .ladder{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .ladder h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+  .ladder p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .ladder table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ladder th,.ladder td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+  .ladder th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .ladder td.r,.ladder th.r{text-align:right;font-family:var(--mono)}
+  .ladder tr.here td{font-weight:700;background:rgba(59,58,122,.12)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+  .explain{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .explain h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:700}
+  .explain .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .explain .box{background:#FCFAF4;border:1px solid var(--rule);border-radius:10px;padding:14px}
+  .explain .box b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+  .explain .box p{font-size:13px;color:var(--muted);margin:0}
+
+  .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
+  .cta{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .cta .num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .cta h3{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0}
+  .cta p{font-size:13.5px;color:var(--muted);margin:0}
+  .cta .btn{align-self:flex-start;margin-top:6px;display:inline-block;background:var(--ink);color:#F4EFE3;text-decoration:none;font-weight:700;
+    padding:10px 16px;border-radius:8px;font-size:14px}
+  .cta .btn:hover{background:var(--accent)}
+  .cta .url{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .cta .alt-links{font-size:12.5px;margin:2px 0 0}
+  .cta .alt-links a{color:var(--accent2);font-weight:600}
+
+  section.faq{margin-top:34px}
+  section.faq h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+  details.qa{border-bottom:1px solid var(--rule);padding:12px 0}
+  details.qa summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details.qa p{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:820px}
+
+  footer{margin:48px 0 0;padding:20px 0 34px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+
+  @media (max-width:920px){
+    .calc{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .card,.result{padding:18px;border-radius:12px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .stat-row .stat:first-child{grid-column:1 / -1}
+    .row2,.row3{grid-template-columns:1fr}
+    .callout.two{grid-template-columns:1fr}
+    .meta-row{flex-wrap:wrap}
+    table.ledger{font-size:12px}
+    .ladder{padding:16px}
+  }
+  @media print{
+    body{background:#fff}
+    .cta-grid,.res-cta,.faq,footer,.presets,.meta-row{display:none}
+    .result{background:#fff;color:#000;border:1px solid #000}
+    .result h2,.bignum,.stat .v,.callout .n{color:#000}
+    .stat,.callout{background:#f3f3f3;border-color:#999;color:#000}
+  }
+
+  /* conversion: kit preview shot + launch-sale flag */
+  .cta-main{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:center;padding:16px}
+  .cta-main .cta-shot{margin:0;min-width:0}
+  .cta-main .cta-prev{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);box-shadow:0 10px 24px rgba(0,0,0,.16);background:#fff}
+  .cta-main .cta-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .sale-flag{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.03em;line-height:1.25;padding:5px 10px;border-radius:999px}
+  .sale-flag:hover{background:var(--ink)}
+  .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
+  .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
+  .res-cta .rc-sale:hover{background:var(--ink)}
+  .res-cta .rc-price{display:inline-block;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:5px 9px;margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .res-cta .rc-price s{color:var(--muted);font-weight:600}
+  .res-cta .rc-price b{font-family:var(--mono);font-size:14.5px;color:var(--accent);font-weight:800}
+  .res-cta .rc-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .res-cta .rc-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .cta-main .cta-sale-price{display:inline-block;width:fit-content;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:0;font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .cta-main .cta-sale-price s{color:var(--muted);font-weight:600}
+  .cta-main .cta-sale-price b{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:800}
+  .cta-main .cta-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .cta-main .cta-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+  @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-row">
+    <span>KORAKIT LAB &middot; FREE TOOL &middot; N&deg;43 &middot; 2026</span>
+    <span><a href="./kits.html">All 55 kits &rarr;</a></span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Etsy vs Shopify &middot; 2026 fees, profit per order, break-even orders &amp; effective fee rate</p>
+    <h1>$32 + $5 shipping: Etsy fees <em>$5.63</em> a sale vs Shopify Basic $1.37 + $39 a month.</h1>
+    <p class="lede">Enter your <b>item price</b>, shipping, <b>COGS</b>, monthly orders and the share of Etsy orders from <b>Offsite Ads</b>. Compare
+      Etsy (listing $0.20 + 6.5% transaction + 3% + $0.25 processing + Offsite Ads) with <b>Shopify Basic</b> ($39 a month + 2.9% + $0.30) &mdash;
+      <b>profit per order</b>, <b>monthly net profit</b>, the <b>break-even order count</b> where Shopify starts winning and the <b>effective fee rate</b>.
+      Recalculated as you type. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <main>
+    <div class="calc">
+      <!-- ============ INPUTS ============ -->
+      <form class="card" id="form" autocomplete="off" novalidate>
+        <h2>The order &mdash; price, costs, volume and ads</h2>
+
+        <div class="presets" role="group" aria-label="Example presets">
+          <button type="button" data-preset="handmade">Handmade home &middot; $32 &middot; 80 orders</button>
+          <button type="button" data-preset="sticker">Stickers &middot; $9.50 &middot; 220 orders</button>
+          <button type="button" data-preset="jewelry">Jewelry &middot; $85 &middot; 22 orders</button>
+          <button type="button" data-preset="digital">Digital download &middot; $18 &middot; 300 orders</button>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="price">Item sale price (per order)</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="price" inputmode="decimal" min="0" step="1" value="32" />
+            </div>
+            <span class="hint">The listing price the buyer pays for the item, before shipping.</span>
+          </div>
+          <div class="field">
+            <label for="shipCharged">Shipping charged to the buyer</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="shipCharged" inputmode="decimal" min="0" step="0.5" value="5" />
+            </div>
+            <span class="hint">Etsy charges its 6.5% transaction fee on shipping too; enter 0 for digital downloads.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="cogs">Product cost (COGS) per order</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="cogs" inputmode="decimal" min="0" step="0.5" value="9.5" />
+            </div>
+            <span class="hint">Materials, packaging inserts, labor &mdash; what one order costs you to make.</span>
+          </div>
+          <div class="field">
+            <label for="shipCost">Shipping &amp; packaging cost per order</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="shipCost" inputmode="decimal" min="0" step="0.5" value="5.8" />
+            </div>
+            <span class="hint">The postage label, box and tape you pay &mdash; not the amount charged to the buyer.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="orders">Orders per month</label>
+            <div class="input-wrap"><span class="pre">#</span>
+              <input type="number" id="orders" inputmode="decimal" min="0" step="5" value="80" />
+            </div>
+            <span class="hint">The same volume is assumed on both platforms &mdash; total orders a month.</span>
+          </div>
+          <div class="field">
+            <label for="ads">Monthly ad spend (Etsy Ads / Meta Ads)</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="ads" inputmode="decimal" min="0" step="10" value="120" />
+            </div>
+            <span class="hint">Direct ad budget, the same on both sides. Offsite Ads fees are separate, below.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="offsiteShare">Offsite Ads share of Etsy orders %</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="offsiteShare" inputmode="decimal" min="0" max="100" step="5" value="30" />
+            </div>
+            <span class="hint">Only orders that come from Etsy&rsquo;s off-site ads pay the Offsite Ads fee &mdash; 30% on the sample.</span>
+          </div>
+          <div class="field">
+            <label for="offsiteRate">Offsite Ads fee rate</label>
+            <select id="offsiteRate" aria-label="Offsite Ads fee rate">
+              <option value="0.15" selected>15% &mdash; under $10,000/yr (can opt out)</option>
+              <option value="0.12">12% &mdash; $10,000+/yr (mandatory)</option>
+              <option value="0">0% &mdash; opted out / no Offsite Ads</option>
+            </select>
+            <span class="hint">15% for shops under $10,000 in the past 365 days (can opt out), 12% at $10,000+ (mandatory). Never more than $100 per order (Etsy, 2026).</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>What is not modelled</summary>
+          <div class="row2">
+            <div class="field">
+              <label>Fee rules left out</label>
+              <span class="hint" style="display:block;margin-top:6px;font-size:12px;line-height:1.45">Sales tax collected (not your revenue), Etsy&rsquo;s country-specific regulatory operating fee (not charged in the US), currency conversion 2.5%, refunds and chargebacks, Etsy Ads click costs, Shopify apps/themes/domain, Shopify&rsquo;s annual-billing discount ($29/mo vs $39), Shopify premium card rate 3.5% + 30&cent; (Amex / business cards), international card +1% and the 2% third-party gateway fee when Shopify Payments is not used. Both sides are assumed to get the same traffic and conversion rate from the same ad budget.</span>
+            </div>
+            <div class="field">
+              <label>How the fee math works</label>
+              <span class="hint" style="display:block;margin-top:6px;font-size:12px;line-height:1.45">Order revenue = item price + shipping charged. Etsy fees = $0.20 listing + 6.5% &times; order revenue + (3% &times; order revenue + $0.25) + Offsite Ads (share &times; rate &times; order revenue, capped at $100). Shopify fees = 2.9% &times; order revenue + $0.30 + $39 Basic plan each month. Net profit = orders &times; (order revenue &minus; COGS &minus; shipping cost &minus; fees) &minus; ad spend (Shopify also &minus; $39). Break-even orders = $39 &divide; (Etsy fee &minus; Shopify fee) per order &mdash; rounded up.</span>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="result" id="result" aria-live="polite">
+        <h2>Etsy vs Shopify Basic &mdash; at <span id="rsOrdersHead">80</span> orders a month</h2>
+        <div id="saveBig" class="bignum pos">$302</div>
+        <div class="biglab" id="saveLab">Shopify Basic keeps $302 more a month than Etsy &middot; Etsy $1,166 vs Shopify $1,467 &middot; 80 orders/mo after $120 of ads</div>
+
+        <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
+          <a class="rc-sale" href="https://www.etsy.com/listing/4643246721/import-landed-cost-spreadsheet-amazon" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$12.90</s> &rarr; <b>$10.32</b></p>
+          <div class="rc-k">N&deg;43 &middot; Import Landed Cost, Tariff, FBA &amp; SKU Margin OS &middot; $12.90 Launch Price</div>
+          <p class="rc-line">At <b id="rcPrice">$32.00</b> + <b id="rcShip">$5.00</b> shipping and <b id="rcOrders">80</b> orders a month, Etsy fees run <b id="rcEtsyFees">$5.63</b> an order (<b id="rcEtsyRate">15.2%</b>) vs <b id="rcShopFees">$1.37</b> (5.0%) on Shopify &mdash; Shopify Basic keeps <b id="rcAdv">$302</b> more a month. The full OS builds landed cost for six SKUs, a bill of lading allocated by CBM or kg, the tariff shock table and the 42-day cash cycle, plus the new What-If Scenario Studio: 9 tabs, 1,140 formulas.</p>
+          <a class="rc-btn" href="https://ko-fi.com/s/bf3f6613f7" target="_blank" rel="noopener" data-kit="kit-43">Get the full Import OS (Excel + Google Sheets)</a>
+          <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 1,140 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
+          <p class="rc-more">Kit card on the hub: <a href="./kits.html#kit-43">N&deg;43 Import Landed Cost, Tariff, FBA &amp; SKU Margin OS &mdash; $12.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/lOoC2" target="_blank" rel="noopener">Import OS &mdash; $12.90</a> &middot; on Etsy: <a href="https://www.etsy.com/listing/4643246721/import-landed-cost-spreadsheet-amazon" target="_blank" rel="noopener">Import OS &mdash; $12.90</a>.</p>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="k">Etsy monthly net</div>
+            <div class="v" id="rsEtsy">$1,166</div>
+            <div class="s" id="rsEtsySub">fees $5.63/order (15.2%) &middot; $450.40/mo &middot; 39.4% net margin</div>
+          </div>
+          <div class="stat">
+            <div class="k">Shopify Basic monthly net</div>
+            <div class="v acc" id="rsShopify">$1,467</div>
+            <div class="s" id="rsShopifySub">plan $39 + $1.37/order fees &middot; 5.0% effective &middot; 49.6% net margin</div>
+          </div>
+          <div class="stat">
+            <div class="k">Break-even orders</div>
+            <div class="v" id="rsBe">10 orders</div>
+            <div class="s" id="rsBeSub">Shopify Basic wins from 10 orders a month (threshold 9.2) &middot; $39 plan &divide; $4.26 saved per order</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="cmp" aria-label="Etsy vs Shopify Basic fee and profit comparison">
+            <thead><tr><th>Per order &middot; <span id="cmpOrders">80</span> orders/mo</th><th>Etsy</th><th>Shopify Basic</th></tr></thead>
+            <tbody>
+              <tr><td>Item price + shipping charged</td><td class="r" id="cmpRevenue0">$37.00</td><td class="r" id="cmpRevenue1">$37.00</td></tr>
+              <tr><td>COGS + shipping &amp; packaging</td><td class="r" id="cmpVar0">&minus;$15.30</td><td class="r" id="cmpVar1">&minus;$15.30</td></tr>
+              <tr><td>Listing fee &mdash; $0.20</td><td class="r" id="cList0">&minus;$0.20</td><td class="r">&mdash;</td></tr>
+              <tr><td>Transaction fee &mdash; 6.5% of item + shipping</td><td class="r" id="cTrans0">&minus;$2.41</td><td class="r">&mdash;</td></tr>
+              <tr><td>Payment processing &mdash; 3% + $0.25 vs 2.9% + $0.30</td><td class="r" id="cProc0">&minus;$1.36</td><td class="r" id="cProc1">&minus;$1.37</td></tr>
+              <tr><td>Offsite Ads &mdash; 30% of orders &times; 15%</td><td class="r" id="cOffsite0">&minus;$1.67</td><td class="r">&mdash;</td></tr>
+              <tr class="total"><td>Total platform fees per order</td><td class="r" id="cFees0">$5.63</td><td class="r" id="cFees1">$1.37</td></tr>
+              <tr><td>Effective fee rate on order revenue</td><td class="r" id="cRate0">15.2%</td><td class="r" id="cRate1">5.0%</td></tr>
+              <tr class="total"><td>Profit per order</td><td class="r" id="cProfit0">$16.07</td><td class="r" id="cProfit1">$20.33</td></tr>
+              <tr><td>Monthly revenue (<span id="cmpOrders2">80</span> orders)</td><td class="r" id="cRev0">$2,960.00</td><td class="r" id="cRev1">$2,960.00</td></tr>
+              <tr><td>Monthly platform fees + plan</td><td class="r" id="cMfees0">$450.40</td><td class="r" id="cMfees1">$148.84</td></tr>
+              <tr><td>Monthly ad spend</td><td class="r" id="cAds0">&minus;$120.00</td><td class="r" id="cAds1">&minus;$120.00</td></tr>
+              <tr class="total"><td>Monthly net profit</td><td class="r" id="cNet0">$1,166</td><td class="r acc" id="cNet1">$1,467</td></tr>
+              <tr><td>Net margin</td><td class="r" id="cMargin0">39.4%</td><td class="r" id="cMargin1">49.6%</td></tr>
+              <tr class="total"><td>Monthly advantage (Shopify &minus; Etsy)</td><td class="r">&mdash;</td><td class="r pos" id="cAdv">+$302</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="stack-title">Etsy &mdash; how the order profit is built</div>
+            <table class="ledger" aria-label="Etsy per-order profit stack">
+              <tbody>
+                <tr><td>Order revenue<span class="sub" id="lEtsyRevSub">item $32.00 + shipping $5.00 charged</span></td><td class="r" id="lEtsyRevenue">$37.00</td></tr>
+                <tr><td>Listing fee<span class="sub">$0.20 per listing sold</span></td><td class="r" id="lEtsyListing">&minus;$0.20</td></tr>
+                <tr><td>Transaction fee<span class="sub" id="lEtsyTransSub">6.5% &times; $37.00 &mdash; item + shipping</span></td><td class="r" id="lEtsyTrans">&minus;$2.41</td></tr>
+                <tr><td>Payment processing<span class="sub" id="lEtsyProcSub">3% &times; $37.00 + $0.25 (US)</span></td><td class="r" id="lEtsyProc">&minus;$1.36</td></tr>
+                <tr><td>Offsite Ads<span class="sub" id="lEtsyOffsiteSub">30% of orders &times; 15% &times; $37.00 &middot; $100/order cap</span></td><td class="r" id="lEtsyOffsite">&minus;$1.67</td></tr>
+                <tr><td>Shipping &amp; packaging cost</td><td class="r" id="lEtsyShip">&minus;$5.80</td></tr>
+                <tr><td>COGS</td><td class="r" id="lEtsyCogs">&minus;$9.50</td></tr>
+                <tr class="total"><td>Etsy profit per order<span class="sub" id="lEtsyProfitSub">15.2% of revenue went to Etsy fees</span></td><td class="r" id="lEtsyProfit">$16.07</td></tr>
+                <tr><td>Monthly net profit<span class="sub" id="lEtsyNetSub">80 orders &times; $16.07 &minus; $120 ads &middot; 39.4% net margin</span></td><td class="r" id="lEtsyNet">$1,166</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="stack-title indigo">Shopify Basic &mdash; how the order profit is built</div>
+            <table class="ledger" aria-label="Shopify Basic per-order profit stack">
+              <tbody>
+                <tr><td>Order revenue<span class="sub" id="lShopRevSub">item $32.00 + shipping $5.00 charged</span></td><td class="r" id="lShopRevenue">$37.00</td></tr>
+                <tr><td>Payment processing<span class="sub" id="lShopProcSub">2.9% &times; $37.00 + $0.30 (Shopify Payments)</span></td><td class="r" id="lShopProc">&minus;$1.37</td></tr>
+                <tr><td>Shipping &amp; packaging cost</td><td class="r" id="lShopShip">&minus;$5.80</td></tr>
+                <tr><td>COGS</td><td class="r" id="lShopCogs">&minus;$9.50</td></tr>
+                <tr class="total"><td>Shopify profit per order<span class="sub" id="lShopProfitSub">5.0% effective fee rate after the plan</span></td><td class="r" id="lShopProfit">$20.33</td></tr>
+                <tr><td>Basic plan<span class="sub" id="lShopPlanSub">$39/mo Basic &divide; 80 orders = $0.49 an order</span></td><td class="r" id="lShopPlan">&minus;$39.00</td></tr>
+                <tr><td>Monthly net profit<span class="sub" id="lShopNetSub">80 orders &times; $20.33 &minus; $39 plan &minus; $120 ads &middot; 49.6% net margin</span></td><td class="r" id="lShopNet">$1,467</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout two">
+          <div>
+            <div class="t">Break-even order count</div>
+            <div class="n" id="coBeBig">10 orders/mo</div>
+            <div class="s" id="coBeSub">Shopify Basic overtakes Etsy above 9.2 orders a month at $32.00 + $5.00 shipping &middot; $39 plan &divide; $4.26 saved per order &middot; at 80 orders Shopify keeps $302 more</div>
+          </div>
+          <div>
+            <div class="t">Fee gap on every order</div>
+            <div class="n" id="coGapBig">$4.26</div>
+            <div class="s" id="coGapSub">Etsy $5.63 vs Shopify $1.37 per order &middot; $0.20 listing + $2.41 transaction (6.5%) + $1.36 processing (3% + $0.25) + $1.67 Offsite Ads (30% &times; 15%)</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warn" hidden></div>
+
+        <p class="note-foot">
+          Sample figures are editable and come from one fictional handmade shop &mdash; $32 item, $5 shipping charged, $9.50 COGS, $5.80 shipping and packaging cost, 80 orders a month, $120 of monthly ads, 30% of Etsy orders from Offsite Ads at 15% (USD).
+          Etsy fees: $0.20 listing, 6.5% transaction on item + shipping, 3% + $0.25 payment processing (US), Offsite Ads 15% / 12% capped at $100 per order.
+          Shopify Basic: $39 a month plan, Shopify Payments 2.9% + $0.30 online standard card rate. Effective fee rate = platform fees (plus the $39 plan on Shopify) &divide; order revenue.
+          Not affiliated with Etsy or Shopify; fees change &mdash; confirm in your seller dashboard.
+          Already on Etsy? <a href="./etsy-fee-calculator.html" style="color:#9FD3C7">Etsy fee &amp; Offsite Ads calculator &rarr;</a>
+        </p>
+        <p class="note-foot" id="sources">
+          <b>Sources &amp; last checked: 20 December 2026.</b> Etsy fees &mdash; listing $0.20, transaction fee 6.5% of the total order amount including shipping and gift wrap, payment processing 3% + $0.25 for a US bank account, Offsite Ads 15% under $10,000 in the past 365 days / 12% at $10,000 or more, capped at $100 per order, charged only on orders from an off-site ad click within 30 days; Etsy Fees &amp; Payments Policy and Etsy Payments Policy (2026). Shopify &mdash; Basic $39 USD a month billed monthly ($29 a month billed yearly) and Shopify Payments online standard card rate 2.9% + $0.30; third-party gateways add a 2% transaction fee on Basic.
+          <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy &mdash; fees &amp; taxes for selling</a> &middot;
+          <a href="https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics" target="_blank" rel="noopener">Etsy Fee Basics</a> &middot;
+          <a href="https://help.etsy.com/hc/en-us/articles/115015628847-Etsy-Payments-Fees" target="_blank" rel="noopener">Etsy Payments Fees (US 3% + $0.25)</a> &middot;
+          <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify Pricing</a> &middot;
+          <a href="https://www.shopify.com/legal/terms-payments" target="_blank" rel="noopener">Shopify Payments Terms</a> &middot;
+          <a href="https://help.shopify.com/en/manual/payments" target="_blank" rel="noopener">Shopify Payments help</a>
+        </p>
+      </section>
+    </div>
+
+    <section class="ladder" aria-label="Order volume sensitivity">
+      <h3>What each order volume does &mdash; where Shopify crosses Etsy</h3>
+      <p>Same <b id="orderNotePrice">$32.00</b> item, shipping, costs, Offsite Ads share and <b id="orderNoteAds">$120</b> of monthly ads &mdash; only the orders per month change. Your current <b id="orderNote">80</b> orders is the bold row. Below the break-even (10 orders) Etsy&rsquo;s no-monthly-fee model wins.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Orders / month</th><th class="r">Etsy monthly net</th><th class="r">Shopify Basic monthly net</th><th class="r">Shopify advantage</th></tr></thead>
+          <tbody id="orderBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Both sides pay the same ad spend; Shopify also pays its $39 Basic plan. A negative advantage means Etsy keeps more that month.</p>
+    </section>
+
+    <section class="ladder" aria-label="Item price sensitivity">
+      <h3>What each item price does &mdash; fees and break-even orders</h3>
+      <p>Shipping charged, costs, volume, Offsite Ads share and ad spend stay the same; only the <b>item price</b> changes. Your current <b id="priceNote">$32.00</b> price is the bold row. Bigger orders spread Etsy&rsquo;s 8% fee gap over more dollars, so fewer orders are needed to justify Shopify&rsquo;s $39 plan.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Item price</th><th class="r">Etsy fee / order</th><th class="r">Shopify fee / order</th><th class="r">Etsy profit / order</th><th class="r">Break-even orders</th></tr></thead>
+          <tbody id="priceBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Etsy fee = $0.20 listing + 6.5% transaction + 3% + $0.25 processing + Offsite Ads. Shopify fee = 2.9% + $0.30 processing (the $39 plan is not per order). Break-even orders = $39 &divide; (Etsy fee &minus; Shopify fee).</p>
+    </section>
+
+    <section class="ladder" aria-label="Offsite Ads share sensitivity">
+      <h3>What each Offsite Ads share does</h3>
+      <p>The same order, volume and 15% Offsite Ads rate &mdash; only the share of Etsy orders that come from off-site ads changes. Your current <b id="offsiteNote">30</b>% share is the bold row. Offsite Ads are Etsy-only: the bigger the share, the more Etsy costs per order.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Offsite Ads share</th><th class="r">Etsy fee / order</th><th class="r">Etsy monthly net</th><th class="r">Shopify advantage</th></tr></thead>
+          <tbody id="offsiteBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Offsite Ads fee = share &times; rate &times; order total, capped at $100 per order. At 15% or 12% rate the break-even order count only falls &mdash; it never rises above the 0% case.</p>
+    </section>
+
+    <section class="explain" aria-label="How the numbers work">
+      <h3>How the numbers work</h3>
+      <div class="grid">
+        <div class="box">
+          <b>1 &middot; Etsy fees on a $37 order</b>
+          <p>Listing $0.20 + 6.5% transaction on item + shipping ($2.41) + 3% + $0.25 processing ($1.36) + Offsite Ads at 30% of orders &times; 15% ($1.67) = <b>$5.63</b> &mdash; 15.2% of revenue. Offsite Ads are capped at $100 an order and charged only on orders from an off-site ad click within 30 days.</p>
+        </div>
+        <div class="box">
+          <b>2 &middot; Shopify Basic fees on the same order</b>
+          <p>Shopify Payments 2.9% + $0.30 = <b>$1.37</b> a sale, plus the <b>$39</b> a month Basic plan. At 80 orders the plan adds $0.49 an order and the effective fee rate is (processing + plan) &divide; revenue = <b>5.0%</b> &mdash; and there is no 2% third-party gateway fee while you use Shopify Payments.</p>
+        </div>
+        <div class="box">
+          <b>3 &middot; The break-even order count</b>
+          <p>Shopify saves $5.63 &minus; $1.37 = <b>$4.26</b> on every sale. Its fixed $39 plan is covered at $39 &divide; $4.26 = <b>9.2 orders</b> a month &mdash; from 10 orders up Shopify Basic is cheaper; at 80 orders it keeps $80 &times; $4.26 &minus; $39 = <b>$302</b> more a month. Etsy wins at tiny volumes.</p>
+        </div>
+        <div class="box">
+          <b>4 &middot; What to watch before switching</b>
+          <p>Traffic is not included: Etsy brings buyers, a Shopify store does not &mdash; the same $120 ad budget is assumed to sell the same 80 orders. Higher item prices, bigger Offsite Ads share or Etsy&rsquo;s own transactions all push the break-even lower; Shopify&rsquo;s premium card rate (3.5% + 30&cent;), international cards (+1%) and app costs are not modelled.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-grid" aria-label="Next step">
+      <div class="cta cta-main">
+        <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-43.webp" width="640" height="480" decoding="async" alt="Import Landed Cost, Tariff, FBA &amp; SKU Margin OS — dashboard preview" /></figure>
+        <div class="cta-body">
+          <a class="sale-flag" href="https://www.etsy.com/listing/4643246721/import-landed-cost-spreadsheet-amazon" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$12.90</s> &rarr; <b>$10.32</b></p>
+          <span class="num">N&deg;43 &middot; $12.90 Launch Price &middot; Ko-fi</span>
+          <h3>Import Landed Cost, Tariff, FBA &amp; SKU Margin OS (2026)</h3>
+          <p>Nine-tab workbook + 14-page playbook: 1,140 live formulas, 7 charts, plus the new What-If Scenario Studio. Landed cost for six SKUs nine lines at a time, one bill of lading allocated by CBM or kg, the &plusmn;10 / +20 tariff shock table, a 12-month P&amp;L and the 42-day cash cycle. Excel &amp; Google Sheets, no macros.</p>
+          <p class="cta-export">Export your numbers into the full 9-tab Excel &amp; Google Sheets OS</p>
+          <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 1,140 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
+          <a class="btn" href="https://ko-fi.com/s/bf3f6613f7" target="_blank" rel="noopener" data-kit="kit-43">Get the workbook &mdash; $12.90</a>
+          <span class="url">ko-fi.com/s/bf3f6613f7</span>
+          <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-43">N&deg;43 Import Landed Cost OS</a> &middot; Also on <a href="https://payhip.com/b/lOoC2" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://www.etsy.com/listing/4643246721/import-landed-cost-spreadsheet-amazon" target="_blank" rel="noopener">Etsy</a></p>
+        </div>
+      </div>
+      <div class="cta">
+        <span class="num">N&deg;55 &middot; $11.90 &middot; Etsy</span>
+        <h3>Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS (2026)</h3>
+        <p>Put the shop&rsquo;s platform fee savings to work: budget, a six-debt snowball vs avalanche engine, net worth, subscriptions and a 50-year FIRE projection. Free tool: the 401(k), Roth IRA &amp; FIRE retirement calculator.</p>
+        <a class="btn" href="https://www.etsy.com/listing/4644030847" target="_blank" rel="noopener" data-kit="kit-55-finance">See the Personal Finance OS &mdash; $11.90</a>
+        <span class="url">etsy.com/listing/4644030847 &middot; Also on <a href="https://payhip.com/b/bHxUR" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://ko-fi.com/s/3afc6f9dbb" target="_blank" rel="noopener">Ko-fi</a> &middot; <a href="./401k-roth-ira-fire-retirement-calculator.html">401k &amp; FIRE calculator &rarr;</a></span>
+        <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-55-finance">N&deg;55 Personal Finance OS</a></p>
+      </div>
+      <div class="cta">
+        <span class="num">All 55 kits</span>
+        <h3>KoraKit Lab &mdash; every kit in one place</h3>
+        <p>Etsy &amp; Airbnb profit spreadsheets, import and food-cost OS kits, SaaS finance, clinic margin OS kits, creator kits and Chrome extensions. $7.90&ndash;$29, instant download.</p>
+        <a class="btn" href="./kits.html">Browse the hub &rarr;</a>
+        <span class="url">lewis4800.github.io/feedgrid-mvp/kits.html</span>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions sellers ask before picking a platform</h2>
+      <details class="qa"><summary>Is Etsy cheaper than Shopify?</summary>
+        <p>It depends on order volume. At a $32 item + $5 shipping, $15.30 of COGS and shipping cost, 30% of Etsy orders from Offsite Ads at 15% and $120 of monthly ad spend: Etsy costs <b>$5.63</b> per order ($0.20 listing + 6.5% transaction $2.41 + 3% + $0.25 processing $1.36 + Offsite Ads $1.67) = 15.2% of revenue. Shopify Basic costs <b>$1.37</b> per order (2.9% + $0.30) plus the $39 monthly plan = 5.0% effective at 80 orders. Etsy wins below 9.2 orders a month; at 80 orders Shopify keeps <b>$302</b> more a month ($1,467 vs $1,166).</p></details>
+      <details class="qa"><summary>How much does Etsy take from a sale in 2026?</summary>
+        <p>Etsy charges a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping you charge, and a payment processing fee of 3% + $0.25 (US bank account). If the buyer came through an Offsite Ad, Etsy adds 15% of the order total (12% once your shop has made $10,000 in the past 365 days), never more than $100 per order. On the $37 sample order that is $5.63 &mdash; 15.2% &mdash; with 30% of orders from Offsite Ads.</p></details>
+      <details class="qa"><summary>How much does Shopify Basic cost per month in 2026?</summary>
+        <p>$39 a month on monthly billing in the US ($29 a month billed yearly). With Shopify Payments, the online standard card rate is 2.9% + $0.30, so a $37 order costs $1.37 to process &mdash; no transaction fee on top. Using a third-party payment gateway instead adds Shopify&rsquo;s 2% third-party transaction fee on Basic, which this calculator does not model.</p></details>
+      <details class="qa"><summary>How many orders a month before Shopify beats Etsy?</summary>
+        <p>Divide the $39 Basic plan by the fee you save on every order. On the sample, Etsy fees are $5.63 and Shopify fees are $1.37, so Shopify saves $4.26 an order: $39 &divide; $4.26 = 9.2 orders. From about 10 orders a month Shopify Basic costs less in total. A higher item price or a bigger Offsite Ads share widens the gap per order and lowers the break-even count.</p></details>
+      <details class="qa"><summary>Does Etsy charge its transaction fee on shipping?</summary>
+        <p>Yes. Etsy&rsquo;s 6.5% transaction fee applies to the total order amount &mdash; item price plus shipping and gift wrap that you charge the buyer. The payment processing fee (3% + $0.25 in the US) is also taken from the item&rsquo;s total sale price including shipping. That is why the calculator follows the shipping you charge as order revenue, separate from the $5.80 postage and packaging cost you pay.</p></details>
+      <details class="qa"><summary>How do Etsy Offsite Ads fees work?</summary>
+        <p>Offsite Ads fees apply only to orders that come from Etsy&rsquo;s ads on other sites &mdash; a buyer who clicks one of those ads and orders within 30 days. You pay 15% of the order total if your shop made under $10,000 in the past 365 days (you can then opt out), or 12% once you reach $10,000 (after that it is mandatory). The fee never exceeds $100 per order. Enter the share of your Etsy orders that come from Offsite Ads &mdash; 30% on the sample &mdash; because only that share pays the fee.</p></details>
+      <details class="qa"><summary>What is in the N&deg;43 Import Landed Cost, Tariff, FBA &amp; SKU Margin OS?</summary>
+        <p>A nine-tab Excel and Google Sheets workbook (1,140 formulas, 7 charts) plus a 14-page playbook, $12.90 ($10.32 with the 20% Etsy sale through Dec 27): landed cost for six SKUs nine lines at a time, one bill of lading allocated by CBM or kg, duty stacks, the &plusmn;10 / +20 tariff shock table, a 12-month P&amp;L, the 42-day cash cycle and the new What-If Scenario Studio. It is on <a href="https://www.etsy.com/listing/4643246721/import-landed-cost-spreadsheet-amazon" target="_blank" rel="noopener">Etsy (listing 4643246721)</a>, <a href="https://ko-fi.com/s/bf3f6613f7" target="_blank" rel="noopener">Ko-fi</a> and <a href="https://payhip.com/b/lOoC2" target="_blank" rel="noopener">Payhip (payhip.com/b/lOoC2)</a>. Selling hand-made on Etsy too? Try the <a href="./etsy-fee-calculator.html">Etsy fee &amp; Offsite Ads calculator</a> or the <a href="./401k-roth-ira-fire-retirement-calculator.html">401(k), Roth IRA &amp; FIRE retirement calculator</a>.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 KoraKit Lab &middot; Free tool &middot; Built by An Man &middot; <a href="mailto:polo4800@gmail.com">polo4800@gmail.com</a></span>
+    <span><a href="./kits.html">All kits</a> &middot; <a href="./etsy-fee-calculator.html">Etsy fee</a> &middot; <a href="./1099-tax-calculator.html">1099 tax</a> &middot; <a href="./airbnb-cohost-calculator.html">Airbnb co-host</a> &middot; <a href="./homebuyer-cash-to-close-calculator.html">Homebuyer cash-to-close</a> &middot; <a href="./import-tariff-landed-cost-calculator.html">Import landed cost</a> &middot; <a href="./restaurant-food-cost-calculator.html">Restaurant food cost</a> &middot; <a href="./saas-unit-economics-runway-calculator.html">SaaS runway</a> &middot; <a href="./tiktok-shop-margin-calculator.html">TikTok Shop margin</a> &middot; <a href="./debt-snowball-avalanche-fire-calculator.html">Debt snowball &amp; FIRE</a> &middot; <a href="./small-business-quarterly-tax-calculator.html">Quarterly tax</a> &middot; <a href="./wedding-budget-vendor-calculator.html">Wedding budget</a> &middot; <a href="./home-renovation-roi-bid-calculator.html">Renovation ROI</a> &middot; <a href="./airbnb-str-tax-depreciation-calculator.html">Airbnb STR tax</a> &middot; <a href="./youtube-rpm-creator-profit-calculator.html">YouTube RPM &amp; profit</a> &middot; <a href="./gc-construction-job-cost-retainage-calculator.html">GC retainage &amp; draw</a> &middot; <a href="./mortgage-extra-payment-payoff-calculator.html">Mortgage payoff</a> &middot; <a href="./llc-vs-scorp-tax-savings-calculator.html">LLC vs S-Corp</a> &middot; <a href="./etsy-vs-shopify-profit-margin-calculator.html">Etsy vs Shopify</a> &middot; <a href="./401k-roth-ira-fire-retirement-calculator.html">401k &amp; FIRE</a> &middot; <a href="./privacy.html">Privacy</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SHOPIFY_PLAN = 39;
+  var LISTING_FEE = 0.20;
+  var ETSY_TRANSACTION = 0.065;
+  var ETSY_PROC_PCT = 0.03, ETSY_PROC_FIXED = 0.25;
+  var SHOPIFY_PROC_PCT = 0.029, SHOPIFY_PROC_FIXED = 0.30;
+  var OFFSITE_CAP = 100;
+
+  function max0(v) { return Math.max(0, isFinite(v) ? v : 0); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, isFinite(v) ? v : 0)); }
+  function rh(x) { return Math.floor(x + 0.5 + 1e-9); }
+  function round2(v) { return rh(v * 100) / 100; }
+
+  function money0(v) {
+    var neg = v < 0;
+    var s = Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function money2(v) {
+    var neg = v < 0;
+    var s = round2(Math.abs(v) + 1e-9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function signedMoney0(v) {
+    if (Math.abs(v) < 0.005) return "$0";
+    return (v > 0 ? "+" : "\u2212") + "$" + Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function pct1(v) { return (v * 100).toFixed(1) + "%"; }
+  function numStr(v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  /* ---------- pure: Etsy vs Shopify Basic per order and per month ---------- */
+  function calc(inp) {
+    var price = max0(inp.price);
+    var shipCharged = max0(inp.shipCharged);
+    var cogs = max0(inp.cogs);
+    var shipCost = max0(inp.shipCost);
+    var orders = max0(inp.orders);
+    var ads = max0(inp.ads);
+    var offsiteShare = clamp(inp.offsiteShare, 0, 100) / 100;
+    var offsiteRate = clamp(inp.offsiteRate, 0, 1);
+
+    var order = price + shipCharged;
+    var variable = cogs + shipCost;
+
+    /* ---- Etsy ---- */
+    var listing = LISTING_FEE;
+    var transaction = ETSY_TRANSACTION * order;
+    var etsyProcessing = ETSY_PROC_PCT * order + ETSY_PROC_FIXED;
+    var offsiteRaw = offsiteShare * offsiteRate * order;
+    var offsite = Math.min(OFFSITE_CAP, offsiteRaw);
+    var etsyFees = listing + transaction + etsyProcessing + offsite;
+    var etsyProfit = order - variable - etsyFees;
+    var etsyFeesMonthly = etsyFees * orders;
+    var etsyNet = etsyProfit * orders - ads;
+
+    /* ---- Shopify Basic ---- */
+    var shopProcessing = SHOPIFY_PROC_PCT * order + SHOPIFY_PROC_FIXED;
+    var shopFees = shopProcessing;
+    var shopProfit = order - variable - shopFees;
+    var shopFeesMonthly = shopFees * orders + SHOPIFY_PLAN;
+    var shopNet = shopProfit * orders - SHOPIFY_PLAN - ads;
+
+    var savingPerOrder = etsyFees - shopFees;
+    var breakEvenOrders = savingPerOrder > 1e-7 ? Math.ceil(SHOPIFY_PLAN / savingPerOrder - 1e-9) : null;
+    var advantage = shopNet - etsyNet;
+    var revenueMonthly = order * orders;
+
+    return {
+      price: round2(price), shipCharged: round2(shipCharged), cogs: round2(cogs), shipCost: round2(shipCost),
+      orders: orders, ads: round2(ads), offsiteShare: offsiteShare, offsiteRate: offsiteRate,
+      order: round2(order), variable: round2(variable),
+      listing: round2(listing), transaction: round2(transaction), etsyProcessing: round2(etsyProcessing),
+      offsiteRaw: round2(offsiteRaw), offsite: round2(offsite), offsiteCapped: offsiteRaw > OFFSITE_CAP + 1e-9,
+      etsyFees: round2(etsyFees), etsyProfit: round2(etsyProfit), etsyFeesMonthly: round2(etsyFeesMonthly),
+      etsyNet: round2(etsyNet),
+      shopProcessing: round2(shopProcessing), shopFees: round2(shopFees), shopProfit: round2(shopProfit),
+      shopFeesMonthly: round2(shopFeesMonthly), shopNet: round2(shopNet), plan: SHOPIFY_PLAN,
+      savingPerOrder: round2(savingPerOrder), breakEvenOrders: breakEvenOrders,
+      exactBreakEven: savingPerOrder > 1e-7 ? SHOPIFY_PLAN / savingPerOrder : null,
+      advantage: round2(advantage), apexRaw: advantage, shopifyWins: advantage >= 0,
+      revenueMonthly: round2(revenueMonthly),
+      etsyEffective: order > 0 ? etsyFees / order : 0,
+      shopEffective: revenueMonthly > 0 ? shopFeesMonthly / revenueMonthly : 0,
+      etsyMargin: revenueMonthly > 0 ? etsyNet / revenueMonthly : 0,
+      shopMargin: revenueMonthly > 0 ? shopNet / revenueMonthly : 0
+    };
+  }
+
+  /* ---------- UI ---------- */
+  function read() {
+    return {
+      price: Math.max(0, num($("price"), 0)),
+      shipCharged: Math.max(0, num($("shipCharged"), 0)),
+      cogs: Math.max(0, num($("cogs"), 0)),
+      shipCost: Math.max(0, num($("shipCost"), 0)),
+      orders: Math.max(0, num($("orders"), 0)),
+      ads: Math.max(0, num($("ads"), 0)),
+      offsiteShare: clamp(num($("offsiteShare"), 0), 0, 100),
+      offsiteRate: clamp(num($("offsiteRate"), 0.15), 0, 1)
+    };
+  }
+  function num(el, fallback) {
+    var v = parseFloat(el && el.value);
+    return isFinite(v) ? v : fallback;
+  }
+
+  var ORDER_LEVELS = [5, 10, 25, 50, 150, 300, 500];
+  var PRICE_LEVELS = [15, 20, 25, 40, 50, 75];
+  var OFFSITE_LEVELS = [0, 10, 20, 50, 75, 100];
+
+  function uniqSorted(arr) {
+    return arr.filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+  }
+
+  function orderRow(o, inp, r) {
+    var x = calc(Object.assign({}, inp, { orders: o }));
+    var here = Math.abs(o - r.orders) < 0.5;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + numStr(o) + " orders</td>" +
+      '<td class="r">' + money0(x.etsyNet) + "</td>" +
+      '<td class="r">' + money0(x.shopNet) + "</td>" +
+      '<td class="r">' + signedMoney0(x.advantage) + "</td></tr>";
+  }
+  function priceRow(p, inp, r) {
+    var x = calc(Object.assign({}, inp, { price: p }));
+    var here = Math.abs(p - r.price) < 0.005;
+    var be = x.breakEvenOrders === null ? "\u2014" : String(x.breakEvenOrders);
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + money2(p) + "</td>" +
+      '<td class="r">' + money2(x.etsyFees) + "</td>" +
+      '<td class="r">' + money2(x.shopFees) + "</td>" +
+      '<td class="r">' + money2(x.etsyProfit) + "</td>" +
+      '<td class="r">' + be + "</td></tr>";
+  }
+  function offsiteRow(sh, inp, r) {
+    var x = calc(Object.assign({}, inp, { offsiteShare: sh }));
+    var here = Math.abs(sh - r.offsiteShare * 100) < 0.005;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + (Math.round(sh * 100) / 100) + "%</td>" +
+      '<td class="r">' + money2(x.etsyFees) + "</td>" +
+      '<td class="r">' + money0(x.etsyNet) + "</td>" +
+      '<td class="r">' + signedMoney0(x.advantage) + "</td></tr>";
+  }
+
+  function render() {
+    var inp = read();
+    var r = calc(inp);
+    var wins = r.shopifyWins;
+    var advAbs = Math.abs(r.advantage);
+
+    /* headline: monthly advantage of the winning platform */
+    $("rsOrdersHead").textContent = numStr(r.orders);
+    $("saveBig").textContent = money0(advAbs);
+    $("saveBig").className = "bignum " + (wins ? "pos" : "neg");
+    if (r.order <= 0) {
+      $("saveLab").textContent = "enter an item price to compare Etsy and Shopify";
+    } else if (wins) {
+      $("saveLab").textContent = "Shopify Basic keeps " + money0(advAbs) + " more a month than Etsy \u00b7 Etsy " + money0(r.etsyNet) +
+        " vs Shopify " + money0(r.shopNet) + " \u00b7 " + numStr(r.orders) + " orders/mo after " + money0(r.ads) + " of ads";
+    } else {
+      $("saveLab").textContent = "Etsy keeps " + money0(advAbs) + " more a month than Shopify \u00b7 Etsy " + money0(r.etsyNet) +
+        " vs Shopify " + money0(r.shopNet) + " \u00b7 " + numStr(r.orders) + " orders/mo after " + money0(r.ads) + " of ads";
+    }
+
+    /* res CTA dynamic numbers */
+    $("rcPrice").textContent = money2(r.price);
+    $("rcShip").textContent = money2(r.shipCharged);
+    $("rcOrders").textContent = numStr(r.orders);
+    $("rcEtsyFees").textContent = money2(r.etsyFees);
+    $("rcEtsyRate").textContent = pct1(r.etsyEffective);
+    $("rcShopFees").textContent = money2(r.shopFees);
+    $("rcAdv").textContent = money0(advAbs);
+
+    /* stats */
+    $("rsEtsy").textContent = money0(r.etsyNet);
+    $("rsEtsySub").textContent = "fees " + money2(r.etsyFees) + "/order (" + pct1(r.etsyEffective) + ") \u00b7 " +
+      money2(r.etsyFeesMonthly) + "/mo \u00b7 " + pct1(r.etsyMargin) + " net margin";
+    $("rsShopify").textContent = money0(r.shopNet);
+    $("rsShopify").className = "v " + (wins ? "acc" : "neg");
+    $("rsShopifySub").textContent = "plan $39 + " + money2(r.shopFees) + "/order fees \u00b7 " +
+      (r.revenueMonthly > 0 ? pct1(r.shopEffective) : "\u2014") + " effective \u00b7 " +
+      (r.revenueMonthly > 0 ? pct1(r.shopMargin) : "\u2014") + " net margin";
+    $("rsBe").textContent = r.breakEvenOrders === null ? "\u2014" : (r.breakEvenOrders + (r.breakEvenOrders === 1 ? " order" : " orders"));
+    $("rsBeSub").textContent = r.breakEvenOrders === null
+      ? "at this price Shopify never catches up \u2014 its fee is not lower per order"
+      : ("Shopify Basic wins from " + r.breakEvenOrders + " orders a month (threshold " + r.exactBreakEven.toFixed(1) +
+         ") \u00b7 $39 plan \u00f7 " + money2(r.savingPerOrder) + " saved per order");
+
+    /* comparison table */
+    $("cmpOrders").textContent = numStr(r.orders);
+    $("cmpOrders2").textContent = numStr(r.orders);
+    $("cmpRevenue0").textContent = money2(r.order);
+    $("cmpRevenue1").textContent = money2(r.order);
+    $("cmpVar0").textContent = "\u2212" + money2(r.variable);
+    $("cmpVar1").textContent = "\u2212" + money2(r.variable);
+    $("cList0").textContent = "\u2212" + money2(r.listing);
+    $("cTrans0").textContent = "\u2212" + money2(r.transaction);
+    $("cProc0").textContent = "\u2212" + money2(r.etsyProcessing);
+    $("cProc1").textContent = "\u2212" + money2(r.shopProcessing);
+    $("cOffsite0").textContent = "\u2212" + money2(r.offsite);
+    $("cFees0").textContent = money2(r.etsyFees);
+    $("cFees1").textContent = money2(r.shopFees);
+    $("cRate0").textContent = r.order > 0 ? pct1(r.etsyEffective) : "\u2014";
+    $("cRate1").textContent = r.revenueMonthly > 0 ? pct1(r.shopEffective) : "\u2014";
+    $("cProfit0").textContent = money2(r.etsyProfit);
+    $("cProfit1").textContent = money2(r.shopProfit);
+    $("cRev0").textContent = money2(r.revenueMonthly);
+    $("cRev1").textContent = money2(r.revenueMonthly);
+    $("cMfees0").textContent = money2(r.etsyFeesMonthly);
+    $("cMfees1").textContent = money2(r.shopFeesMonthly);
+    $("cAds0").textContent = "\u2212" + money2(r.ads);
+    $("cAds1").textContent = "\u2212" + money2(r.ads);
+    $("cNet0").textContent = money0(r.etsyNet);
+    $("cNet1").textContent = money0(r.shopNet);
+    $("cNet1").className = "r " + (wins ? "acc" : "neg");
+    $("cMargin0").textContent = r.revenueMonthly > 0 ? pct1(r.etsyMargin) : "\u2014";
+    $("cMargin1").textContent = r.revenueMonthly > 0 ? pct1(r.shopMargin) : "\u2014";
+    $("cAdv").textContent = signedMoney0(r.advantage);
+    $("cAdv").className = "r " + (wins ? "pos" : "neg");
+
+    /* Etsy ledger */
+    $("lEtsyRevSub").textContent = "item " + money2(r.price) + " + shipping " + money2(r.shipCharged) + " charged";
+    $("lEtsyRevenue").textContent = money2(r.order);
+    $("lEtsyListing").textContent = "\u2212" + money2(r.listing);
+    $("lEtsyTransSub").textContent = "6.5% \u00d7 " + money2(r.order) + " \u2014 item + shipping";
+    $("lEtsyTrans").textContent = "\u2212" + money2(r.transaction);
+    $("lEtsyProcSub").textContent = "3% \u00d7 " + money2(r.order) + " + $0.25 (US)";
+    $("lEtsyProc").textContent = "\u2212" + money2(r.etsyProcessing);
+    $("lEtsyOffsiteSub").textContent = Math.round(r.offsiteShare * 100) + "% of orders \u00d7 " + Math.round(r.offsiteRate * 100) +
+      "% \u00d7 " + money2(r.order) + (r.offsiteCapped ? " \u00b7 capped at $100" : " \u00b7 $100/order cap");
+    $("lEtsyOffsite").textContent = "\u2212" + money2(r.offsite);
+    $("lEtsyShip").textContent = "\u2212" + money2(r.shipCost);
+    $("lEtsyCogs").textContent = "\u2212" + money2(r.cogs);
+    $("lEtsyProfit").textContent = money2(r.etsyProfit);
+    $("lEtsyProfitSub").textContent = pct1(r.etsyEffective) + " of revenue went to Etsy fees";
+    $("lEtsyNet").textContent = money0(r.etsyNet);
+    $("lEtsyNetSub").textContent = numStr(r.orders) + " orders \u00d7 " + money2(r.etsyProfit) + " \u2212 " + money0(r.ads) + " ads \u00b7 " +
+      (r.revenueMonthly > 0 ? pct1(r.etsyMargin) : "\u2014") + " net margin";
+
+    /* Shopify ledger */
+    $("lShopRevSub").textContent = "item " + money2(r.price) + " + shipping " + money2(r.shipCharged) + " charged";
+    $("lShopRevenue").textContent = money2(r.order);
+    $("lShopProcSub").textContent = "2.9% \u00d7 " + money2(r.order) + " + $0.30 (Shopify Payments)";
+    $("lShopProc").textContent = "\u2212" + money2(r.shopProcessing);
+    $("lShopShip").textContent = "\u2212" + money2(r.shipCost);
+    $("lShopCogs").textContent = "\u2212" + money2(r.cogs);
+    $("lShopProfit").textContent = money2(r.shopProfit);
+    $("lShopProfitSub").textContent = (r.revenueMonthly > 0 ? pct1(r.shopEffective) : "\u2014") + " effective fee rate after the plan";
+    $("lShopPlan").textContent = "\u2212" + money2(r.plan);
+    $("lShopPlanSub").textContent = "$39/mo Basic \u00f7 " + numStr(r.orders) + " orders = " +
+      (r.orders > 0 ? money2(r.plan / r.orders) : "\u2014") + " an order";
+    $("lShopNet").textContent = money0(r.shopNet);
+    $("lShopNetSub").textContent = numStr(r.orders) + " orders \u00d7 " + money2(r.shopProfit) + " \u2212 $39 plan \u2212 " +
+      money0(r.ads) + " ads \u00b7 " + (r.revenueMonthly > 0 ? pct1(r.shopMargin) : "\u2014") + " net margin";
+
+    /* callouts */
+    if (r.breakEvenOrders === null) {
+      $("coBeBig").textContent = "\u2014";
+      $("coBeSub").textContent = "at this price Shopify's fee is not lower per order, so its $39 plan never pays off";
+    } else {
+      $("coBeBig").textContent = r.breakEvenOrders + (r.breakEvenOrders === 1 ? " order/mo" : " orders/mo");
+      $("coBeSub").textContent = "Shopify Basic overtakes Etsy above " + r.exactBreakEven.toFixed(1) + " orders a month at " +
+        money2(r.price) + " + " + money2(r.shipCharged) + " shipping \u00b7 $39 plan \u00f7 " + money2(r.savingPerOrder) +
+        " saved per order \u00b7 at " + numStr(r.orders) + " orders " + (wins ? "Shopify keeps " : "Etsy keeps ") + money0(advAbs) + " more";
+    }
+    $("coGapBig").textContent = money2(r.savingPerOrder);
+    $("coGapSub").textContent = "Etsy " + money2(r.etsyFees) + " vs Shopify " + money2(r.shopFees) + " per order \u00b7 " +
+      money2(r.listing) + " listing + " + money2(r.transaction) + " transaction (6.5%) + " + money2(r.etsyProcessing) +
+      " processing (3% + $0.25) + " + money2(r.offsite) + " Offsite Ads (" + Math.round(r.offsiteShare * 100) + "% \u00d7 " +
+      Math.round(r.offsiteRate * 100) + "%)";
+
+    /* ladders */
+    var oLevels = ORDER_LEVELS.slice();
+    if (r.orders > 0) oLevels.push(Math.round(r.orders));
+    oLevels = uniqSorted(oLevels);
+    $("orderBody").innerHTML = oLevels.map(function (o) { return orderRow(o, inp, r); }).join("");
+    $("orderNotePrice").textContent = money2(r.price);
+    $("orderNoteAds").textContent = money0(r.ads);
+    $("orderNote").textContent = numStr(r.orders);
+
+    var pLevels = PRICE_LEVELS.slice();
+    if (r.price > 0) pLevels.push(Math.round(r.price * 100) / 100);
+    pLevels = uniqSorted(pLevels);
+    $("priceBody").innerHTML = pLevels.map(function (p) { return priceRow(p, inp, r); }).join("");
+    $("priceNote").textContent = money2(r.price);
+
+    var sLevels = OFFSITE_LEVELS.slice();
+    var shr = Math.round(r.offsiteShare * 100);
+    if (sLevels.indexOf(shr) === -1) sLevels.push(shr);
+    sLevels = uniqSorted(sLevels);
+    $("offsiteBody").innerHTML = sLevels.map(function (sh) { return offsiteRow(sh, inp, r); }).join("");
+    $("offsiteNote").textContent = String(shr);
+
+    /* warnings */
+    var msgs = [];
+    if (r.order <= 0) msgs.push("Enter an item price to compare Etsy and Shopify.");
+    if (r.orders <= 0) msgs.push("Enter monthly orders \u2014 at 0 orders Etsy pays only " + money0(r.ads) + " of ads while Shopify also pays its $39 plan.");
+    if (r.offsiteCapped) msgs.push("Offsite Ads on this order is capped at $100 (it would be " + money2(r.offsiteRaw) + " without the $100 per-order cap).");
+    if (r.order > 0 && (r.etsyNet < 0 || r.shopNet < 0)) msgs.push("After " + money0(r.ads) + " of monthly ads, Etsy nets " + money0(r.etsyNet) + " and Shopify " + money0(r.shopNet) + " \u2014 raise the price, lift the order count or cut ad spend.");
+    if (r.order > 0 && r.orders > 0 && !wins) msgs.push("At " + numStr(r.orders) + " orders a month Etsy keeps " + money0(advAbs) + " more \u2014 Shopify's $39 plan costs more than the " + money2(r.savingPerOrder) + " it saves per order. Shopify wins from " + (r.breakEvenOrders === null ? "\u2014" : r.breakEvenOrders + " orders a month."));
+    if (r.order > 0 && r.price + r.shipCharged < 8) msgs.push("Small-ticket orders: Etsy's $0.20 listing and $0.25 processing fixed fees are a big share of a " + money2(r.order) + " order \u2014 check the fee breakdown.");
+    if (r.savingPerOrder <= 0 && r.order > 0) msgs.push("At this order total Shopify's per-order fee is not lower than Etsy's \u2014 its $39 plan can never pay off.");
+    var w = $("warn");
+    if (msgs.length) { w.hidden = false; w.textContent = msgs.join(" "); } else { w.hidden = true; w.textContent = ""; }
+  }
+
+  /* ---------- presets ---------- */
+  var PRESETS = {
+    handmade: { price: 32, shipCharged: 5, cogs: 9.5, shipCost: 5.8, orders: 80, ads: 120, offsiteShare: 30, offsiteRate: 0.15 },
+    sticker:  { price: 9.5, shipCharged: 2.5, cogs: 2.2, shipCost: 3.1, orders: 220, ads: 80, offsiteShare: 25, offsiteRate: 0.15 },
+    jewelry:  { price: 85, shipCharged: 8, cogs: 24, shipCost: 9.5, orders: 22, ads: 150, offsiteShare: 35, offsiteRate: 0.15 },
+    digital:  { price: 18, shipCharged: 0, cogs: 0.5, shipCost: 0.1, orders: 300, ads: 200, offsiteShare: 20, offsiteRate: 0.15 }
+  };
+
+  document.querySelectorAll(".presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")];
+      if (!p) return;
+      Object.keys(p).forEach(function (k) {
+        var el = $(k);
+        if (el) el.value = p[k];
+      });
+      render();
+    });
+  });
+
+  ["price", "shipCharged", "cogs", "shipCost", "orders", "ads", "offsiteShare", "offsiteRate"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  render();
+
+  /* Expose for testing (no effect on the page) */
+  window.KoraKitEtsyShopify = { calculate: calc, calc: calc };
+})();
+</script>
+<script>
+/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
+</script>
+</body>
+</html>

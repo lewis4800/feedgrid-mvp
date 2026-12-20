@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>401(k), Roth IRA &amp; FIRE Retirement Calculator 2026 — Coast FIRE, 4% Rule &amp; Year-by-Year Growth | KoraKit Lab</title>
+<meta name="description" content="Free 2026 401(k), Roth IRA and FIRE calculator: current age, retirement age, invested assets, salary, 401(k) deferral + employer match, Roth IRA, expected return, retirement spending and withdrawal rate → FIRE number (25×), projected assets at retirement, Coast FIRE status, pre-tax vs after-tax monthly income and a year-by-year compound growth table. No signup." />
+<meta name="keywords" content="401k calculator 2026, roth ira calculator, fire calculator, coast fire calculator, 4% rule calculator, retirement calculator 2026, 401k contribution limit 2026, roth ira limit 2026, fire number, retirement withdrawal calculator, compound interest retirement, coast fire number" />
+<meta name="author" content="KoraKit Lab" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#F4F1EC" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/401k-roth-ira-fire-retirement-calculator.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="401(k), Roth IRA &amp; FIRE Calculator 2026 — $1,988,312 at 60 vs a $1,750,000 FIRE number" />
+<meta property="og:description" content="$180,000 invested, $120,000 salary, 10% 401(k) + 4% match + $7,500 Roth IRA at 7%: $1,988,312 at 60 — $238,312 above the 4% FIRE number. Coast FIRE number $394,998 today; Coast FIRE at age 53." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/401k-roth-ira-fire-retirement-calculator.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="401(k), Roth IRA &amp; FIRE Retirement Calculator 2026 — free" />
+<meta name="twitter:description" content="Age, assets, salary, 401(k) deferral + employer match, Roth IRA, return, spending and withdrawal rate → FIRE number, projected assets, Coast FIRE, after-tax monthly income and the year-by-year table." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KoraKit 401(k), Roth IRA & FIRE Retirement Calculator (2026)",
+  "url": "https://lewis4800.github.io/feedgrid-mvp/401k-roth-ira-fire-retirement-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free 2026 401(k), Roth IRA and FIRE calculator: current age, retirement age, invested assets, salary, 401(k) deferral rate and employer match, Roth IRA contribution, expected return, annual retirement spending and withdrawal rate → FIRE number (25×), projected assets at retirement, Coast FIRE status, pre-tax and after-tax monthly income and a year-by-year compound growth summary. Runs entirely in the browser.",
+  "featureList": [
+    "FIRE number = annual retirement spending ÷ withdrawal rate (25× at the 4% rule)",
+    "401(k) employee deferral capped at the 2026 limit of $24,500, plus $8,000 catch-up at 50+ and $11,250 at ages 60–63",
+    "Employer match as a % of salary and Roth IRA contributions capped at the 2026 $7,500 limit (+$1,100 catch-up at 50+)",
+    "Projected 401(k) and Roth IRA balances at retirement with annual compounding",
+    "Coast FIRE number today and whether you have reached it, plus the age you reach Coast FIRE",
+    "Pre-tax withdrawal and after-tax monthly income at the withdrawal rate",
+    "Year-by-year compound growth table and retirement age, deferral, return and spending sensitivity tables",
+    "Works offline after load, no signup, no data sent"
+  ],
+  "publisher": { "@type": "Organization", "name": "KoraKit Lab", "url": "https://lewis4800.github.io/feedgrid-mvp/kits.html" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How much do I need to retire? The 4% rule and the FIRE number",
+      "acceptedAnswer": { "@type": "Answer", "text": "The FIRE number = annual retirement spending ÷ withdrawal rate. At the 4% rule that is 25× spending: $70,000 a year needs $1,750,000. The first-year withdrawal is 4% of the portfolio ($70,000), adjusted for inflation after that. The rule comes from Bengen (1994) and the Trinity study (Cooley, Hubbard & Walz, 1998): a 4% inflation-adjusted withdrawal from a 50/50 stock-bond portfolio survived 30 years in 95% of historical periods." } },
+    { "@type": "Question", "name": "What are the 2026 401(k) and IRA contribution limits?",
+      "acceptedAnswer": { "@type": "Answer", "text": "IRS Notice 2025-67: the 401(k) employee elective deferral limit is $24,500 in 2026 (up from $23,500); the catch-up is $8,000 at age 50+, and people who turn 60, 61, 62 or 63 in the year can add $11,250 (so $35,750 total). The IRA limit is $7,500 ($8,600 at 50+ with the $1,100 catch-up). The overall defined-contribution limit is $72,000 and the compensation limit is $360,000. Employer match is on top of your deferral." } },
+    { "@type": "Question", "name": "What is Coast FIRE?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Coast FIRE is the amount you need invested today that will grow to your FIRE number by your target retirement age with no further contributions: FIRE number ÷ (1 + return)^years. On the sample: $1,750,000 ÷ 1.07^22 = $394,998. With $180,000 invested (45.6% of that) you are not Coast FIRE yet; keeping up $24,300 a year of 401(k), match and Roth IRA contributions takes you to the Coast FIRE line at age 53 — from there you could stop saving and still reach $1,750,000 by 60 at 7%." } },
+    { "@type": "Question", "name": "How much will my 401(k) be worth at 60?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On the sample — $180,000 invested today (70% pre-tax), $120,000 salary, 10% 401(k) deferral ($12,000), a 4% employer match ($4,800) and $7,500 into a Roth IRA, growing at 7% for 22 years to age 60: the 401(k) reaches $1,381,527 ($126,000 today + $16,800 a year), the Roth IRA $606,785 ($54,000 today + $7,500 a year) and the total $1,988,312. Total contributions over 22 years are $534,600; the rest is compound growth." } },
+    { "@type": "Question", "name": "Is the 4% rule still safe in 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The 4% rule is a planning benchmark, not a guarantee. The Trinity study (1998) found a 95% success rate over 30 years for a 50/50 stock-bond portfolio withdrawing 4% a year, inflation-adjusted; Bengen (1994) found a 4% first-year withdrawal lasted at least 33 years in every historical period since 1926. Long retirements (40+ years), high fees, poor early returns (sequence risk) and inflation argue for 3.5–4%, and this calculator holds the return flat — real returns vary year to year." } },
+    { "@type": "Question", "name": "How are pre-tax 401(k) and Roth IRA withdrawals taxed in retirement?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Traditional 401(k) and deductible IRA withdrawals are taxed as ordinary income; qualified Roth IRA withdrawals are tax-free. On the sample, $1,988,312 supports $6,628 a month pre-tax at 4% ($79,532 a year). About 69% sits in the pre-tax 401(k), so applying a 15% effective tax rate to that share leaves $5,937 a month after tax — $104 more than the $5,833 spending goal. Actual federal brackets, state tax, required minimum distributions (age 75 for most people born in 1960 or later), Social Security and Roth income limits are not modelled." } },
+    { "@type": "Question", "name": "What is in the N°55 Personal Finance, Net Worth, Debt Snowball & FIRE OS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A nine-tab Excel and Google Sheets workbook (5,631 formulas) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy sale through Dec 27): 19 spending categories, a 72-month snowball-vs-avalanche debt engine, 12 asset accounts, 30 subscriptions, a 50-year FIRE projection and the new What-If Scenario Studio. It is on Etsy (listing 4644030847), Ko-fi (ko-fi.com/s/3afc6f9dbb) and Payhip (payhip.com/b/bHxUR)." } }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#F4F1EC; --ink:#1A1B26; --muted:#5F6070; --faint:#8F909C; --rule:#D6D1C9;
+    --panel:#EBE8E0; --panel2:#E0DBD1; --accent:#3B3A7A; --accent2:#9A5B1E; --good:#1D6B4A; --bad:#9E2F22;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .meta-row{display:flex;justify-content:space-between;gap:12px;padding:22px 0 10px;border-bottom:1px solid var(--rule);
+    font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .meta-row a{color:var(--accent2);text-decoration:none;letter-spacing:.12em}
+  .meta-row a:hover{text-decoration:underline}
+  .hero{padding:30px 0 6px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.06;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{max-width:780px;color:var(--muted);font-size:clamp(15px,1.7vw,18.5px);margin:0 0 8px}
+  .lede b{color:var(--ink)}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start;margin-top:26px}
+  .calc > *{min-width:0}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px;min-width:0}
+  .card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;font-weight:700}
+  .card h2.sub-h{margin-top:22px;padding-top:14px;border-top:1px dashed var(--rule)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+  .field .hint{display:block;font-size:11.5px;color:var(--faint);font-weight:400;margin-top:2px}
+  .input-wrap{position:relative}
+  .input-wrap .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-family:var(--mono);font-size:14px}
+  input[type=number],select{width:100%;padding:10px 12px 10px 30px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:600;-moz-appearance:textfield;appearance:textfield}
+  input[type=text]{width:100%;padding:10px 12px;border:1px solid #CFC6AF;border-radius:8px;background:#FCFAF4;
+    font-family:var(--sans);font-size:14px;color:var(--ink);font-weight:600}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  select{padding-left:12px;font-family:var(--sans);font-weight:600;font-size:14px}
+  input:focus,select:focus{outline:2px solid var(--accent2);outline-offset:1px;border-color:var(--accent2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+  .presets button{cursor:pointer;border:1px solid #C9BFA6;background:#FCFAF4;border-radius:999px;padding:6px 12px;font-family:var(--sans);
+    font-size:12.5px;font-weight:600;color:var(--muted)}
+  .presets button:hover{border-color:var(--accent2);color:var(--ink)}
+  details.adv{border-top:1px dashed var(--rule);padding-top:12px;margin-top:6px}
+  details.adv summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent2)}
+  details.adv .row3,details.adv .row2{margin-top:12px}
+
+  /* results */
+  .result{background:var(--ink);color:#F4EFE3;border-radius:14px;padding:24px;border:1px solid var(--ink);min-width:0}
+  .result h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#B9B8F0;margin:0 0 12px;font-weight:700}
+  .result h2.mt{margin-top:22px;padding-top:16px;border-top:1px solid #2C2D3A}
+  .bignum{font-family:var(--mono);font-weight:700;font-size:clamp(38px,6vw,58px);line-height:1;letter-spacing:-.02em}
+  .bignum.pos{color:#8FE3B0}.bignum.neg{color:#FF9A85}
+  .biglab{font-size:12.5px;letter-spacing:.06em;color:#A3A5B2;margin-top:6px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+  .stat{background:#20212E;border:1px solid #2E2F3D;border-radius:10px;padding:12px 12px 10px}
+  .stat .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8C8EA0;font-weight:700}
+  .stat .v{font-family:var(--mono);font-weight:700;font-size:22px;margin-top:4px}
+  .stat .v.acc{color:#E9C46A}
+  .stat .v.pos{color:#8FE3B0}.stat .v.neg{color:#FF9A85}
+  .stat .s{font-size:11px;color:#7F8090;margin-top:2px}
+
+  /* inline next-step CTA — full spreadsheet OS */
+  .res-cta{margin:16px 0 6px;padding:14px 16px;border-radius:10px;background:#F7F3E9;color:var(--ink);border:1px solid #E9C46A;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .res-cta .rc-k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 5px}
+  .res-cta .rc-line{font-size:14px;line-height:1.45;color:var(--ink);margin:0 0 10px}
+  .res-cta .rc-line b{font-family:var(--mono);font-weight:700}
+  .res-cta .rc-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;padding:10px 14px;border-radius:8px}
+  .res-cta .rc-btn:hover{background:var(--ink)}
+  .res-cta .rc-more{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .res-cta .rc-more a{color:var(--accent2);font-weight:600}
+  @media (max-width:560px){ .res-cta{padding:12px} .res-cta .rc-btn{display:block;text-align:center} }
+
+  table.ledger{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+  table.ledger td{padding:6px 0;border-bottom:1px solid #2E2F3D;vertical-align:top}
+  table.ledger td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.ledger tr.total td{border-bottom:none;border-top:1px solid #3A3B4A;font-weight:700;padding-top:10px}
+  table.ledger tr.total td.r{color:#8FE3B0}
+  table.ledger tr.total td.r.neg{color:#FF9A85}
+  table.ledger .sub{display:block;font-size:10.5px;color:#7F8090;font-weight:400;margin-top:1px;line-height:1.35}
+  .stack-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:14px 0 0;color:#E9C46A}
+  .stack-title.indigo{color:#B9B8F0}
+
+  table.cmp{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;min-width:0}
+  .result .two-col{grid-template-columns:1fr;gap:0}
+  .result .two-col .stack-title{margin-top:18px}
+  table.cmp th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8C8EA0;text-align:right;padding:0 0 6px 10px;font-weight:700}
+  table.cmp th:first-child{text-align:left;padding-left:0}
+  table.cmp td{padding:7px 0;border-bottom:1px solid #2E2F3D;vertical-align:top}
+  table.cmp td.r{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;padding-left:10px}
+  table.cmp tr.total td{border-bottom:none;border-top:1px solid #3A3B4A;font-weight:700;padding-top:10px}
+  table.cmp tr.total td.r.acc{color:#E9C46A}
+  table.cmp tr.total td.r.pos{color:#8FE3B0}
+  table.cmp tr.total td.r.neg{color:#FF9A85}
+
+  .callout{margin-top:16px;background:#20212E;border-left:4px solid #E9C46A;border-radius:8px;padding:12px 14px}
+  .callout .t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9C46A;font-weight:700}
+  .callout .n{font-family:var(--mono);font-size:24px;font-weight:700;margin-top:2px}
+  .callout .s{font-size:12px;color:#A9ABB8;margin-top:2px}
+  .callout.teal{border-left-color:#7FD1C0}.callout.teal .t{color:#7FD1C0}
+  .callout.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .callout.two > div{min-width:0}
+  .warn{margin-top:12px;background:#3A2320;border-left:4px solid #E07A5F;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#F2C7BC}
+  .note-foot{font-size:11.5px;color:#7F8090;margin-top:14px;line-height:1.5}
+
+  .ladder{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .ladder h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:700}
+  .ladder p{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .ladder table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ladder th,.ladder td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+  .ladder th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .ladder td.r,.ladder th.r{text-align:right;font-family:var(--mono)}
+  .ladder tr.here td{font-weight:700;background:rgba(59,58,122,.12)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+  .explain{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+  .explain h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:700}
+  .explain .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .explain .box{background:#FCFAF4;border:1px solid var(--rule);border-radius:10px;padding:14px}
+  .explain .box b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+  .explain .box p{font-size:13px;color:var(--muted);margin:0}
+
+  .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:26px}
+  .cta{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .cta .num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .cta h3{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0}
+  .cta p{font-size:13.5px;color:var(--muted);margin:0}
+  .cta .btn{align-self:flex-start;margin-top:6px;display:inline-block;background:var(--ink);color:#F4EFE3;text-decoration:none;font-weight:700;
+    padding:10px 16px;border-radius:8px;font-size:14px}
+  .cta .btn:hover{background:var(--accent)}
+  .cta .url{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .cta .alt-links{font-size:12.5px;margin:2px 0 0}
+  .cta .alt-links a{color:var(--accent2);font-weight:600}
+
+  section.faq{margin-top:34px}
+  section.faq h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+  details.qa{border-bottom:1px solid var(--rule);padding:12px 0}
+  details.qa summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details.qa p{color:var(--muted);font-size:14px;margin:8px 0 0;max-width:820px}
+
+  footer{margin:48px 0 0;padding:20px 0 34px;border-top:1px solid var(--rule);color:var(--faint);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+
+  @media (max-width:920px){
+    .calc{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .card,.result{padding:18px;border-radius:12px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .stat-row .stat:first-child{grid-column:1 / -1}
+    .row2,.row3{grid-template-columns:1fr}
+    .callout.two{grid-template-columns:1fr}
+    .meta-row{flex-wrap:wrap}
+    table.ledger{font-size:12px}
+    .ladder{padding:16px}
+  }
+  @media print{
+    body{background:#fff}
+    .cta-grid,.res-cta,.faq,footer,.presets,.meta-row{display:none}
+    .result{background:#fff;color:#000;border:1px solid #000}
+    .result h2,.bignum,.stat .v,.callout .n{color:#000}
+    .stat,.callout{background:#f3f3f3;border-color:#999;color:#000}
+  }
+
+  /* conversion: kit preview shot + launch-sale flag */
+  .cta-main{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:center;padding:16px}
+  .cta-main .cta-shot{margin:0;min-width:0}
+  .cta-main .cta-prev{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);box-shadow:0 10px 24px rgba(0,0,0,.16);background:#fff}
+  .cta-main .cta-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .sale-flag{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.03em;line-height:1.25;padding:5px 10px;border-radius:999px}
+  .sale-flag:hover{background:var(--ink)}
+  .cta .cta-export{font-size:13px;font-weight:700;color:var(--ink);margin:2px 0 0}
+  .res-cta .rc-sale{display:inline-flex;width:fit-content;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;padding:3px 8px;border-radius:999px;margin:0 0 7px}
+  .res-cta .rc-sale:hover{background:var(--ink)}
+  .res-cta .rc-price{display:inline-block;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:5px 9px;margin:0 0 8px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .res-cta .rc-price s{color:var(--muted);font-weight:600}
+  .res-cta .rc-price b{font-family:var(--mono);font-size:14.5px;color:var(--accent);font-weight:800}
+  .res-cta .rc-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .res-cta .rc-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .cta-main .cta-sale-price{display:inline-block;width:fit-content;max-width:100%;background:#fff;border:1px dashed var(--accent);border-radius:8px;padding:6px 10px;margin:0;font-size:13px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .cta-main .cta-sale-price s{color:var(--muted);font-weight:600}
+  .cta-main .cta-sale-price b{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:800}
+  .cta-main .cta-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .cta-main .cta-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 9px}
+  @media (max-width:760px){ .cta-main{grid-template-columns:1fr;gap:14px;padding:14px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta-row">
+    <span>KORAKIT LAB &middot; FREE TOOL &middot; N&deg;55 &middot; 2026</span>
+    <span><a href="./kits.html">All 55 kits &rarr;</a></span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">401(k) &middot; Roth IRA &middot; FIRE &mdash; 2026 IRS limits, Coast FIRE &amp; the 4% rule</p>
+    <h1>$180,000 invested at 7%: <em>$1,988,312</em> at 60 &mdash; $238,312 over the FIRE number.</h1>
+    <p class="lede">Enter your <b>age</b>, retirement age, invested assets, <b>salary</b>, 401(k) deferral and <b>employer match</b>, <b>Roth IRA</b> contribution,
+      expected return and retirement spending. See your <b>FIRE number</b> (25&times;), <b>projected assets</b> at retirement, whether you have reached
+      <b>Coast FIRE</b>, <b>pre-tax vs after-tax monthly income</b> and the <b>year-by-year compound growth</b> &mdash; recalculated as you type.
+      Nothing you type is sent anywhere.</p>
+  </header>
+
+  <main>
+    <div class="calc">
+      <!-- ============ INPUTS ============ -->
+      <form class="card" id="form" autocomplete="off" novalidate>
+        <h2>You, your savings and your retirement goal</h2>
+
+        <div class="presets" role="group" aria-label="Example presets">
+          <button type="button" data-preset="typical">Typical &middot; 38 &rarr; 60</button>
+          <button type="button" data-preset="late">Late starter &middot; 45 &rarr; 65</button>
+          <button type="button" data-preset="fatfire">Fat FIRE &middot; 34 &rarr; 55</button>
+          <button type="button" data-preset="lean">Lean FIRE &middot; 30 &rarr; 50</button>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="age">Current age</label>
+            <div class="input-wrap"><span class="pre">#</span>
+              <input type="number" id="age" inputmode="numeric" min="18" max="90" step="1" value="38" />
+            </div>
+            <span class="hint">Your age today. Catch-up limits switch on at 50 and at 60&ndash;63.</span>
+          </div>
+          <div class="field">
+            <label for="retireAge">Target retirement age</label>
+            <div class="input-wrap"><span class="pre">#</span>
+              <input type="number" id="retireAge" inputmode="numeric" min="19" max="100" step="1" value="60" />
+            </div>
+            <span class="hint">The age you want to stop working &mdash; and the age the projection compounds to.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="assets">Current invested assets</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="assets" inputmode="decimal" min="0" step="5000" value="180000" />
+            </div>
+            <span class="hint">Everything already invested: 401(k), IRA, Roth IRA and brokerage.</span>
+          </div>
+          <div class="field">
+            <label for="salary">Annual salary</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="salary" inputmode="decimal" min="0" step="5000" value="120000" />
+            </div>
+            <span class="hint">Held flat in today&rsquo;s dollars &mdash; raises and inflation are not projected.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="deferPct">401(k) deferral rate</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="deferPct" inputmode="decimal" min="0" max="100" step="1" value="10" />
+            </div>
+            <span class="hint">% of salary you defer. Capped at the 2026 IRS limit of $24,500 ($32,500 at 50+, $35,750 at 60&ndash;63).</span>
+          </div>
+          <div class="field">
+            <label for="matchPct">Employer match (% of salary)</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="matchPct" inputmode="decimal" min="0" max="100" step="0.5" value="4" />
+            </div>
+            <span class="hint">What the employer adds, as a % of salary &mdash; e.g. 50% on the first 6% = 3%.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="roth">Roth IRA contribution / year</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="roth" inputmode="decimal" min="0" step="500" value="7500" />
+            </div>
+            <span class="hint">2026 IRA limit: $7,500 ($8,600 at 50+). Income phase-out: $153,000&ndash;$168,000 single / $242,000&ndash;$252,000 joint.</span>
+          </div>
+          <div class="field">
+            <label for="rate">Expected annual return</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="rate" inputmode="decimal" min="0" max="20" step="0.5" value="7" />
+            </div>
+            <span class="hint">A blend of stocks and bonds &mdash; 7% is a common long-run planning figure before inflation.</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="spend">Annual retirement spending</label>
+            <div class="input-wrap"><span class="pre">$</span>
+              <input type="number" id="spend" inputmode="decimal" min="0" step="5000" value="70000" />
+            </div>
+            <span class="hint">What you want to spend a year in retirement, in today&rsquo;s dollars &mdash; the FIRE number is built from this.</span>
+          </div>
+          <div class="field">
+            <label for="swr">Withdrawal rate</label>
+            <div class="input-wrap"><span class="pre">%</span>
+              <input type="number" id="swr" inputmode="decimal" min="0.5" max="20" step="0.25" value="4" />
+            </div>
+            <span class="hint">The 4% rule: FIRE number = spending &divide; 4% = 25&times; spending.</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>Tax on withdrawals &amp; pre-tax share of assets (optional)</summary>
+          <div class="row2">
+            <div class="field">
+              <label for="withdrawTax">Effective tax rate on pre-tax withdrawals</label>
+              <div class="input-wrap"><span class="pre">%</span>
+                <input type="number" id="withdrawTax" inputmode="decimal" min="0" max="60" step="1" value="15" />
+              </div>
+              <span class="hint">Applied only to the traditional 401(k) / pre-tax share; qualified Roth IRA withdrawals stay tax-free.</span>
+            </div>
+            <div class="field">
+              <label for="preTaxShare">Pre-tax share of current assets</label>
+              <div class="input-wrap"><span class="pre">%</span>
+                <input type="number" id="preTaxShare" inputmode="decimal" min="0" max="100" step="5" value="70" />
+              </div>
+              <span class="hint">% of today&rsquo;s $180,000 in traditional 401(k) / pre-tax accounts; the rest is treated as Roth.</span>
+            </div>
+          </div>
+          <p class="hint" style="display:block;margin-top:10px;font-size:12px;line-height:1.45">Not modelled: salary growth and inflation (everything is in today&rsquo;s dollars), raises to the IRS limits after 2026, the 415(c) overall limit of $72,000 and the $360,000 compensation cap, Roth IRA income phase-out mechanics, state income tax, required minimum distributions (age 75 for most people born in 1960 or later), Social Security, pensions, catch-up contributions at 60&ndash;63 applied to the calendar year you turn that age, and investment fees.</p>
+        </details>
+      </form>
+
+      <!-- ============ RESULTS ============ -->
+      <section class="result" id="result" aria-live="polite">
+        <h2>Your retirement at age <span id="rsRetireHead">60</span></h2>
+        <div id="saveBig" class="bignum pos">+$238,312</div>
+        <div class="biglab" id="saveLab">projected $1,988,312 at 60 vs a $1,750,000 FIRE number &middot; $238,312 ahead &middot; FIRE at age 59 (2047)</div>
+
+        <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
+          <a class="rc-sale" href="https://www.etsy.com/listing/4644030847" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
+          <div class="rc-k">N&deg;55 &middot; Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS &middot; $11.90 Launch Price</div>
+          <p class="rc-line">At <b id="rcRate">7%</b> for <b id="rcYears">22</b> years your <b id="rcAssets">$180,000</b> grows to <b id="rcProj">$1,988,312</b> by <b id="rcAge">60</b> &mdash; <b id="rcSurplus">$238,312</b> <span id="rcWords">above</span> the <b id="rcFire">$1,750,000</b> FIRE number. The full Personal Finance OS projects 50 years: a 72-month snowball-vs-avalanche engine, 12 asset accounts, 30 subscriptions, 19 spending categories and the new What-If Scenario Studio: 9 tabs, 5,631 formulas.</p>
+          <a class="rc-btn" href="https://ko-fi.com/s/3afc6f9dbb" target="_blank" rel="noopener" data-kit="kit-55-finance">Get the full Personal Finance OS (Excel + Google Sheets)</a>
+          <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 5,631 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
+          <p class="rc-more">Kit card on the hub: <a href="./kits.html#kit-55-finance">N&deg;55 Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS &mdash; $11.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/bHxUR" target="_blank" rel="noopener">Personal Finance OS &mdash; $11.90</a> &middot; on Etsy: <a href="https://www.etsy.com/listing/4644030847" target="_blank" rel="noopener">Personal Finance OS &mdash; $11.90</a>.</p>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="k">FIRE number &mdash; 25&times;</div>
+            <div class="v acc" id="rsFire">$1,750,000</div>
+            <div class="s" id="rsFireSub">25&times; $70,000 a year at a 4% withdrawal rate</div>
+          </div>
+          <div class="stat">
+            <div class="k">Projected at 60</div>
+            <div class="v" id="rsProj">$1,988,312</div>
+            <div class="s" id="rsProjSub">401(k) $1,381,527 + Roth IRA $606,785 &middot; $534,600 contributed</div>
+          </div>
+          <div class="stat">
+            <div class="k">Coast FIRE</div>
+            <div class="v" id="rsCoast">Not yet</div>
+            <div class="s" id="rsCoastSub">coast number $394,998 today vs $180,000 (45.6%) &middot; Coast FIRE at age 53</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="cmp" aria-label="Retirement snapshot">
+            <thead><tr><th>Retirement snapshot at age <span id="cmpRetireAge">60</span></th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>FIRE number &mdash; 25&times; annual spending</td><td class="r" id="cFire">$1,750,000</td></tr>
+              <tr><td>Annual spending goal</td><td class="r" id="cSpend">$70,000</td></tr>
+              <tr><td>Years to grow (age 38 &rarr; 60)</td><td class="r" id="cYears">22 years</td></tr>
+              <tr><td>Annual contributions &mdash; 401(k) + match + Roth IRA</td><td class="r" id="cContribYr">$24,300</td></tr>
+              <tr><td>401(k) balance at retirement</td><td class="r" id="cPre">$1,381,527</td></tr>
+              <tr><td>Roth IRA balance at retirement</td><td class="r" id="cRoth">$606,785</td></tr>
+              <tr class="total"><td>Projected assets at retirement</td><td class="r acc" id="cProjected">$1,988,312</td></tr>
+              <tr class="total"><td>Surplus / shortfall vs FIRE number</td><td class="r pos" id="cSurplus">+$238,312</td></tr>
+              <tr><td>Pre-tax withdrawal at 4% &mdash; per month</td><td class="r" id="cPreMonthly">$6,628</td></tr>
+              <tr><td>After-tax income &mdash; per month</td><td class="r" id="cAfterMonthly">$5,937</td></tr>
+              <tr><td>Spending goal &mdash; per month</td><td class="r" id="cNeedMonthly">$5,833</td></tr>
+              <tr><td>After-tax gap vs spending goal &mdash; per month</td><td class="r pos" id="cAfterGap">+$104</td></tr>
+              <tr><td>Coast FIRE number today</td><td class="r" id="cCoast">$394,998</td></tr>
+              <tr><td>Coast FIRE progress</td><td class="r" id="cCoastPct">45.6%</td></tr>
+              <tr><td>FIRE age &mdash; first year assets beat the FIRE number</td><td class="r" id="cFireAge">59 (2047)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="stack-title">401(k) &mdash; how the balance is built</div>
+            <table class="ledger" aria-label="401(k) balance stack">
+              <tbody>
+                <tr><td>Starting 401(k) balance<span class="sub" id="lPreStartSub">70% of $180,000 in pre-tax accounts</span></td><td class="r" id="lPreStart">$126,000</td></tr>
+                <tr><td>Employee deferral<span class="sub" id="lPreAnnualSub">10% of $120,000 &middot; 2026 limit $24,500</span></td><td class="r" id="lPreAnnual">$12,000/yr</td></tr>
+                <tr><td>Employer match<span class="sub" id="lMatchSub">4% of $120,000</span></td><td class="r" id="lMatchAnnual">$4,800/yr</td></tr>
+                <tr class="total"><td>401(k) at 60<span class="sub" id="lPreEndSub">22 years at 7% &middot; $16,800 added a year</span></td><td class="r" id="lPreEnd">$1,381,527</td></tr>
+                <tr><td>Share of retirement assets</td><td class="r" id="lPreShare">69.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="stack-title indigo">Roth IRA &mdash; how the balance is built</div>
+            <table class="ledger" aria-label="Roth IRA balance stack">
+              <tbody>
+                <tr><td>Starting Roth IRA balance<span class="sub" id="lRothStartSub">30% of $180,000 in Roth / after-tax accounts</span></td><td class="r" id="lRothStart">$54,000</td></tr>
+                <tr><td>Roth IRA contribution<span class="sub" id="lRothAnnualSub">2026 IRA limit $7,500 &middot; $8,600 at 50+</span></td><td class="r" id="lRothAnnual">$7,500/yr</td></tr>
+                <tr class="total"><td>Roth IRA at 60<span class="sub" id="lRothEndSub">22 years at 7% &middot; $7,500 added a year</span></td><td class="r" id="lRothEnd">$606,785</td></tr>
+                <tr><td>Share of retirement assets</td><td class="r" id="lRothShare">30.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout two">
+          <div>
+            <div class="t">Coast FIRE number today</div>
+            <div class="n" id="coCoastBig">$394,998</div>
+            <div class="s" id="coCoastSub">needed invested today to coast to $1,750,000 by 60 at 7% &middot; you have $180,000 (45.6%) &middot; Coast FIRE at age 53 (2041)</div>
+          </div>
+          <div>
+            <div class="t">After-tax retirement income / month</div>
+            <div class="n" id="coMonthlyBig">$5,937</div>
+            <div class="s" id="coMonthlySub">after 15% tax on the pre-tax share &middot; $6,628 pre-tax at 4% vs $5,833 spending goal &middot; +$104/mo</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warn" hidden></div>
+
+        <p class="note-foot">
+          Sample figures are editable and come from one fictional saver &mdash; age 38 retiring at 60, $180,000 invested (70% pre-tax), $120,000 salary, 10% 401(k) deferral, 4% employer match, $7,500 Roth IRA a year, 7% return, $70,000 of annual retirement spending and a 4% withdrawal rate (USD).
+          2026 IRS limits: 401(k) elective deferral $24,500 (+$8,000 at 50+, +$11,250 at ages 60&ndash;63), IRA $7,500 (+$1,100 at 50+), overall defined-contribution limit $72,000.
+          Contributions are added at the end of each year; salary, limits and spending are held flat in today&rsquo;s dollars.
+          Not tax, investment or financial advice &mdash; the 4% rule is a planning benchmark, not a guarantee.
+          Paying off debt first? <a href="./debt-snowball-avalanche-fire-calculator.html" style="color:#9FD3C7">Debt snowball vs avalanche &amp; FIRE calculator &rarr;</a>
+        </p>
+        <p class="note-foot" id="sources">
+          <b>Sources &amp; last checked: 20 December 2026.</b> 2026 401(k) and IRA limits &mdash; IRS Notice 2025-67 (elective deferrals $24,500; catch-up $8,000; ages 60&ndash;63 $11,250; IRA $7,500; IRA catch-up $1,100; defined-contribution limit $72,000; compensation limit $360,000) and IRS IR-2025-111; Roth IRA income phase-out $153,000&ndash;$168,000 single / $242,000&ndash;$252,000 married filing jointly (Notice 2025-67). The 4% rule &mdash; W. P. Bengen, &ldquo;Determining Withdrawal Rates Using Historical Data,&rdquo; Journal of Financial Planning (October 1994); P. L. Cooley, C. M. Hubbard &amp; D. T. Walz, &ldquo;Retirement Savings: Choosing a Withdrawal Rate That Is Sustainable,&rdquo; AAII Journal (February 1998) &mdash; the Trinity study.
+          <a href="https://www.irs.gov/pub/irs-drop/n-25-67.pdf" target="_blank" rel="noopener">IRS Notice 2025-67 (PDF)</a> &middot;
+          <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" target="_blank" rel="noopener">IRS IR-2025-111</a> &middot;
+          <a href="https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions" target="_blank" rel="noopener">IRS COLA increases</a> &middot;
+          <a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits" target="_blank" rel="noopener">IRS 401(k) contribution limits</a> &middot;
+          <a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits" target="_blank" rel="noopener">IRS IRA contribution limits</a> &middot;
+          <a href="https://www.irs.gov/retirement-plans/roth-iras" target="_blank" rel="noopener">IRS Roth IRAs</a> &middot;
+          <a href="https://en.wikipedia.org/wiki/Trinity_study" target="_blank" rel="noopener">Trinity study (summary)</a>
+        </p>
+      </section>
+    </div>
+
+    <section class="ladder" aria-label="Year-by-year compound growth">
+      <h3>Year-by-year compound growth &mdash; age <span id="yearAgeFrom">38</span> to <span id="yearAgeTo">60</span></h3>
+      <p>Starting from $180,000 invested today, adding <b id="yearContrib">$24,300</b> a year (401(k) $16,800 + Roth IRA $7,500) at <b id="yearRate">7%</b>, contributions at year end. Each row is the balance at the end of that year; the final row is the retirement age.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Age</th><th>Year</th><th class="r">401(k)</th><th class="r">Roth IRA</th><th class="r">Total</th><th class="r">Contributions</th><th class="r">Growth</th></tr></thead>
+          <tbody id="yearBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">Growth = the year&rsquo;s return on the opening balance. Contributions = employee deferral (capped at the 2026 limit) + employer match + Roth IRA contribution.</p>
+    </section>
+
+    <section class="ladder" aria-label="Retirement age sensitivity">
+      <h3>What each retirement age does</h3>
+      <p>Same assets, salary, contributions, return and spending &mdash; only the <b>target retirement age</b> changes. Your current age <b id="retireNote">60</b> is the bold row. Each extra year adds contributions and compound growth; each year earlier removes both.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Retire at age</th><th class="r">Years</th><th class="r">Projected assets</th><th class="r">vs FIRE number</th><th class="r">After-tax monthly</th></tr></thead>
+          <tbody id="retireBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">&ldquo;vs FIRE number&rdquo; = projected assets &minus; FIRE number. After-tax monthly applies the tax rate to the pre-tax share of the projected balance.</p>
+    </section>
+
+    <section class="ladder" aria-label="401(k) deferral rate sensitivity">
+      <h3>What each 401(k) deferral rate does</h3>
+      <p>Same salary and everything else &mdash; only the deferral % changes. Your current <b id="deferNote">10</b>% is the bold row. The employee deferral is capped at the 2026 IRS limit: $24,500, $32,500 at 50+ and $35,750 at ages 60&ndash;63.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>401(k) rate</th><th class="r">Employee deferral / yr</th><th class="r">Projected assets</th><th class="r">vs FIRE number</th></tr></thead>
+          <tbody id="deferBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">A higher deferral lowers today&rsquo;s take-home pay and taxes now; this table shows the pre-tax balance only. Employer match is unchanged because it is a % of salary.</p>
+    </section>
+
+    <section class="ladder" aria-label="Return sensitivity">
+      <h3>What each return assumption does</h3>
+      <p>Same savings and retirement age &mdash; only the <b>expected annual return</b> changes. Your current <b id="returnNote">7</b>% is the bold row. Small differences compound: 1 point on 22 years moves the balance by roughly a quarter.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Annual return</th><th class="r">Projected assets</th><th class="r">vs FIRE number</th><th class="r">Coast FIRE number today</th></tr></thead>
+          <tbody id="returnBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">The return is applied every year with no volatility &mdash; real markets have bad years, which is why the 4% rule comes from rolling historical periods rather than one average return.</p>
+    </section>
+
+    <section class="ladder" aria-label="Spending sensitivity">
+      <h3>What each retirement spending level does</h3>
+      <p>Same savings and return &mdash; only the <b>annual retirement spending</b> changes, so the FIRE number (25&times; at 4%) moves. Your current <b id="spendNote">$70,000</b> is the bold row.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Annual spending</th><th class="r">FIRE number</th><th class="r">Projected assets</th><th class="r">Surplus / shortfall</th></tr></thead>
+          <tbody id="spendBody"></tbody>
+        </table>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--faint)">FIRE number = annual spending &divide; withdrawal rate. Lower spending cuts the target and the monthly income you need in retirement.</p>
+    </section>
+
+    <section class="explain" aria-label="How the numbers work">
+      <h3>How the numbers work</h3>
+      <div class="grid">
+        <div class="box">
+          <b>1 &middot; FIRE number &mdash; 25&times; spending</b>
+          <p>At the 4% rule the FIRE number is annual spending &divide; 4% = 25&times;. On the sample $70,000 &divide; 0.04 = <b>$1,750,000</b>; the first-year withdrawal is 4% of the portfolio, $70,000, adjusted for inflation after that (Bengen 1994; Trinity study 1998).</p>
+        </div>
+        <div class="box">
+          <b>2 &middot; 401(k) + match + Roth IRA</b>
+          <p>10% of $120,000 = <b>$12,000</b> employee deferral (under the $24,500 limit) + 4% match <b>$4,800</b> = $16,800 a year pre-tax; $7,500 Roth IRA (the 2026 IRA limit) after tax. $24,300 a year for 22 years = $534,600 contributed, growing at 7% to <b>$1,988,312</b> by 60.</p>
+        </div>
+        <div class="box">
+          <b>3 &middot; Coast FIRE</b>
+          <p>What you need invested today to reach the FIRE number by your retirement age with no further saving: $1,750,000 &divide; 1.07^22 = <b>$394,998</b>. You have $180,000 (45.6%) &mdash; not there yet. Keeping up $24,300 a year puts you on the Coast FIRE line at <b>age 53</b>: from there you could stop saving and still reach $1,750,000 by 60.</p>
+        </div>
+        <div class="box">
+          <b>4 &middot; Pre-tax vs after-tax income</b>
+          <p>$1,988,312 supports <b>$6,628</b> a month at 4% before tax. About 69% is pre-tax 401(k); a 15% effective tax rate on that share leaves <b>$5,937</b> a month after tax &mdash; $104 above the $5,833 goal. Roth withdrawals are tax-free; real brackets, state tax, RMDs (age 75 for most born 1960+) and Social Security are not modelled.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-grid" aria-label="Next step">
+      <div class="cta cta-main">
+        <figure class="cta-shot"><img class="cta-prev" src="assets/previews/kit-55.webp" width="640" height="480" decoding="async" alt="Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS — dashboard preview" /></figure>
+        <div class="cta-body">
+          <a class="sale-flag" href="https://www.etsy.com/listing/4644030847" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
+          <span class="num">N&deg;55 &middot; $11.90 Launch Price &middot; Ko-fi</span>
+          <h3>Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS (2026)</h3>
+          <p>Nine-tab workbook + 14-page playbook: 5,631 live formulas, 19 spending categories, a 72-month snowball-vs-avalanche engine, 12 asset accounts, 30 subscriptions, a 50-year FIRE projection and the new What-If Scenario Studio. Excel &amp; Google Sheets, no macros.</p>
+          <p class="cta-export">Export your numbers into the full 9-tab Excel &amp; Google Sheets OS</p>
+          <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 5,631 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
+          <a class="btn" href="https://ko-fi.com/s/3afc6f9dbb" target="_blank" rel="noopener" data-kit="kit-55-finance">Get the workbook &mdash; $11.90</a>
+          <span class="url">ko-fi.com/s/3afc6f9dbb</span>
+          <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-55-finance">N&deg;55 Personal Finance OS</a> &middot; Also on <a href="https://payhip.com/b/bHxUR" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://www.etsy.com/listing/4644030847" target="_blank" rel="noopener">Etsy</a></p>
+        </div>
+      </div>
+      <div class="cta">
+        <span class="num">N&deg;43 &middot; $12.90 &middot; Etsy</span>
+        <h3>Import Landed Cost, Tariff, FBA &amp; SKU Margin OS (2026)</h3>
+        <p>Selling the products that fund this plan? Landed cost for six SKUs, freight by CBM or kg, duty stacks and the tariff shock table. Free tool: the Etsy vs Shopify fee &amp; profit calculator.</p>
+        <a class="btn" href="https://www.etsy.com/listing/4643246721/import-landed-cost-spreadsheet-amazon" target="_blank" rel="noopener" data-kit="kit-43">See the Import OS &mdash; $12.90</a>
+        <span class="url">etsy.com/listing/4643246721 &middot; Also on <a href="https://payhip.com/b/lOoC2" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://ko-fi.com/s/bf3f6613f7" target="_blank" rel="noopener">Ko-fi</a> &middot; <a href="./etsy-vs-shopify-profit-margin-calculator.html">Etsy vs Shopify calculator &rarr;</a></span>
+        <p class="alt-links">Kit card on the hub: <a href="./kits.html#kit-43">N&deg;43 Import Landed Cost OS</a></p>
+      </div>
+      <div class="cta">
+        <span class="num">All 55 kits</span>
+        <h3>KoraKit Lab &mdash; every kit in one place</h3>
+        <p>Etsy &amp; Airbnb profit spreadsheets, import and food-cost OS kits, SaaS finance, clinic margin OS kits, creator kits and Chrome extensions. $7.90&ndash;$29, instant download.</p>
+        <a class="btn" href="./kits.html">Browse the hub &rarr;</a>
+        <span class="url">lewis4800.github.io/feedgrid-mvp/kits.html</span>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions savers ask about 401(k), Roth IRA and FIRE</h2>
+      <details class="qa"><summary>How much do I need to retire? The 4% rule and the FIRE number</summary>
+        <p>The FIRE number = annual retirement spending &divide; withdrawal rate. At the 4% rule that is 25&times; spending: $70,000 a year needs <b>$1,750,000</b>. The first-year withdrawal is 4% of the portfolio ($70,000), adjusted for inflation after that. The rule comes from Bengen (1994) and the Trinity study (Cooley, Hubbard &amp; Walz, 1998): a 4% inflation-adjusted withdrawal from a 50/50 stock-bond portfolio survived 30 years in 95% of historical periods.</p></details>
+      <details class="qa"><summary>What are the 2026 401(k) and IRA contribution limits?</summary>
+        <p>IRS Notice 2025-67: the 401(k) employee elective deferral limit is <b>$24,500</b> in 2026 (up from $23,500); the catch-up is $8,000 at age 50+, and people who turn 60, 61, 62 or 63 in the year can add $11,250 (so $35,750 total). The IRA limit is <b>$7,500</b> ($8,600 at 50+ with the $1,100 catch-up). The overall defined-contribution limit is $72,000 and the compensation limit is $360,000. Employer match is on top of your deferral.</p></details>
+      <details class="qa"><summary>What is Coast FIRE?</summary>
+        <p>Coast FIRE is the amount you need invested today that will grow to your FIRE number by your target retirement age with no further contributions: FIRE number &divide; (1 + return)^years. On the sample: $1,750,000 &divide; 1.07^22 = <b>$394,998</b>. With $180,000 invested (45.6% of that) you are not Coast FIRE yet; keeping up $24,300 a year of 401(k), match and Roth IRA contributions takes you to the Coast FIRE line at <b>age 53</b> &mdash; from there you could stop saving and still reach $1,750,000 by 60 at 7%.</p></details>
+      <details class="qa"><summary>How much will my 401(k) be worth at 60?</summary>
+        <p>On the sample &mdash; $180,000 invested today (70% pre-tax), $120,000 salary, 10% 401(k) deferral ($12,000), a 4% employer match ($4,800) and $7,500 into a Roth IRA, growing at 7% for 22 years to age 60: the 401(k) reaches <b>$1,381,527</b> ($126,000 today + $16,800 a year), the Roth IRA <b>$606,785</b> ($54,000 today + $7,500 a year) and the total <b>$1,988,312</b>. Total contributions over 22 years are $534,600; the rest is compound growth.</p></details>
+      <details class="qa"><summary>Is the 4% rule still safe in 2026?</summary>
+        <p>The 4% rule is a planning benchmark, not a guarantee. The Trinity study (1998) found a 95% success rate over 30 years for a 50/50 stock-bond portfolio withdrawing 4% a year, inflation-adjusted; Bengen (1994) found a 4% first-year withdrawal lasted at least 33 years in every historical period since 1926. Long retirements (40+ years), high fees, poor early returns (sequence risk) and inflation argue for 3.5&ndash;4%, and this calculator holds the return flat &mdash; real returns vary year to year.</p></details>
+      <details class="qa"><summary>How are pre-tax 401(k) and Roth IRA withdrawals taxed in retirement?</summary>
+        <p>Traditional 401(k) and deductible IRA withdrawals are taxed as ordinary income; qualified Roth IRA withdrawals are tax-free. On the sample, $1,988,312 supports <b>$6,628</b> a month pre-tax at 4% ($79,532 a year). About 69% sits in the pre-tax 401(k), so applying a 15% effective tax rate to that share leaves <b>$5,937</b> a month after tax &mdash; $104 more than the $5,833 spending goal. Actual federal brackets, state tax, required minimum distributions (age 75 for most people born in 1960 or later), Social Security and Roth income limits are not modelled.</p></details>
+      <details class="qa"><summary>What is in the N&deg;55 Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS?</summary>
+        <p>A nine-tab Excel and Google Sheets workbook (5,631 formulas) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy sale through Dec 27): 19 spending categories, a 72-month snowball-vs-avalanche debt engine, 12 asset accounts, 30 subscriptions, a 50-year FIRE projection and the new What-If Scenario Studio. It is on <a href="https://www.etsy.com/listing/4644030847" target="_blank" rel="noopener">Etsy (listing 4644030847)</a>, <a href="https://ko-fi.com/s/3afc6f9dbb" target="_blank" rel="noopener">Ko-fi</a> and <a href="https://payhip.com/b/bHxUR" target="_blank" rel="noopener">Payhip (payhip.com/b/bHxUR)</a>. Comparing marketplaces for your side income? Try the <a href="./etsy-vs-shopify-profit-margin-calculator.html">Etsy vs Shopify profit calculator</a> or the <a href="./debt-snowball-avalanche-fire-calculator.html">debt snowball &amp; FIRE calculator</a>.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 KoraKit Lab &middot; Free tool &middot; Built by An Man &middot; <a href="mailto:polo4800@gmail.com">polo4800@gmail.com</a></span>
+    <span><a href="./kits.html">All kits</a> &middot; <a href="./etsy-fee-calculator.html">Etsy fee</a> &middot; <a href="./1099-tax-calculator.html">1099 tax</a> &middot; <a href="./airbnb-cohost-calculator.html">Airbnb co-host</a> &middot; <a href="./homebuyer-cash-to-close-calculator.html">Homebuyer cash-to-close</a> &middot; <a href="./import-tariff-landed-cost-calculator.html">Import landed cost</a> &middot; <a href="./restaurant-food-cost-calculator.html">Restaurant food cost</a> &middot; <a href="./saas-unit-economics-runway-calculator.html">SaaS runway</a> &middot; <a href="./tiktok-shop-margin-calculator.html">TikTok Shop margin</a> &middot; <a href="./debt-snowball-avalanche-fire-calculator.html">Debt snowball &amp; FIRE</a> &middot; <a href="./small-business-quarterly-tax-calculator.html">Quarterly tax</a> &middot; <a href="./wedding-budget-vendor-calculator.html">Wedding budget</a> &middot; <a href="./home-renovation-roi-bid-calculator.html">Renovation ROI</a> &middot; <a href="./airbnb-str-tax-depreciation-calculator.html">Airbnb STR tax</a> &middot; <a href="./youtube-rpm-creator-profit-calculator.html">YouTube RPM &amp; profit</a> &middot; <a href="./gc-construction-job-cost-retainage-calculator.html">GC retainage &amp; draw</a> &middot; <a href="./mortgage-extra-payment-payoff-calculator.html">Mortgage payoff</a> &middot; <a href="./llc-vs-scorp-tax-savings-calculator.html">LLC vs S-Corp</a> &middot; <a href="./etsy-vs-shopify-profit-margin-calculator.html">Etsy vs Shopify</a> &middot; <a href="./401k-roth-ira-fire-retirement-calculator.html">401k &amp; FIRE</a> &middot; <a href="./privacy.html">Privacy</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* 2026 IRS limits — Notice 2025-67 / IR-2025-111 */
+  var LIMIT_401K = 24500;
+  var CATCHUP_50_401K = 8000;
+  var CATCHUP_60_63_401K = 11250;
+  var LIMIT_IRA = 7500;
+  var CATCHUP_50_IRA = 1100;
+  var ROTH_PHASE_SINGLE = 153000;
+  var ROTH_PHASE_SINGLE_TOP = 168000;
+
+  function max0(v) { return Math.max(0, isFinite(v) ? v : 0); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, isFinite(v) ? v : 0)); }
+  function rh(x) { return Math.floor(x + 0.5 + 1e-9); }
+  function round2(v) { return rh(v * 100) / 100; }
+
+  function money0(v) {
+    var neg = v < 0;
+    var s = Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function money2(v) {
+    var neg = v < 0;
+    var s = round2(Math.abs(v) + 1e-9).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212$" : "$") + s;
+  }
+  function signedMoney0(v) {
+    if (Math.abs(v) < 0.005) return "$0";
+    return (v > 0 ? "+" : "\u2212") + "$" + Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function pct1(v) { return (v * 100).toFixed(1) + "%"; }
+  function numStr(v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function trimPct(v) { return String(Math.round(v * 100) / 100); }
+
+  function limit401(age) {
+    var lim = LIMIT_401K;
+    if (age >= 50) lim += (age >= 60 && age <= 63) ? CATCHUP_60_63_401K : CATCHUP_50_401K;
+    return lim;
+  }
+  function rothLimit(age) {
+    return LIMIT_IRA + (age >= 50 ? CATCHUP_50_IRA : 0);
+  }
+
+  /* ---------- pure: 401(k) + Roth IRA projection, Coast FIRE, FIRE number ---------- */
+  function calc(inp) {
+    var age = Math.round(isFinite(inp.age) ? inp.age : 0);
+    var retireAge = Math.round(isFinite(inp.retireAge) ? inp.retireAge : 0);
+    var years = retireAge - age;
+    var assets = max0(inp.assets);
+    var salary = max0(inp.salary);
+    var deferPct = clamp(inp.deferPct, 0, 100);
+    var matchPct = clamp(inp.matchPct, 0, 100);
+    var roth = max0(inp.roth);
+    var rate = clamp(inp.rate, 0, 20);
+    var spend = max0(inp.spend);
+    var swr = clamp(inp.swr, 0, 20) / 100;
+    var tax = clamp(inp.withdrawTax, 0, 60) / 100;
+    var preShare = clamp(inp.preTaxShare, 0, 100) / 100;
+    var r = rate / 100;
+
+    var fireNumber = swr > 0 ? spend / swr : 0;
+    var valid = years > 0 && age >= 18 && retireAge <= 100 && swr > 0;
+    var out = {
+      age: age, retireAge: retireAge, years: Math.max(0, years), assets: round2(assets), salary: round2(salary),
+      deferPct: deferPct, matchPct: matchPct, roth: round2(roth), rate: rate, spend: round2(spend),
+      swr: swr, tax: tax, preShare: preShare, fireNumber: round2(fireNumber), valid: valid
+    };
+    if (!valid) {
+      var startPreInvalid = assets * preShare;
+      out.projected = 0; out.balPre = round2(startPreInvalid); out.balRoth = round2(assets - startPreInvalid);
+      out.surplus = round2(-fireNumber); out.rows = []; out.totalContrib = 0;
+      out.empAnnual = 0; out.employerAnnual = 0; out.rothAnnual = 0; out.cappedDefer = false; out.cappedRoth = false;
+      out.coastToday = round2(fireNumber); out.coastProgress = 0; out.coastReached = false;
+      out.coastAge = null; out.coastYear = null; out.fireAge = null; out.fireYear = null;
+      out.preTaxMonthly = 0; out.afterTaxMonthly = 0; out.needMonthly = round2(spend / 12);
+      out.afterGap = round2(-spend / 12);
+      out.preShareNow = preShare; out.preTaxAnnual = 0; out.afterTaxAnnual = 0;
+      return out;
+    }
+
+    var balPre = assets * preShare;
+    var balRoth = assets - balPre;
+    var rows = [];
+    var totalContrib = 0;
+    var cappedDefer = false, cappedRoth = false;
+    var firstEmp = 0, firstEmployer = 0, firstRoth = 0;
+
+    for (var k = 1; k <= years; k++) {
+      var a = age + k;
+      var empRaw = salary * deferPct / 100;
+      var lim = limit401(a);
+      var emp = Math.min(empRaw, lim);
+      if (empRaw > lim + 0.005) cappedDefer = true;
+      var employer = salary * matchPct / 100;
+      var rl = rothLimit(a);
+      var rc = Math.min(roth, rl);
+      if (roth > rl + 0.005) cappedRoth = true;
+      if (k === 1) { firstEmp = emp; firstEmployer = employer; firstRoth = rc; }
+      var growth = (balPre + balRoth) * r;
+      balPre = balPre * (1 + r) + emp + employer;
+      balRoth = balRoth * (1 + r) + rc;
+      var contrib = emp + employer + rc;
+      totalContrib += contrib;
+      rows.push({ k: k, age: a, year: 2026 + k, pre: balPre, roth: balRoth, total: balPre + balRoth,
+                  contrib: contrib, growth: growth });
+    }
+
+    var projected = balPre + balRoth;
+    var surplus = projected - fireNumber;
+
+    /* FIRE age: first age the portfolio reaches the FIRE number */
+    var fireAge = null, fireYear = null;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].total >= fireNumber - 0.005) { fireAge = rows[i].age; fireYear = rows[i].year; break; }
+    }
+    if (fireAge === null && projected >= fireNumber - 0.005) { fireAge = retireAge; fireYear = 2026 + years; }
+    if (fireAge === null) {
+      var tot = projected;
+      for (var t = 1; t <= 100 - retireAge; t++) {
+        tot = tot * (1 + r);
+        if (tot >= fireNumber - 0.005) { fireAge = retireAge + t; fireYear = 2026 + years + t; break; }
+      }
+    }
+
+    /* Coast FIRE */
+    var coastToday = years > 0 ? fireNumber / Math.pow(1 + r, years) : fireNumber;
+    var coastReached = fireNumber > 0 && assets >= coastToday - 0.005;
+    var coastAge = coastReached ? age : null;
+    var coastYear = coastReached ? 2026 : null;
+    if (!coastReached) {
+      for (var j = 0; j < rows.length; j++) {
+        var needAtAge = fireNumber / Math.pow(1 + r, years - rows[j].k);
+        if (rows[j].total >= needAtAge - 0.005) { coastAge = rows[j].age; coastYear = rows[j].year; break; }
+      }
+    }
+
+    /* pre-tax vs after-tax monthly income at the withdrawal rate */
+    var grossAnnual = projected * swr;
+    var preTaxMonthly = grossAnnual / 12;
+    var preShareNow = projected > 0 ? balPre / projected : 0;
+    var afterTaxAnnual = grossAnnual * ((1 - preShareNow) + preShareNow * (1 - tax));
+    var afterTaxMonthly = afterTaxAnnual / 12;
+    var needMonthly = spend / 12;
+
+    out.projected = round2(projected); out.balPre = round2(balPre); out.balRoth = round2(balRoth);
+    out.surplus = round2(surplus); out.rows = rows; out.totalContrib = round2(totalContrib);
+    out.empAnnual = round2(firstEmp); out.employerAnnual = round2(firstEmployer); out.rothAnnual = round2(firstRoth);
+    out.cappedDefer = cappedDefer; out.cappedRoth = cappedRoth;
+    out.coastToday = round2(coastToday); out.coastProgress = coastToday > 0 ? assets / coastToday : 0;
+    out.coastReached = coastReached; out.coastAge = coastAge; out.coastYear = coastYear;
+    out.fireAge = fireAge; out.fireYear = fireYear;
+    out.preTaxMonthly = round2(preTaxMonthly); out.afterTaxMonthly = round2(afterTaxMonthly);
+    out.needMonthly = round2(needMonthly); out.afterGap = round2(afterTaxMonthly - needMonthly);
+    out.preShareNow = preShareNow; out.preTaxAnnual = round2(grossAnnual); out.afterTaxAnnual = round2(afterTaxAnnual);
+    out.grossAnnual = round2(grossAnnual);
+    return out;
+  }
+
+  /* ---------- UI ---------- */
+  function num(el, fallback) {
+    var v = parseFloat(el && el.value);
+    return isFinite(v) ? v : fallback;
+  }
+  function read() {
+    return {
+      age: num($("age"), 38), retireAge: num($("retireAge"), 60),
+      assets: Math.max(0, num($("assets"), 0)), salary: Math.max(0, num($("salary"), 0)),
+      deferPct: clamp(num($("deferPct"), 0), 0, 100), matchPct: clamp(num($("matchPct"), 0), 0, 100),
+      roth: Math.max(0, num($("roth"), 0)), rate: clamp(num($("rate"), 0), 0, 20),
+      spend: Math.max(0, num($("spend"), 0)), swr: clamp(num($("swr"), 4), 0, 20),
+      withdrawTax: clamp(num($("withdrawTax"), 15), 0, 60), preTaxShare: clamp(num($("preTaxShare"), 70), 0, 100)
+    };
+  }
+
+  var RETIRE_LEVELS = [55, 58, 62, 65, 67, 70];
+  var DEFER_LEVELS = [5, 8, 12, 15, 20, 25];
+  var RETURN_LEVELS = [4, 5, 6, 8, 9, 10];
+  var SPEND_LEVELS = [45000, 55000, 65000, 85000, 100000, 120000];
+
+  function uniqSorted(arr) {
+    return arr.filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+  }
+
+  function yearRow(row) {
+    return "<tr>" +
+      "<td>" + row.age + "</td>" +
+      "<td>" + row.year + "</td>" +
+      '<td class="r">' + money0(row.pre) + "</td>" +
+      '<td class="r">' + money0(row.roth) + "</td>" +
+      '<td class="r">' + money0(row.total) + "</td>" +
+      '<td class="r">' + money0(row.contrib) + "</td>" +
+      '<td class="r">' + money0(row.growth) + "</td></tr>";
+  }
+  function retireRow(ra, inp, r) {
+    var x = calc(Object.assign({}, inp, { retireAge: ra }));
+    var here = Math.abs(ra - r.retireAge) < 0.5;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + ra + " years old</td>" +
+      '<td class="r">' + x.years + "</td>" +
+      '<td class="r">' + money0(x.projected) + "</td>" +
+      '<td class="r">' + signedMoney0(x.surplus) + "</td>" +
+      '<td class="r">' + money0(x.afterTaxMonthly) + "</td></tr>";
+  }
+  function deferRow(dp, inp, r) {
+    var x = calc(Object.assign({}, inp, { deferPct: dp }));
+    var here = Math.abs(dp - r.deferPct) < 0.005;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + dp + "%</td>" +
+      '<td class="r">' + money0(x.empAnnual) + (x.cappedDefer ? " (cap)" : "") + "</td>" +
+      '<td class="r">' + money0(x.projected) + "</td>" +
+      '<td class="r">' + signedMoney0(x.surplus) + "</td></tr>";
+  }
+  function returnRow(rt, inp, r) {
+    var x = calc(Object.assign({}, inp, { rate: rt }));
+    var here = Math.abs(rt - r.rate) < 0.005;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + rt + "%</td>" +
+      '<td class="r">' + money0(x.projected) + "</td>" +
+      '<td class="r">' + signedMoney0(x.surplus) + "</td>" +
+      '<td class="r">' + money0(x.coastToday) + "</td></tr>";
+  }
+  function spendRow(sp, inp, r) {
+    var x = calc(Object.assign({}, inp, { spend: sp }));
+    var here = Math.abs(sp - r.spend) < 0.5;
+    return "<tr" + (here ? ' class="here"' : "") + ">" +
+      "<td>" + money0(sp) + "</td>" +
+      '<td class="r">' + money0(x.fireNumber) + "</td>" +
+      '<td class="r">' + money0(x.projected) + "</td>" +
+      '<td class="r">' + signedMoney0(x.surplus) + "</td></tr>";
+  }
+
+  function render() {
+    var inp = read();
+    var r = calc(inp);
+    var ahead = r.surplus >= 0;
+    var fireAgeTxt = r.fireAge === null ? "not reached by age 100"
+      : ("FIRE at age " + r.fireAge + (r.fireYear !== null ? " (" + r.fireYear + ")" : ""));
+
+    /* headline */
+    $("rsRetireHead").textContent = String(r.retireAge);
+    $("saveBig").textContent = signedMoney0(ahead ? r.surplus : -Math.abs(r.surplus));
+    $("saveBig").className = "bignum " + (ahead ? "pos" : "neg");
+    if (!r.valid) {
+      $("saveLab").textContent = "set a retirement age above your current age to project your FIRE number";
+    } else if (ahead) {
+      $("saveLab").textContent = "projected " + money0(r.projected) + " at " + r.retireAge + " vs a " + money0(r.fireNumber) +
+        " FIRE number \u00b7 " + money0(Math.abs(r.surplus)) + " ahead \u00b7 " + fireAgeTxt;
+    } else {
+      $("saveLab").textContent = "projected " + money0(r.projected) + " at " + r.retireAge + " vs a " + money0(r.fireNumber) +
+        " FIRE number \u00b7 " + money0(Math.abs(r.surplus)) + " short \u00b7 " + fireAgeTxt;
+    }
+
+    /* res CTA dynamic numbers */
+    $("rcRate").textContent = r.rate + "%";
+    $("rcYears").textContent = String(r.years);
+    $("rcAssets").textContent = money0(r.assets);
+    $("rcProj").textContent = money0(r.projected);
+    $("rcAge").textContent = String(r.retireAge);
+    $("rcSurplus").textContent = money0(Math.abs(r.surplus));
+    $("rcWords").textContent = ahead ? "above" : "short of";
+    $("rcFire").textContent = money0(r.fireNumber);
+
+    /* stats */
+    $("rsFire").textContent = money0(r.fireNumber);
+    $("rsFireSub").textContent = "25\u00d7 " + money0(r.spend) + " a year at a " + trimPct(r.swr * 100) + "% withdrawal rate";
+    $("rsProj").textContent = money0(r.projected);
+    $("rsProjSub").textContent = "401(k) " + money0(r.balPre) + " + Roth IRA " + money0(r.balRoth) + " \u00b7 " +
+      money0(r.totalContrib) + " contributed";
+    $("rsCoast").textContent = r.coastReached ? "Yes" : "Not yet";
+    $("rsCoast").className = "v " + (r.coastReached ? "pos" : "acc");
+    if (r.fireNumber <= 0) {
+      $("rsCoastSub").textContent = "enter annual retirement spending to get a Coast FIRE number";
+    } else if (r.coastReached) {
+      $("rsCoastSub").textContent = "you have " + money0(r.assets) + " vs the coast number " + money0(r.coastToday) +
+        " (" + pct1(r.coastProgress) + ") \u00b7 reached";
+    } else {
+      $("rsCoastSub").textContent = "coast number " + money0(r.coastToday) + " today vs " + money0(r.assets) +
+        " (" + pct1(r.coastProgress) + ") \u00b7 " + (r.coastAge === null
+          ? "not reached before age " + r.retireAge
+          : ("Coast FIRE at age " + r.coastAge + (r.coastYear !== null ? " (" + r.coastYear + ")" : "")));
+    }
+
+    /* snapshot table */
+    $("cmpRetireAge").textContent = String(r.retireAge);
+    $("cFire").textContent = money0(r.fireNumber);
+    $("cSpend").textContent = money0(r.spend);
+    $("cYears").textContent = r.years + (r.years === 1 ? " year" : " years") + " (age " + r.age + " \u2192 " + r.retireAge + ")";
+    $("cContribYr").textContent = money0(r.empAnnual + r.employerAnnual + r.rothAnnual);
+    $("cPre").textContent = money0(r.balPre);
+    $("cRoth").textContent = money0(r.balRoth);
+    $("cProjected").textContent = money0(r.projected);
+    $("cSurplus").textContent = signedMoney0(r.surplus);
+    $("cSurplus").className = "r " + (ahead ? "pos" : "neg");
+    $("cPreMonthly").textContent = money0(r.preTaxMonthly);
+    $("cAfterMonthly").textContent = money0(r.afterTaxMonthly);
+    $("cNeedMonthly").textContent = money0(r.needMonthly);
+    $("cAfterGap").textContent = signedMoney0(r.afterGap);
+    $("cAfterGap").className = "r " + (r.afterGap >= 0 ? "pos" : "neg");
+    $("cCoast").textContent = money0(r.coastToday);
+    $("cCoastPct").textContent = r.fireNumber > 0 ? pct1(r.coastProgress) : "\u2014";
+    $("cFireAge").textContent = r.fireAge === null ? "\u2014" : (r.fireAge + (r.fireYear !== null ? " (" + r.fireYear + ")" : ""));
+
+    /* 401(k) ledger */
+    $("lPreStartSub").textContent = Math.round(r.preShare * 100) + "% of " + money0(r.assets) + " in pre-tax accounts";
+    $("lPreStart").textContent = money0(r.assets * r.preShare);
+    $("lPreAnnualSub").textContent = r.deferPct + "% of " + money0(r.salary) + " \u00b7 2026 limit " + money0(limit401(r.age + 1));
+    $("lPreAnnual").textContent = money0(r.empAnnual) + "/yr";
+    $("lMatchSub").textContent = r.matchPct + "% of " + money0(r.salary);
+    $("lMatchAnnual").textContent = money0(r.employerAnnual) + "/yr";
+    $("lPreEnd").textContent = money0(r.balPre);
+    $("lPreEndSub").textContent = r.years + " years at " + r.rate + "% \u00b7 " +
+      money0(r.empAnnual + r.employerAnnual) + " added a year";
+    $("lPreShare").textContent = r.projected > 0 ? pct1(r.balPre / r.projected) : "\u2014";
+
+    /* Roth ledger */
+    $("lRothStartSub").textContent = Math.round((1 - r.preShare) * 100) + "% of " + money0(r.assets) + " in Roth / after-tax accounts";
+    $("lRothStart").textContent = money0(r.assets * (1 - r.preShare));
+    $("lRothAnnualSub").textContent = "2026 IRA limit " + money0(rothLimit(r.age + 1)) + " \u00b7 $8,600 at 50+";
+    $("lRothAnnual").textContent = money0(r.rothAnnual) + "/yr";
+    $("lRothEnd").textContent = money0(r.balRoth);
+    $("lRothEndSub").textContent = r.years + " years at " + r.rate + "% \u00b7 " + money0(r.rothAnnual) + " added a year";
+    $("lRothShare").textContent = r.projected > 0 ? pct1(r.balRoth / r.projected) : "\u2014";
+
+    /* callouts */
+    $("coCoastBig").textContent = money0(r.coastToday);
+    if (r.fireNumber <= 0) {
+      $("coCoastSub").textContent = "enter annual retirement spending to get a Coast FIRE number";
+    } else if (r.coastReached) {
+      $("coCoastSub").textContent = "you already have " + money0(r.assets) + " vs the " + money0(r.coastToday) +
+        " needed today to coast to " + money0(r.fireNumber) + " by " + r.retireAge + " at " + r.rate + "% (" + pct1(r.coastProgress) + ")";
+    } else {
+      $("coCoastSub").textContent = "needed invested today to coast to " + money0(r.fireNumber) + " by " + r.retireAge + " at " +
+        r.rate + "% \u00b7 you have " + money0(r.assets) + " (" + pct1(r.coastProgress) + ") \u00b7 " +
+        (r.coastAge === null ? "not reached before age " + r.retireAge
+          : ("Coast FIRE at age " + r.coastAge + (r.coastYear !== null ? " (" + r.coastYear + ")" : "")));
+    }
+    $("coMonthlyBig").textContent = money0(r.afterTaxMonthly);
+    $("coMonthlySub").textContent = "after " + trimPct(r.tax * 100) + "% tax on the pre-tax share \u00b7 " + money0(r.preTaxMonthly) +
+      " pre-tax at " + trimPct(r.swr * 100) + "% vs " + money0(r.needMonthly) + " spending goal \u00b7 " + signedMoney0(r.afterGap) + "/mo";
+
+    /* year-by-year table */
+    $("yearBody").innerHTML = r.rows.map(yearRow).join("");
+    $("yearAgeFrom").textContent = String(r.age);
+    $("yearAgeTo").textContent = String(r.retireAge);
+    $("yearContrib").textContent = money0(r.empAnnual + r.employerAnnual + r.rothAnnual);
+    $("yearRate").textContent = r.rate + "%";
+
+    /* ladders */
+    var rLevels = RETIRE_LEVELS.slice();
+    if (r.retireAge > 0) rLevels.push(Math.round(r.retireAge));
+    rLevels = uniqSorted(rLevels);
+    $("retireBody").innerHTML = rLevels.map(function (ra) { return retireRow(ra, inp, r); }).join("");
+    $("retireNote").textContent = String(r.retireAge);
+
+    var dLevels = DEFER_LEVELS.slice();
+    if (r.deferPct > 0) dLevels.push(Math.round(r.deferPct * 100) / 100);
+    dLevels = uniqSorted(dLevels);
+    $("deferBody").innerHTML = dLevels.map(function (dp) { return deferRow(dp, inp, r); }).join("");
+    $("deferNote").textContent = String(r.deferPct);
+
+    var rtLevels = RETURN_LEVELS.slice();
+    if (rtLevels.indexOf(r.rate) === -1) rtLevels.push(r.rate);
+    rtLevels = uniqSorted(rtLevels);
+    $("returnBody").innerHTML = rtLevels.map(function (rt) { return returnRow(rt, inp, r); }).join("");
+    $("returnNote").textContent = String(r.rate);
+
+    var sLevels = SPEND_LEVELS.slice();
+    if (r.spend > 0) sLevels.push(Math.round(r.spend));
+    sLevels = uniqSorted(sLevels);
+    $("spendBody").innerHTML = sLevels.map(function (sp) { return spendRow(sp, inp, r); }).join("");
+    $("spendNote").textContent = money0(r.spend);
+
+    /* warnings */
+    var msgs = [];
+    if (r.age < 18) msgs.push("Enter an age of 18 or more.");
+    if (r.years <= 0) msgs.push("Target retirement age must be greater than your current age.");
+    if (r.retireAge > 100) msgs.push("Target retirement age is limited to 100 in this projection.");
+    if (r.swr <= 0) msgs.push("Enter a withdrawal rate above 0% \u2014 the 4% rule is the default.");
+    if (r.spend <= 0) msgs.push("Enter your annual retirement spending to get a FIRE number.");
+    if (r.salary <= 0) msgs.push("Enter an annual salary to include 401(k) deferrals and the employer match.");
+    if (r.cappedDefer) msgs.push("401(k) deferral was capped at the 2026 IRS limit (" + money0(limit401(r.age + 1)) +
+      " at this age) \u2014 " + r.deferPct + "% of " + money0(r.salary) + " would be " + money0(r.salary * r.deferPct / 100) + ".");
+    if (r.cappedRoth) msgs.push("Roth IRA contribution was capped at the 2026 IRA limit of " + money0(rothLimit(r.age + 1)) +
+      " (" + money0(LIMIT_IRA) + " + " + money0(CATCHUP_50_IRA) + " catch-up at 50+).");
+    if (r.salary >= ROTH_PHASE_SINGLE) msgs.push("Roth IRA income phase-out (2026) starts at $153,000 MAGI single ($242,000 married filing jointly) and ends at $168,000 single ($252,000 joint) \u2014 at this salary your Roth IRA contribution may be reduced or unavailable.");
+    if (r.valid && r.rate === 0 && r.spend > 0) msgs.push("At a 0% return the portfolio does not grow \u2014 Coast FIRE equals the FIRE number today.");
+    if (r.valid && !ahead && r.fireNumber > 0) msgs.push("Projected " + money0(r.projected) + " at " + r.retireAge + " is " + money0(Math.abs(r.surplus)) +
+      " short of the " + money0(r.fireNumber) + " FIRE number" + (r.fireAge !== null ? " \u2014 with no further contributions after " + r.retireAge +
+      " it reaches the FIRE number at age " + r.fireAge + (r.fireYear !== null ? " (" + r.fireYear + ")" : "") + "." : "."));
+    if (r.valid && ahead && r.afterGap < -0.005 && r.fireNumber > 0) msgs.push("Even at the FIRE number, after-tax income " + money0(r.afterTaxMonthly) +
+      " a month is " + money0(-r.afterGap) + " below your " + money0(r.needMonthly) + " spending goal \u2014 most of the balance is in a pre-tax 401(k).");
+    if (r.valid && r.coastAge === null && !r.coastReached && r.fireNumber > 0) msgs.push("Coast FIRE is not reached before age " + r.retireAge + " at this savings rate \u2014 the coast number today is " + money0(r.coastToday) + ".");
+    var w = $("warn");
+    if (msgs.length) { w.hidden = false; w.textContent = msgs.join(" "); } else { w.hidden = true; w.textContent = ""; }
+  }
+
+  /* ---------- presets ---------- */
+  var PRESETS = {
+    typical: { age: 38, retireAge: 60, assets: 180000, salary: 120000, deferPct: 10, matchPct: 4, roth: 7500, rate: 7, spend: 70000, swr: 4, withdrawTax: 15, preTaxShare: 70 },
+    late:    { age: 45, retireAge: 65, assets: 95000, salary: 95000, deferPct: 8, matchPct: 3, roth: 7500, rate: 7, spend: 60000, swr: 4, withdrawTax: 15, preTaxShare: 65 },
+    fatfire: { age: 34, retireAge: 55, assets: 250000, salary: 210000, deferPct: 15, matchPct: 5, roth: 7500, rate: 7, spend: 110000, swr: 4, withdrawTax: 18, preTaxShare: 70 },
+    lean:    { age: 30, retireAge: 50, assets: 60000, salary: 75000, deferPct: 15, matchPct: 4, roth: 7500, rate: 7, spend: 42000, swr: 4, withdrawTax: 12, preTaxShare: 60 }
+  };
+
+  document.querySelectorAll(".presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = PRESETS[b.getAttribute("data-preset")];
+      if (!p) return;
+      Object.keys(p).forEach(function (k) {
+        var el = $(k);
+        if (el) el.value = p[k];
+      });
+      render();
+    });
+  });
+
+  ["age", "retireAge", "assets", "salary", "deferPct", "matchPct", "roth", "rate", "spend", "swr", "withdrawTax", "preTaxShare"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  render();
+
+  /* Expose for testing (no effect on the page) */
+  window.KoraKitFire = { calculate: calc, calc: calc };
+})();
+</script>
+<script>
+/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
+</script>
+</body>
+</html>
