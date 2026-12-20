@@ -277,7 +277,8 @@ CALCS12 = ["etsy-fee-calculator.html", "1099-tax-calculator.html", "airbnb-cohos
            "restaurant-food-cost-calculator.html", "saas-unit-economics-runway-calculator.html",
            "tiktok-shop-margin-calculator.html", "debt-snowball-avalanche-fire-calculator.html",
            "small-business-quarterly-tax-calculator.html", "wedding-budget-vendor-calculator.html",
-           "home-renovation-roi-bid-calculator.html"]
+           "home-renovation-roi-bid-calculator.html",
+           "airbnb-str-tax-depreciation-calculator.html", "youtube-rpm-creator-profit-calculator.html"]
 
 
 def check_jsonld(page, label, expected_name):
@@ -822,16 +823,16 @@ def main():
             body = page.inner_text("body")
             log("wedding-budget-vendor-calculator.html" in body and "home-renovation-roi-bid-calculator.html" in body,
                 "sitemap.xml: 신규 2종 URL 포함", "")
-            log(body.count("-calculator.html") >= 12, "sitemap.xml: 계산기 12종 URL", str(body.count("-calculator.html")))
+            log(body.count("-calculator.html") == 14, "sitemap.xml: 계산기 14종 URL", str(body.count("-calculator.html")))
 
             page.goto(base + "kits.html", wait_until="networkidle")
             page.wait_for_timeout(200)
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 12 and any("wedding-budget-vendor-calculator.html" in h for h in hrefs)
+            log(len(hrefs) == 14 and any("wedding-budget-vendor-calculator.html" in h for h in hrefs)
                 and any("home-renovation-roi-bid-calculator.html" in h for h in hrefs),
-                "kits.html: 무료 계산기 카드 12개", str(len(hrefs)))
+                "kits.html: 무료 계산기 카드 14개", str(len(hrefs)))
             ft_txt = page.inner_text("#free-tools")
-            log("Twelve working calculators" in ft_txt, "kits.html: Twelve working calculators 문구", "")
+            log("Fourteen working calculators" in ft_txt, "kits.html: Fourteen working calculators 문구", "")
             c57 = page.evaluate("""() => { const c = document.querySelector('#kit-57-wedding');
                 return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
             c58 = page.evaluate("""() => { const c = document.querySelector('#kit-58-renovation');

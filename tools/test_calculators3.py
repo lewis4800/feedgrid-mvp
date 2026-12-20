@@ -500,10 +500,10 @@ def main():
             log(ok, "sitemap.xml: 신규 3종 URL 포함", "")
             page.goto(base + "kits.html", wait_until="domcontentloaded")
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 12 and all(any(new in h for h in hrefs) for new in
+            log(len(hrefs) == 14 and all(any(new in h for h in hrefs) for new in
                 ["import-tariff-landed-cost-calculator.html", "restaurant-food-cost-calculator.html",
                  "saas-unit-economics-runway-calculator.html"]),
-                "kits.html: 무료 계산기 카드 12개", str(len(hrefs)))
+                "kits.html: 무료 계산기 카드 14개", str(len(hrefs)))
 
             browser.close()
     finally:

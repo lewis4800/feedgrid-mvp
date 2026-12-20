@@ -661,11 +661,11 @@ def main():
             page.goto(base + "kits.html", wait_until="networkidle")
             page.wait_for_timeout(200)
             hrefs = page.evaluate("Array.from(document.querySelectorAll('#free-tools a')).map(a => a.getAttribute('href'))")
-            log(len(hrefs) == 12 and any("debt-snowball-avalanche-fire-calculator.html" in h for h in hrefs)
+            log(len(hrefs) == 14 and any("debt-snowball-avalanche-fire-calculator.html" in h for h in hrefs)
                 and any("small-business-quarterly-tax-calculator.html" in h for h in hrefs)
                 and any("wedding-budget-vendor-calculator.html" in h for h in hrefs)
                 and any("home-renovation-roi-bid-calculator.html" in h for h in hrefs),
-                "kits.html: 무료 계산기 카드 12개", str(len(hrefs)))
+                "kits.html: 무료 계산기 카드 14개", str(len(hrefs)))
             c55 = page.evaluate("""() => { const c = document.querySelector('#kit-55-finance');
                 return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
             c56 = page.evaluate("""() => { const c = document.querySelector('#kit-56-bookkeeping');
