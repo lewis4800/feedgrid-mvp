@@ -40,14 +40,14 @@ CALCS = [
     ("1099-tax-calculator.html", "kit-20", 7, "etsy.com/listing/4642611136", "22.00", "17.60", "685", "18-page PDF playbook"),
     ("airbnb-cohost-calculator.html", "kit-36", 6, "etsy.com/listing/4643059826", "24.90", "19.92", "377", "16-page PDF playbook"),
     ("homebuyer-cash-to-close-calculator.html", "kit-27", 7, "etsy.com/listing/4642604465", "22.00", "17.60", "464", "16-page PDF playbook"),
-    ("import-tariff-landed-cost-calculator.html", "kit-43", 8, "etsy.com/listing/4643246721", "17.90", "14.32", "1,084", "14-page PDF playbook"),
-    ("restaurant-food-cost-calculator.html", "kit-44", 7, "etsy.com/listing/4643237222", "17.90", "14.32", "1,205", "14-page PDF playbook"),
+    ("import-tariff-landed-cost-calculator.html", "kit-43", 9, "etsy.com/listing/4643246721", "12.90", "10.32", "1,140", "14-page PDF playbook"),
+    ("restaurant-food-cost-calculator.html", "kit-44", 8, "etsy.com/listing/4643237222", "13.90", "11.12", "1,261", "14-page PDF playbook"),
     ("saas-unit-economics-runway-calculator.html", "kit-47", 7, "etsy.com/listing/4643298873", "17.90", "14.32", "1,898", "14-page PDF playbook"),
-    ("tiktok-shop-margin-calculator.html", "kit-51", 8, "etsy.com/listing/4643958951", "17.90", "14.32", "2,948", "14-page PDF playbook"),
-    ("debt-snowball-avalanche-fire-calculator.html", "kit-55", 8, "etsy.com/listing/4644030847", "15.90", "12.72", "5,575", "14-page PDF playbook"),
-    ("small-business-quarterly-tax-calculator.html", "kit-56", 8, "etsy.com/listing/4644025326", "17.90", "14.32", "3,824", "14-page PDF playbook"),
-    ("wedding-budget-vendor-calculator.html", "kit-57", 8, "etsy.com/listing/4644141598", "16.90", "13.52", "2,840", "14-page PDF playbook"),
-    ("home-renovation-roi-bid-calculator.html", "kit-58", 8, "etsy.com/listing/4644142674", "17.90", "14.32", "2,566", "14-page PDF playbook"),
+    ("tiktok-shop-margin-calculator.html", "kit-51", 9, "etsy.com/listing/4643958951", "12.90", "10.32", "3,004", "14-page PDF playbook"),
+    ("debt-snowball-avalanche-fire-calculator.html", "kit-55", 9, "etsy.com/listing/4644030847", "11.90", "9.52", "5,631", "14-page PDF playbook"),
+    ("small-business-quarterly-tax-calculator.html", "kit-56", 9, "etsy.com/listing/4644025326", "12.90", "10.32", "3,880", "14-page PDF playbook"),
+    ("wedding-budget-vendor-calculator.html", "kit-57", 9, "etsy.com/listing/4644141598", "7.90", "6.32", "2,896", "14-page PDF playbook"),
+    ("home-renovation-roi-bid-calculator.html", "kit-58", 9, "etsy.com/listing/4644142674", "11.90", "9.52", "2,622", "14-page PDF playbook"),
 ]
 
 KIT_SPECS = {
@@ -56,18 +56,34 @@ KIT_SPECS = {
     "kit-27": "7 tabs \u00b7 464 live formulas \u00b7 16-page PDF \u00b7 instant download",
     "kit-36": "6 tabs \u00b7 377 live formulas \u00b7 16-page PDF \u00b7 instant download",
     "kit-41": "8 tabs \u00b7 559 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-42": "7 tabs \u00b7 762 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-43": "8 tabs \u00b7 1,084 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-44": "7 tabs \u00b7 1,205 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-42": "8 tabs \u00b7 818 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+    "kit-43": "9 tabs \u00b7 1,140 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+    "kit-44": "8 tabs \u00b7 1,261 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+    "kit-45": "9 tabs \u00b7 1,073 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
     "kit-47": "7 tabs \u00b7 1,898 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-51-tiktok": "8 tabs \u00b7 2,948 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-48": "9 tabs \u00b7 1,750 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+    "kit-51-tiktok": "9 tabs \u00b7 3,004 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
     "kit-52-medspa": "8 tabs \u00b7 2,452 live formulas \u00b7 14-page PDF \u00b7 instant download",
     "kit-53-vet": "8 tabs \u00b7 6,022 live formulas \u00b7 14-page PDF \u00b7 instant download",
     "kit-54-dental": "8 tabs \u00b7 6,022 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-55-finance": "8 tabs \u00b7 5,575 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-56-bookkeeping": "8 tabs \u00b7 3,824 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-57-wedding": "8 tabs \u00b7 2,840 live formulas \u00b7 14-page PDF \u00b7 instant download",
-    "kit-58-renovation": "8 tabs \u00b7 2,566 live formulas \u00b7 14-page PDF \u00b7 instant download",
+    "kit-55-finance": "9 tabs \u00b7 5,631 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+    "kit-56-bookkeeping": "9 tabs \u00b7 3,880 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+    "kit-57-wedding": "9 tabs \u00b7 2,896 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+    "kit-58-renovation": "9 tabs \u00b7 2,622 live formulas \u00b7 What-If Studio \u00b7 14-page PDF \u00b7 instant download",
+}
+
+# v2 kit cards: price, Etsy listing, desc keywords
+KIT_V2 = {
+    "kit-42": ("10.90", "4643172770", "818 formulas"),
+    "kit-43": ("12.90", "4643246721", "1,140 formulas"),
+    "kit-44": ("13.90", "4643237222", "1,261 formulas"),
+    "kit-45": ("9.90", "4643270567", "1,073 formulas"),
+    "kit-48": ("13.90", "4643290794", "1,750 formulas"),
+    "kit-51-tiktok": ("12.90", "4643958951", "3,004 formulas"),
+    "kit-55-finance": ("11.90", "4644030847", "5,631 formulas"),
+    "kit-56-bookkeeping": ("12.90", "4644025326", "3,880 formulas"),
+    "kit-57-wedding": ("7.90", "4644141598", "2,896 formulas"),
+    "kit-58-renovation": ("11.90", "4644142674", "2,622 formulas"),
 }
 
 KIT_CALC_LINKS = {
@@ -86,6 +102,7 @@ KIT_CALC_LINKS = {
 }
 
 SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
+V2_KITS = {"kit-43", "kit-44", "kit-51", "kit-55", "kit-56", "kit-57", "kit-58"}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -114,12 +131,15 @@ def norm(t):
     return " ".join((t or "").replace("\u00a0", " ").split())
 
 
-def expected_trust(tabs, formulas, pdf):
-    return [
+def expected_trust(tabs, formulas, pdf, v2=False):
+    pills = [
         "Instant download",
         "0 formula errors verified \u00b7 " + formulas + " live formulas",
         str(tabs) + "-tab Excel & Google Sheets + " + pdf,
     ]
+    if v2:
+        pills.append("New What-If Scenario Studio tab")
+    return pills
 
 
 def main():
@@ -135,7 +155,7 @@ def main():
                 exp_label = SALE_LABEL
                 exp_rc_label = SALE_LABEL + " \u2192"
                 exp_price = f"Etsy 20% Off Launch Sale (Dec 20\u201327): ${base_price} \u2192 ${sale_price}"
-                exp_trust = expected_trust(tabs, formulas, pdf)
+                exp_trust = expected_trust(tabs, formulas, pdf, kit in V2_KITS)
 
                 page = ctx.new_page()
                 errors = []
@@ -192,8 +212,8 @@ def main():
                         f"{kit}: 세일 배지 Etsy 리스팅 링크", str(info["flagHref"]))
                     log(norm(info["salePrice"]) == exp_price and info["saleOnly"],
                         f"{kit}: 하단 카드 할인 후 실구매가 안내", norm(info["salePrice"]))
-                    log(info["trust"] == exp_trust and len(exp_trust) == 3,
-                        f"{kit}: 하단 카드 신뢰 배지 3종", str(info["trust"]))
+                    log(info["trust"] == exp_trust and len(exp_trust) == (4 if kit in V2_KITS else 3),
+                        f"{kit}: 하단 카드 신뢰 배지 {len(exp_trust)}종" + (" (v2 What-If Studio 포함)" if kit in V2_KITS else ""), str(info["trust"]))
                     exp_txt = f"Export your numbers into the full {tabs}-tab Excel & Google Sheets OS"
                     log(norm(info["exp"]) == exp_txt, f"{kit}: Export 문구 ({tabs}-tab)", norm(info["exp"]))
                     # desktop 2 columns: image left, body right, same row
@@ -225,7 +245,7 @@ def main():
                 log(bool(rc) and norm(rc["salePrice"]) == exp_price and rc["saleOnly"],
                     f"{kit}: 결과 직하 할인 후 실구매가 안내", norm(rc["salePrice"]) if rc else "none")
                 log(bool(rc) and rc["trust"] == exp_trust,
-                    f"{kit}: 결과 직하 신뢰 배지 3종", str(rc["trust"] if rc else None))
+                    f"{kit}: 결과 직하 신뢰 배지 {len(exp_trust)}종" + (" (v2 What-If Studio 포함)" if kit in V2_KITS else ""), str(rc["trust"] if rc else None))
 
                 # --- all images loaded on page
                 bad = page.evaluate("Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)")
@@ -351,10 +371,21 @@ def main():
                 and k["barHref"] == ETSY_SHOP,
                 "kits.html: 상단 세일 배너 문구 + Etsy 링크", bt[:120])
             log(k["above"] and k["barH"] < 80, "kits.html: 세일 배너가 사이트 헤더 위 · 슬림 바", f"h={k['barH']:.0f} w={k['barW']:.0f}")
-            log(k["nSpecs"] == len(KIT_SPECS), "kits.html: 주력 키트 스펙 pill 17개", str(k["nSpecs"]))
+            log(k["nSpecs"] == len(KIT_SPECS) and len(KIT_SPECS) == 19, "kits.html: 주력 키트 스펙 pill 19개 (v2 10종 포함)", str(k["nSpecs"]))
             missing = [kid for kid, txt in KIT_SPECS.items()
                        if page.evaluate("(id) => { const el = document.querySelector('#' + id + ' .spec'); return el ? el.textContent.trim() : null; }", kid) != txt]
-            log(len(missing) == 0, "kits.html: 키트별 스펙 문구 일치 (N tabs · live formulas · N-page PDF · instant download)", str(missing))
+            log(len(missing) == 0, "kits.html: 키트별 스펙 문구 일치 (v2: N tabs · live formulas · What-If Studio · N-page PDF · instant download)", str(missing))
+            v2_bad = []
+            for kid, (pr, listing, kw) in KIT_V2.items():
+                got = page.evaluate("""(id) => { const c = document.querySelector('#' + id); if (!c) return null;
+                    return { price: (c.querySelector('.price') || {}).textContent || '',
+                             btn: (c.querySelector('a.btn') || {}).textContent || '',
+                             href: (c.querySelector('a.btn') || {}).getAttribute('href') || '',
+                             desc: (c.querySelector('p:not(.spec):not(.calc-link)') || {}).textContent || '' }; }""", kid)
+                if (not got or got["price"].strip() != "$" + pr or ("$" + pr) not in got["btn"]
+                        or listing not in got["href"] or kw not in got["desc"] or "What-If" not in got["desc"]):
+                    v2_bad.append((kid, got))
+            log(len(v2_bad) == 0, "kits.html: v2 10종 카드 가격·구매버튼·Etsy 링크·v2 설명(수식 수·What-If Studio)", str(v2_bad)[:300])
             log(k["saleChip"] is not None and "Etsy 20% Off Sale" in k["saleChip"],
                 "kits.html: Etsy 20% Off Sale 필터 칩 존재", str(k["saleChip"]))
             log(k["saleChip"] is not None and str(k["saleLinks"]) in k["saleChip"],
@@ -397,7 +428,7 @@ def main():
 
             # stale copy must be gone
             body_txt = page.inner_text("body")
-            stale = [s for s in ("Shop-Wide", "53 Digital Kits", "52 live listings", "30 live listings", "55 live listings") if s in body_txt]
+            stale = [s for s in ("Shop-Wide", "53 Digital Kits", "52 live listings", "30 live listings", "55 live listings", "$12\u2013$29", "$12&ndash;$29", "5,575 live formulas", "3,824 live formulas", "2,840 live formulas", "2,566 live formulas", "2,948 live formulas", "1,205 live formulas", "1,084 live formulas") if s in body_txt]
             log(len(stale) == 0, "kits.html: 구버전 문구(Shop-Wide · 52 live listings 등) 잔존 0", str(stale))
 
             log(k["freeTools"] == 12, "kits.html: 무료 계산기 카드 12개 유지", str(k["freeTools"]))

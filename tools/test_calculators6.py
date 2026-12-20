@@ -836,10 +836,10 @@ def main():
                 return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
             c58 = page.evaluate("""() => { const c = document.querySelector('#kit-58-renovation');
                 return c ? {price: (c.querySelector('.price')||{}).textContent, href: (c.querySelector('a.btn')||{}).getAttribute('href')} : null; }""")
-            log(c57 is not None and c57["price"] == "$16.90" and "etsy.com/listing/4644141598" in (c57["href"] or ""),
-                "kits.html: kit-57-wedding 카드 $16.90 (실 Etsy 링크)", str(c57))
-            log(c58 is not None and c58["price"] == "$17.90" and "etsy.com/listing/4644142674" in (c58["href"] or ""),
-                "kits.html: kit-58-renovation 카드 $17.90 (실 Etsy 링크)", str(c58))
+            log(c57 is not None and c57["price"] == "$7.90" and "etsy.com/listing/4644141598" in (c57["href"] or ""),
+                "kits.html: kit-57-wedding 카드 $7.90 v2 (실 Etsy 링크)", str(c57))
+            log(c58 is not None and c58["price"] == "$11.90" and "etsy.com/listing/4644142674" in (c58["href"] or ""),
+                "kits.html: kit-58-renovation 카드 $11.90 v2 (실 Etsy 링크)", str(c58))
 
             page.goto(base + "index.html", wait_until="domcontentloaded")
             idx_hrefs = page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.getAttribute('href') || '')")
