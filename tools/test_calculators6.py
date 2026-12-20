@@ -825,7 +825,7 @@ def main():
             log("wedding-budget-vendor-calculator.html" in body and "home-renovation-roi-bid-calculator.html" in body,
                 "sitemap.xml: 신규 2종 URL 포함", "")
             _locs = page.evaluate("Array.from(document.querySelectorAll('loc')).map(l => l.textContent)")
-            _root_calcs = len([u for u in _locs if u.endswith('-calculator.html') and '/states/' not in u and '/states-mortgage/' not in u and '/states-airbnb/' not in u])
+            _root_calcs = len([u for u in _locs if u.endswith('-calculator.html') and '/states/' not in u and '/states-mortgage/' not in u and '/states-airbnb/' not in u and '/states-renovation/' not in u])
             log(_root_calcs == 21, "sitemap.xml: 루트 계산기 21종 URL (주별 51개는 /states/)", str(_root_calcs))
 
             page.goto(base + "kits.html", wait_until="networkidle")

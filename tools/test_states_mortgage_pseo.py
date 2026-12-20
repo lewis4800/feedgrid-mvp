@@ -183,18 +183,20 @@ def static_checks():
 
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>(.*?)</loc>", sm)
-    root_calcs = [u for u in locs if u.endswith("-calculator.html") and "/states/" not in u and "/states-mortgage/" not in u and "/states-airbnb/" not in u]
+    root_calcs = [u for u in locs if u.endswith("-calculator.html") and "/states/" not in u and "/states-mortgage/" not in u and "/states-airbnb/" not in u and "/states-renovation/" not in u]
     state_urls = [u for u in locs if "/states/" in u and u.endswith("-calculator.html")]
     sm_urls = [u for u in locs if "/states-mortgage/" in u and u.endswith("-calculator.html")]
     sm_hub = [u for u in locs if u.endswith("/states-mortgage/index.html")]
     states_hub = [u for u in locs if u.endswith("/states/index.html")]
     sa_urls = [u for u in locs if "/states-airbnb/" in u and u.endswith("-calculator.html")]
     sa_hub = [u for u in locs if u.endswith("/states-airbnb/index.html")]
-    log(len(locs) == 180 and len(set(locs)) == 180, "sitemap.xml: 총 180개 URL · 중복 0", "total %d unique %d" % (len(locs), len(set(locs))))
+    sr_urls = [u for u in locs if "/states-renovation/" in u and u.endswith("-calculator.html")]
+    sr_hub = [u for u in locs if u.endswith("/states-renovation/index.html")]
+    log(len(locs) == 232 and len(set(locs)) == 232, "sitemap.xml: 총 232개 URL · 중복 0", "total %d unique %d" % (len(locs), len(set(locs))))
     log(len(root_calcs) == 21 and len(state_urls) == 51 and len(states_hub) == 1 and len(sm_urls) == 51 and len(sm_hub) == 1
-        and len(sa_urls) == 51 and len(sa_hub) == 1,
-        "sitemap.xml: 루트 21 + states 51+허브 + states-mortgage 51+허브 + states-airbnb 51+허브 = 180",
-        "%d / %d / %d / %d / %d / %d / %d" % (len(root_calcs), len(state_urls), len(states_hub), len(sm_urls), len(sm_hub), len(sa_urls), len(sa_hub)))
+        and len(sa_urls) == 51 and len(sa_hub) == 1 and len(sr_urls) == 51 and len(sr_hub) == 1,
+        "sitemap.xml: 루트 21 + states 51+허브 + states-mortgage 51+허브 + states-airbnb 51+허브 + states-renovation 51+허브 = 232",
+        "%d / %d / %d / %d / %d / %d / %d / %d / %d" % (len(root_calcs), len(state_urls), len(states_hub), len(sm_urls), len(sm_hub), len(sa_urls), len(sa_hub), len(sr_urls), len(sr_hub)))
     missing = [u for u in sm_urls + sm_hub if not os.path.exists(os.path.join(ROOT, u.replace(SITE + "/", "")))]
     log(len(missing) == 0, "sitemap.xml: states-mortgage 52개 URL 모두 로컬 파일 존재", str(missing[:3]))
 
