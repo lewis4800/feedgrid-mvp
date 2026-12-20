@@ -14,8 +14,8 @@
     N°55 — Etsy 20% Off $11.90→$9.52 · Ko-fi 3afc6f9dbb · Payhip bHxUR · kits.html#kit-55-finance)
   - 신뢰 배지 4종(What-If Scenario Studio 포함), 공식 출처/기준일(20 December 2026), JSON-LD WebApplication + FAQPage(7)
   - 2026-12-27 23:59 KST 이후 세일 배지·할인가 자동 제거 · 신뢰 배지 유지
-  - sitemap.xml 19종, kits.html 무료 계산기 카드 19개 + Nineteen working calculators + kit-43/55/56 calc-link,
-    index.html 링크, 19종 푸터 교차링크
+  - sitemap.xml 21종, kits.html 무료 계산기 카드 21개 + Twenty-one working calculators + kit-20/43/55/56 calc-link,
+    index.html 링크, 21종 푸터 교차링크
   - 스크린샷 저장 (screenshots/calc_etsy_shopify_*.png, calc_fire_*.png, kits_19_free_tools.png) — git add 하지 않음
 """
 import os
@@ -38,6 +38,8 @@ SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
 SALE_END_JS = "Date.now = () => Date.parse('2026-12-28T00:00:05+09:00');"
 NEW18 = "etsy-vs-shopify-profit-margin-calculator.html"
 NEW19 = "401k-roth-ira-fire-retirement-calculator.html"
+NEW20 = "freelance-hourly-rate-retainer-calculator.html"
+NEW21 = "ecommerce-roas-break-even-calculator.html"
 
 CALCS19 = ["etsy-fee-calculator.html", "1099-tax-calculator.html", "airbnb-cohost-calculator.html",
            "homebuyer-cash-to-close-calculator.html", "import-tariff-landed-cost-calculator.html",
@@ -47,7 +49,8 @@ CALCS19 = ["etsy-fee-calculator.html", "1099-tax-calculator.html", "airbnb-cohos
            "home-renovation-roi-bid-calculator.html", "airbnb-str-tax-depreciation-calculator.html",
            "youtube-rpm-creator-profit-calculator.html", "gc-construction-job-cost-retainage-calculator.html",
            "mortgage-extra-payment-payoff-calculator.html", "llc-vs-scorp-tax-savings-calculator.html",
-           "etsy-vs-shopify-profit-margin-calculator.html", "401k-roth-ira-fire-retirement-calculator.html"]
+           "etsy-vs-shopify-profit-margin-calculator.html", "401k-roth-ira-fire-retirement-calculator.html",
+           "freelance-hourly-rate-retainer-calculator.html", "ecommerce-roas-break-even-calculator.html"]
 
 
 # ------------------------------------------------------------------ formatting (JS parity)
@@ -1074,7 +1077,7 @@ def main():
             exp_ctx = browser.new_context(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             exp_ctx.add_init_script(SALE_END_JS)
             ep = exp_ctx.new_page()
-            for nm in (NEW18, NEW19):
+            for nm in (NEW18, NEW19, NEW20, NEW21):
                 ep.goto(base + nm, wait_until="networkidle")
                 ep.wait_for_timeout(120)
                 e = ep.evaluate("""() => ({
@@ -1094,8 +1097,8 @@ def main():
                 cards: document.querySelectorAll('#grid .card').length,
                 freeTools: document.querySelectorAll('#free-tools a').length
             })""")
-            log(ek["bar"] == 0 and ek["saleOnly"] == 0 and ek["filters"] >= 13 and ek["cards"] == 59 and ek["freeTools"] == 19,
-                "kits.html: 세일 종료 후 상단 세일 배너 자동 제거 \u00b7 필터\u00b7카드 59 \u00b7 무료 도구 19 유지", json.dumps(ek))
+            log(ek["bar"] == 0 and ek["saleOnly"] == 0 and ek["filters"] >= 13 and ek["cards"] == 59 and ek["freeTools"] == 21,
+                "kits.html: 세일 종료 후 상단 세일 배너 자동 제거 \u00b7 필터\u00b7카드 59 \u00b7 무료 도구 21 유지", json.dumps(ek))
             exp_ctx.close()
 
             # ===================================================== kits.html / sitemap / index / cross-links
@@ -1114,6 +1117,7 @@ def main():
                 const c55 = document.querySelectorAll('#kit-55-finance .calc-link a');
                 const c56 = document.querySelectorAll('#kit-56-bookkeeping .calc-link a');
                 const c43 = document.querySelectorAll('#kit-43 .calc-link a');
+                const c20 = document.querySelectorAll('#kit-20 .calc-link a');
                 const p55 = (document.querySelector('#kit-55-finance .price') || {}).textContent || '';
                 const p56 = (document.querySelector('#kit-56-bookkeeping .price') || {}).textContent || '';
                 const p43 = (document.querySelector('#kit-43 .price') || {}).textContent || '';
@@ -1121,24 +1125,28 @@ def main():
                          c55: Array.from(c55).map(a => a.getAttribute('href')),
                          c56: Array.from(c56).map(a => a.getAttribute('href')),
                          c43: Array.from(c43).map(a => a.getAttribute('href')),
+                         c20: Array.from(c20).map(a => a.getAttribute('href')),
                          p55, p56, p43,
                          count: document.getElementById('count').textContent.trim(),
                          cards: document.querySelectorAll('#grid .card').length };
             }""")
-            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "19 Free Calculators" in k["title"],
-                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 19 Free Calculators", k["title"])
-            log("58 products" in k["desc"] and "19 free" in k["desc"],
-                "kits.html: meta description 58 products \u00b7 19 free calculators", k["desc"][:110])
-            want_stats = ["55 digital kits", "3 chrome extensions", "58 total products", "19 free calculators"]
+            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "21 Free Calculators" in k["title"],
+                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 21 Free Calculators", k["title"])
+            log("58 products" in k["desc"] and "21 free" in k["desc"],
+                "kits.html: meta description 58 products \u00b7 21 free calculators", k["desc"][:110])
+            want_stats = ["55 digital kits", "3 chrome extensions", "58 total products", "21 free calculators"]
             log(all(any(w in st.lower() for st in k["stats"]) for w in want_stats),
                 "kits.html: 히어로 stats 55 kits \u00b7 3 extensions \u00b7 58 products \u00b7 19 calculators", str(k["stats"]))
-            log(len(k["freeHrefs"]) == 19 and any(NEW18 in h for h in k["freeHrefs"]) and any(NEW19 in h for h in k["freeHrefs"]),
-                "kits.html: 무료 계산기 카드 19개 (18\u00b719\ud638 \ud3ec\ud568)", str(len(k["freeHrefs"])))
-            log("Nineteen working calculators" in k["ft"] and "Seventeen working" not in k["ft"],
-                "kits.html: Nineteen working calculators 문구", "")
-            log(len(k["c43"]) == 2 and k["c43"][0] == "./import-tariff-landed-cost-calculator.html"
-                and k["c43"][1] == "./" + NEW18 and k["p43"].strip() == "$12.90",
-                "kits.html: kit-43 카드 calc-link 2개 (\uc218\uc785 \uacc4\uc0b0\uae30 + 18\ud638) \u00b7 $12.90", str(k["c43"]))
+            log(len(k["freeHrefs"]) == 21 and any(NEW18 in h for h in k["freeHrefs"]) and any(NEW19 in h for h in k["freeHrefs"]) and any(NEW20 in h for h in k["freeHrefs"]) and any(NEW21 in h for h in k["freeHrefs"]),
+                "kits.html: 무료 계산기 카드 21개 (18\u00b721\ud638 \ud3ec\ud568)", str(len(k["freeHrefs"])))
+            log("Twenty-one working calculators" in k["ft"] and "Nineteen working" not in k["ft"],
+                "kits.html: Twenty-one working calculators 문구", "")
+            log(len(k["c43"]) == 3 and k["c43"][0] == "./import-tariff-landed-cost-calculator.html"
+                and k["c43"][1] == "./" + NEW18 and k["c43"][2] == "./" + NEW21 and k["p43"].strip() == "$12.90",
+                "kits.html: kit-43 카드 calc-link 3개 (\uc218\uc785 \uacc4\uc0b0\uae30 + 18\ud638 + 21\ud638) \u00b7 $12.90", str(k["c43"]))
+            log(len(k["c20"]) == 2 and k["c20"][0] == "./1099-tax-calculator.html"
+                and k["c20"][1] == "./" + NEW20,
+                "kits.html: kit-20 카드 calc-link 2개 (1099 \uacc4\uc0b0\uae30 + 20\ud638)", str(k["c20"]))
             log(len(k["c55"]) == 3 and k["c55"][0] == "./debt-snowball-avalanche-fire-calculator.html"
                 and k["c55"][1] == "./mortgage-extra-payment-payoff-calculator.html"
                 and k["c55"][2] == "./" + NEW19 and k["p55"].strip() == "$11.90",
@@ -1164,16 +1172,16 @@ def main():
             page = ctx.new_page()
             page.goto(base + "sitemap.xml", wait_until="domcontentloaded")
             body = page.inner_text("body")
-            log(NEW18 in body and NEW19 in body, "sitemap.xml: 18\u00b719\ud638 URL \ud3ec\ud568", "")
-            log(body.count("-calculator.html") == 19, "sitemap.xml: 계산기 19종 URL", str(body.count("-calculator.html")))
+            log(NEW18 in body and NEW19 in body and NEW20 in body and NEW21 in body, "sitemap.xml: 18\u00b721\ud638 URL \ud3ec\ud568", "")
+            log(body.count("-calculator.html") == 21, "sitemap.xml: 계산기 21종 URL", str(body.count("-calculator.html")))
             page.close()
 
             # index.html
             page = ctx.new_page()
             page.goto(base + "index.html", wait_until="domcontentloaded")
             idx_hrefs = page.evaluate("Array.from(document.querySelectorAll('a')).map(a => a.getAttribute('href') || '')")
-            log(any(NEW18 in h for h in idx_hrefs) and any(NEW19 in h for h in idx_hrefs),
-                "index.html: 18\u00b719\ud638 무료 계산기 한글 링크", "")
+            log(any(NEW18 in h for h in idx_hrefs) and any(NEW19 in h for h in idx_hrefs) and any(NEW20 in h for h in idx_hrefs) and any(NEW21 in h for h in idx_hrefs),
+                "index.html: 18\u00b721\ud638 무료 계산기 한글 링크", "")
             page.close()
 
             # footers of all 19 calculators
@@ -1182,8 +1190,8 @@ def main():
                 page.goto(base + name, wait_until="domcontentloaded")
                 hrefs = page.evaluate("Array.from(document.querySelectorAll('footer a')).map(a => a.getAttribute('href'))")
                 calc_links = [h for h in hrefs if h and h.endswith("-calculator.html")]
-                has_new = any(NEW18 in h for h in hrefs) and any(NEW19 in h for h in hrefs)
-                log(has_new and len(calc_links) >= 18, f"교차링크: {name} 푸터에 18\u00b719\ud638 \ud3ec\ud568 {len(calc_links)}\uc885", str(len(calc_links)))
+                has_new = any(NEW18 in h for h in hrefs) and any(NEW19 in h for h in hrefs) and any(NEW20 in h for h in hrefs) and any(NEW21 in h for h in hrefs)
+                log(has_new and len(calc_links) >= 20, f"교차링크: {name} 푸터에 18\u00b721\ud638 \ud3ec\ud568 {len(calc_links)}\uc885", str(len(calc_links)))
                 meta_txt = page.inner_text(".meta-row") if page.query_selector(".meta-row") else ""
                 log("ALL 55 KITS" in meta_txt.upper(), f"All 55 kits 표기: {name}", meta_txt.replace("\n", " ")[:80])
             page.close()

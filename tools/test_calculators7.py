@@ -55,6 +55,8 @@ CALCS = [
     ("llc-vs-scorp-tax-savings-calculator.html", "kit-56", 9, "etsy.com/listing/4644025326", "12.90", "10.32", "3,880", "14-page PDF playbook"),
     ("etsy-vs-shopify-profit-margin-calculator.html", "kit-43", 9, "etsy.com/listing/4643246721", "12.90", "10.32", "1,140", "14-page PDF playbook"),
     ("401k-roth-ira-fire-retirement-calculator.html", "kit-55", 9, "etsy.com/listing/4644030847", "11.90", "9.52", "5,631", "14-page PDF playbook"),
+    ("freelance-hourly-rate-retainer-calculator.html", "kit-20", 7, "etsy.com/listing/4642611136", "22.00", "17.60", "685", "18-page PDF playbook"),
+    ("ecommerce-roas-break-even-calculator.html", "kit-43", 9, "etsy.com/listing/4643246721", "12.90", "10.32", "1,140", "14-page PDF playbook"),
 ]
 
 KIT_SPECS = {
@@ -141,7 +143,7 @@ def norm(t):
     return " ".join((t or "").replace("\u00a0", " ").split())
 
 
-def expected_trust(tabs, formulas, pdf, v2=False):
+def expected_trust(tabs, formulas, pdf, v2=False, extra=None):
     pills = [
         "Instant download",
         "0 formula errors verified \u00b7 " + formulas + " live formulas",
@@ -149,6 +151,8 @@ def expected_trust(tabs, formulas, pdf, v2=False):
     ]
     if v2:
         pills.append("New What-If Scenario Studio tab")
+    if extra:
+        pills.append(extra)
     return pills
 
 
@@ -165,7 +169,8 @@ def main():
                 exp_label = SALE_LABEL
                 exp_rc_label = SALE_LABEL + " \u2192"
                 exp_price = f"Etsy 20% Off Launch Sale (Dec 20\u201327): ${base_price} \u2192 ${sale_price}"
-                exp_trust = expected_trust(tabs, formulas, pdf, kit in V2_KITS)
+                extra_trust = "Reserve Dashboard + Quarterly 1040-ES safe harbor" if fname == "freelance-hourly-rate-retainer-calculator.html" else None
+                exp_trust = expected_trust(tabs, formulas, pdf, kit in V2_KITS, extra_trust)
 
                 page = ctx.new_page()
                 errors = []
@@ -222,7 +227,7 @@ def main():
                         f"{kit}: 세일 배지 Etsy 리스팅 링크", str(info["flagHref"]))
                     log(norm(info["salePrice"]) == exp_price and info["saleOnly"],
                         f"{kit}: 하단 카드 할인 후 실구매가 안내", norm(info["salePrice"]))
-                    log(info["trust"] == exp_trust and len(exp_trust) == (4 if kit in V2_KITS else 3),
+                    log(info["trust"] == exp_trust and len(exp_trust) == (4 if (kit in V2_KITS or extra_trust) else 3),
                         f"{kit}: 하단 카드 신뢰 배지 {len(exp_trust)}종" + (" (v2 What-If Studio 포함)" if kit in V2_KITS else ""), str(info["trust"]))
                     exp_txt = f"Export your numbers into the full {tabs}-tab Excel & Google Sheets OS"
                     log(norm(info["exp"]) == exp_txt, f"{kit}: Export 문구 ({tabs}-tab)", norm(info["exp"]))
@@ -369,11 +374,11 @@ def main():
                 };
             }""")
 
-            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "19 Free Calculators" in k["title"],
-                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 19 Free Calculators", k["title"])
-            log("58 products" in k["desc"] and "19 free" in k["desc"],
-                "kits.html: meta description 58 products · 19 free calculators", k["desc"][:110])
-            want_stats = ["55 digital kits", "3 Chrome extensions", "58 total products", "19 free calculators"]
+            log("55 Digital Kits" in k["title"] and "3 Chrome Extensions" in k["title"] and "21 Free Calculators" in k["title"],
+                "kits.html: title 55 Digital Kits + 3 Chrome Extensions + 21 Free Calculators", k["title"])
+            log("58 products" in k["desc"] and "21 free" in k["desc"],
+                "kits.html: meta description 58 products · 21 free calculators", k["desc"][:110])
+            want_stats = ["55 digital kits", "3 Chrome extensions", "58 total products", "21 free calculators"]
             log(all(any(w.lower() in st.lower() for st in k["stats"]) for w in want_stats),
                 "kits.html: 히어로 stats 55 kits · 3 extensions · 58 products · 12 calculators", str(k["stats"]))
             bt = norm(k["barText"])
@@ -441,7 +446,7 @@ def main():
             stale = [s for s in ("Shop-Wide", "53 Digital Kits", "52 live listings", "30 live listings", "55 live listings", "$12\u2013$29", "$12&ndash;$29", "5,575 live formulas", "3,824 live formulas", "2,840 live formulas", "2,566 live formulas", "2,948 live formulas", "1,205 live formulas", "1,084 live formulas") if s in body_txt]
             log(len(stale) == 0, "kits.html: 구버전 문구(Shop-Wide · 52 live listings 등) 잔존 0", str(stale))
 
-            log(k["freeTools"] == 19, "kits.html: 무료 계산기 카드 19개 유지", str(k["freeTools"]))
+            log(k["freeTools"] == 21, "kits.html: 무료 계산기 카드 21개 유지", str(k["freeTools"]))
             bad = page.evaluate("Array.from(document.images).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)")
             log(len(bad) == 0, "kits.html: 이미지 로드 실패 0", str(bad))
             log(len(kerr) == 0, "kits.html: 데스크톱 콘솔 에러 0", str(kerr[:2]))
