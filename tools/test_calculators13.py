@@ -233,7 +233,7 @@ def check_meta(page, label, faq_n):
 
 def check_utm_and_links(page, label, campaign):
     info = page.evaluate("""() => Array.from(document.querySelectorAll('a[href^="http"]'))
-        .filter(a => /payhip\\.com|etsy\\.com|ko-fi\\.com|gumroad\\.com/.test(a.href))
+        .filter(a => /payhip\\.com|etsy\\.com|ko-fi\\.com|gumroad\\.com|whop\\.com|itch\\.io|teacherspayteachers\\.com|buymeacoffee\\.com/.test(a.href))
         .map(a => a.href)""")
     bad, campaigns = [], set()
     for u in info:
@@ -242,8 +242,8 @@ def check_utm_and_links(page, label, campaign):
             bad.append(u)
         else:
             campaigns.add((q["utm_source"][0], q["utm_campaign"][0], q["utm_term"][0]))
-    log(len(info) == 9 and not bad and all(c[0] == "korakit_calc" and c[1] == campaign and c[2] == label[:-5] for c in campaigns),
-        f"{label}: 외부 마켓 CTA {len(info)}개 전부 UTM 5종 · campaign={campaign}", str(sorted(campaigns)))
+    log(len(info) >= 26 and not bad and all(c[0] == "korakit_calc" and c[1] == campaign and c[2] == label[:-5] for c in campaigns),
+        f"{label}: 외부 마켓 CTA {len(info)}개(핵심 4 + 오픈 3 포함) 전부 UTM 5종 · campaign={campaign}", str(sorted(campaigns)))
     foot = page.evaluate("Array.from(document.querySelectorAll('footer a[href$=\".html\"]')).map(a => a.getAttribute('href'))")
     need = {"./w2-tips-overtime-deduction-calculator.html", "./education-freedom-tax-credit-calculator.html", "./privacy.html"}
     log(need.issubset(set(foot)) and len(foot) == 24, f"{label}: 푸터 계산기 교차링크 {len(foot)}개 (kits + 23 tools)")
@@ -397,17 +397,16 @@ def main():
 
         page.screenshot(path=os.path.join(SHOTS, "calc_education_freedom_credit_desktop.png"), full_page=False)
 
-        # ============================================== kit CTA swap (live=true)
-        for label, kit in ((P1, "62"), (P2, "63")):
+        # ============================================== kit CTA live URLs
+        for label, kit, expect in ((P1, "62", "https://payhip.com/b/W1ywp"), (P2, "63", "https://payhip.com/b/kSX2i")):
             page2 = ctx.new_page()
-            html = open(os.path.join(ROOT, label), encoding="utf-8").read() \
-                .replace("live: false", "live: true") \
-                .replace('payhip: "",   /* e.g. "https://payhip.com/b/XXXXX" */', 'payhip: "https://payhip.com/b/TESTPAY",')
-            page2.set_content(html, wait_until="domcontentloaded")
+            page2.set_content(open(os.path.join(ROOT, label), encoding="utf-8").read(), wait_until="domcontentloaded")
             page2.wait_for_timeout(200)
             href = page2.evaluate(f"document.querySelector('a.rc-btn[data-kit=\"{kit}\"]').getAttribute('href')")
-            ok = href.startswith("https://payhip.com/b/TESTPAY?utm_source=korakit_calc") and "utm_content=result_cta" in href
-            log(ok, f"{label}: KIT CTA 상수 스왑(live=true) 시 목록 URL + UTM 유지", href[:120])
+            cfg = page2.evaluate("window.KORAKIT_KIT_CTA")
+            ok = (href.startswith(expect + "?utm_source=korakit_calc") and "utm_content=result_cta" in href
+                  and cfg.get("live") is True and cfg.get("payhip") == expect)
+            log(ok, f"{label}: KIT CTA 라이브 목록 URL + UTM 유지", href[:120])
             page2.close()
 
         # ============================================== sale auto-retire
@@ -438,9 +437,9 @@ def main():
             and any("23 free calculators" in s for s in stat),
             "kits.html: 무료 계산기 카드 23개 · title 23 Free Calculators · Twenty-three · stat 23", f"cards={cards}")
         ext = pg.evaluate("""() => Array.from(document.querySelectorAll('a[href^="http"]'))
-            .filter(a => /payhip\\.com|etsy\\.com|ko-fi\\.com|gumroad\\.com/.test(a.href)).map(a => a.href)""")
+            .filter(a => /payhip\\.com|etsy\\.com|ko-fi\\.com|gumroad\\.com|whop\\.com|itch\\.io|teacherspayteachers\\.com|buymeacoffee\\.com/.test(a.href)).map(a => a.href)""")
         bad = [u for u in ext if not all(k in parse_qs(urlsplit(u).query) for k in ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"))]
-        log(len(ext) == 77 and not bad, f"kits.html: 외부 마켓 CTA {len(ext)}개 UTM 5종 유지 · 누락 {len(bad)}")
+        log(len(ext) >= 100 and not bad, f"kits.html: 외부 마켓 CTA {len(ext)}개 UTM 5종 유지 · 누락 {len(bad)}")
         pg.close()
 
         idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
