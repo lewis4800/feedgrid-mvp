@@ -1091,7 +1091,7 @@ def build_state_page(sd, base_css):
 <meta property="og:image" content="%s/assets/korakit-og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="%s LLC vs S-Corp Tax Calculator 2026 — free" />
-<meta name="twitter:description" content="%s 2026 state rate, S-Corp entity tax and minimum fee → sole prop SE tax and QBI vs S-Corp payroll tax on wages only: annual savings and break-even." />
+<meta name="twitter:description" content="%s" />
 <meta name="twitter:image" content="%s/assets/korakit-og.png" />
 
 <script type="application/ld+json">
@@ -1195,7 +1195,7 @@ def build_state_page(sd, base_css):
 """ % (
         esc(title), esc(desc), esc(keywords), canon,
         esc(title), esc(desc), canon, SITE,
-        esc(name), esc(desc[:160]), SITE,
+        esc(name), esc(desc), SITE,
         json.dumps(app_ld, ensure_ascii=False), json.dumps(faq_ld, ensure_ascii=False), json.dumps(crumb_ld, ensure_ascii=False),
         base_css, EXTRA_CSS,
         abbr, esc(name), rate_disp, ent_eyebrow, h1, lede, facts,
