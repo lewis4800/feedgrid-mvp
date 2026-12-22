@@ -594,8 +594,8 @@ def check_base_and_kits(page, base):
         and "Browse All 50 State Home Renovation Cost Calculators" in k["hub"][0][1]
         and k["oldHub"] == ["./states/index.html"] and k["mortgageHub"] == ["./states-mortgage/index.html"]
         and k["airbnbHub"] == ["./states-airbnb/index.html"]
-        and k["freeA"] == 23 and k["cards"] == 60,
-        "kits.html: states-renovation/index.html 링크 · #free-tools 23 · 카드 60 유지 · 콘솔 에러 0", json.dumps(k)[:300])
+        and k["freeA"] == 23 and k["cards"] == 66,
+        "kits.html: states-renovation/index.html 링크 · #free-tools 23 · 카드 66 유지 · 콘솔 에러 0", json.dumps(k)[:300])
 
 
 def check_existing_calculators(page, base):

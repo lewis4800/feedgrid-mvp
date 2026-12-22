@@ -498,8 +498,8 @@ def check_base_and_kits(page, base):
     })""")
     log(len(errors) == 0 and len(k["hub"]) == 1 and k["hub"][0][0] == "./states/index.html"
         and "Browse All 50 US State Calculators" in k["hub"][0][1]
-        and k["freeA"] == 23 and k["cards"] == 60,
-        "kits.html: states/index.html 링크 · #free-tools 23 · 카드 60 유지 · 콘솔 에러 0", json.dumps(k))
+        and k["freeA"] == 23 and k["cards"] == 66,
+        "kits.html: states/index.html 링크 · #free-tools 23 · 카드 66 유지 · 콘솔 에러 0", json.dumps(k))
 
 
 def check_existing_calculators(page, base):
