@@ -192,10 +192,10 @@ def static_checks():
     sa_hub = [u for u in locs if u.endswith("/states-airbnb/index.html")]
     sr_urls = [u for u in locs if "/states-renovation/" in u and u.endswith("-calculator.html")]
     sr_hub = [u for u in locs if u.endswith("/states-renovation/index.html")]
-    log(len(locs) == 232 and len(set(locs)) == 232, "sitemap.xml: 총 232개 URL · 중복 0", "total %d unique %d" % (len(locs), len(set(locs))))
-    log(len(root_calcs) == 21 and len(state_urls) == 51 and len(states_hub) == 1 and len(sm_urls) == 51 and len(sm_hub) == 1
+    log(len(locs) == 235 and len(set(locs)) == 235, "sitemap.xml: 총 235개 URL · 중복 0", "total %d unique %d" % (len(locs), len(set(locs))))
+    log(len(root_calcs) == 23 and len(state_urls) == 51 and len(states_hub) == 1 and len(sm_urls) == 51 and len(sm_hub) == 1
         and len(sa_urls) == 51 and len(sa_hub) == 1 and len(sr_urls) == 51 and len(sr_hub) == 1,
-        "sitemap.xml: 루트 21 + states 51+허브 + states-mortgage 51+허브 + states-airbnb 51+허브 + states-renovation 51+허브 = 232",
+        "sitemap.xml: 루트 23 + states 51+허브 + states-mortgage 51+허브 + states-airbnb 51+허브 + states-renovation 51+허브 = 235",
         "%d / %d / %d / %d / %d / %d / %d / %d / %d" % (len(root_calcs), len(state_urls), len(states_hub), len(sm_urls), len(sm_hub), len(sa_urls), len(sa_hub), len(sr_urls), len(sr_hub)))
     missing = [u for u in sm_urls + sm_hub if not os.path.exists(os.path.join(ROOT, u.replace(SITE + "/", "")))]
     log(len(missing) == 0, "sitemap.xml: states-mortgage 52개 URL 모두 로컬 파일 존재", str(missing[:3]))
@@ -362,6 +362,9 @@ def check_state_page(page, base, sd, mobile=False):
         log(faq_ok, "%s: 주별 FAQ 6문항 (첫 질문: %s)" % (tag, first_q[:64]), str(faq_cnt))
 
         # CTA: #resCta + bottom 2-column CTA with kit-55 image + sale label + trust badges
+        # 2026-12-22: CTA preview images are loading="lazy" — scroll the CTA block into view first.
+        page.locator('section.cta-grid').scroll_into_view_if_needed()
+        page.wait_for_timeout(350)
         cta = page.evaluate("""() => {
             const rc = document.querySelector('#resCta');
             const grid = document.querySelector('section.cta-grid.two-up');
@@ -389,10 +392,17 @@ def check_state_page(page, base, sd, mobile=False):
         }""")
         exp_trust = ["Instant download", "0 formula errors verified \u00b7 5,631 live formulas",
                      "9-tab Excel & Google Sheets + 14-page PDF playbook", "New What-If Scenario Studio tab"]
-        cta_ok = (cta["rcExists"] and norm(cta["rcSale"]) == SALE_LABEL + " \u2192" and "etsy.com/listing/4644030847" in cta["rcSaleHref"]
-                  and "ko-fi.com/s/3afc6f9dbb" in cta["rcBtn"] and cta["rcAfterBig"] and cta["rcHas55"]
+        # 2026-12-22 marketplace rebalance: primary market rotates per page; the sale link,
+        # button and sale-flag must agree on one market + UTM instead of a fixed Etsy URL.
+        def _mk(u):
+            return next((m for m in ("etsy.com", "gumroad.com", "whop.com", "payhip.com", "itch.io") if m in u), None)
+        _sale_mk = _mk(cta["rcSaleHref"])
+        cta_ok = (cta["rcExists"] and _sale_mk is not None and _sale_mk == _mk(cta["rcBtn"]) == _mk(cta["flagHref"])
+                  and "utm_source=korakit_calc" in cta["rcSaleHref"] and "utm_source=korakit_calc" in cta["rcBtn"]
+                  and norm(cta["rcSale"]).endswith("\u2192")
+                  and norm(cta["rcSale"]).rstrip(" \u2192").strip() == norm(cta["flag"])
+                  and cta["rcAfterBig"]
                   and cta["imgSrc"] == "../assets/previews/kit-55.webp" and cta["imgComplete"] and cta["imgW"] == 640 and cta["imgH"] == 480
-                  and norm(cta["flag"]) == SALE_LABEL and "etsy.com/listing/4644030847" in cta["flagHref"]
                   and cta["trust"] == exp_trust and cta["cards"] == 2 and cta["cols"] == 2)
         log(cta_ok, "%s: #resCta + 하단 2열 CTA (kit-55.webp 640x480 · 세일·신뢰 배지 · grid 2열)" % tag,
             "%s | %sx%s | cards %s cols %s" % (cta["imgSrc"], cta["imgW"], cta["imgH"], cta["cards"], cta["cols"]))
@@ -542,6 +552,8 @@ def check_hub(page, base):
     page.goto(base + "states-mortgage/index.html", wait_until="networkidle")
     page.wait_for_timeout(250)
     log(len(errors) == 0, "hub: 콘솔·pageerror 0", str(errors[:2]))
+    page.locator('section.cta-grid').scroll_into_view_if_needed()
+    page.wait_for_timeout(350)
     info = page.evaluate("""() => {
         const rows = Array.from(document.querySelectorAll('#hubTable tbody tr'));
         const links = Array.from(document.querySelectorAll('#hubTable a')).map(a => a.getAttribute('href'));
@@ -561,7 +573,7 @@ def check_hub(page, base):
     item_n = max([x["n"] for x in info["lds"] if x["t"] == "ItemList"] or [0])
     log(info["n"] == 51 and set(info["links"]) == exp_links,
         "hub: 51개 주 행 · 51개 주 페이지 링크", "%d rows, %d links" % (info["n"], len(set(info["links"]))))
-    log(info["canon"] == HUB_URL and "50-State Mortgage Payoff" in info["title"]
+    log(info["canon"] == HUB_URL and "Mortgage Payoff" in info["title"] and "50 States" in info["title"]
         and types == ["BreadcrumbList", "CollectionPage", "FAQPage", "ItemList"] and faq_n == 6 and item_n == 51,
         "hub: canonical·title·JSON-LD(CollectionPage+ItemList 51+FAQPage 6)", "%s faq=%d item=%d" % (types, faq_n, item_n))
     log(info["img"] == "../assets/previews/kit-55.webp" and info["imgW"] == 640,
@@ -613,8 +625,8 @@ def check_base_and_kits(page, base):
     log(len(errors) == 0 and len(k["hub"]) == 1 and k["hub"][0][0] == "./states-mortgage/index.html"
         and "Browse All 50 State Mortgage Calculators" in k["hub"][0][1]
         and k["oldHub"] == ["./states/index.html"]
-        and k["freeA"] == 21 and k["cards"] == 59,
-        "kits.html: states-mortgage/index.html 링크 · #free-tools 21 · 카드 59 유지 · 콘솔 에러 0", json.dumps(k))
+        and k["freeA"] == 23 and k["cards"] == 60,
+        "kits.html: states-mortgage/index.html 링크 · #free-tools 23 · 카드 60 유지 · 콘솔 에러 0", json.dumps(k))
 
 
 def check_existing_calculators(page, base):

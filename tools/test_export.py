@@ -8,7 +8,17 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE", "http://127.0.0.1:8099/")
+# The FeedGrid app moved from the repo root to feedgrid.html (2026-12-22); the root now serves the KoraKit Lab hub.
+if not BASE.endswith(".html"):
+    BASE = BASE.rstrip("/") + "/feedgrid.html"
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+for _p in ("/workspace/work/.pwlibs/root/usr/lib/x86_64-linux-gnu",
+           "/workspace/.local-libs/root/usr/lib/x86_64-linux-gnu"):
+    if os.path.isdir(_p):
+        _cur = os.environ.get("LD_LIBRARY_PATH", "")
+        if _p not in _cur.split(":"):
+            os.environ["LD_LIBRARY_PATH"] = _p + ((":" + _cur) if _cur else "")
 
 
 def run(pg, fmt, ratio):

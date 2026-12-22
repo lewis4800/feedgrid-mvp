@@ -26,6 +26,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 os.chdir(ROOT)
 
+# Playwright's chromium needs these bundled libs (same block as the state pSEO tests).
+for _p in ("/workspace/work/.pwlibs/root/usr/lib/x86_64-linux-gnu",
+           "/workspace/.local-libs/root/usr/lib/x86_64-linux-gnu"):
+    if os.path.isdir(_p):
+        _cur = os.environ.get("LD_LIBRARY_PATH", "")
+        if _p not in _cur.split(":"):
+            os.environ["LD_LIBRARY_PATH"] = _p + ((":" + _cur) if _cur else "")
+
 MARKET_RE = re.compile(r'(payhip\.com|etsy\.com|ko-fi\.com|gumroad\.com|whop\.com|itch\.io|'
                        r'teacherspayteachers\.com|buymeacoffee\.com)')
 ANCHOR_RE = re.compile(r'<a\b[^>]*\bhref="(https?://[^"]+)"')

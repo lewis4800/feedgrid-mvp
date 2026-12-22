@@ -73,3 +73,4 @@ tools/                     데모 팩·OG 생성기, 브라우저 테스트, 캡
 
 - 2026-12-08 최초 제작·배포 (니치 웹앱 1호) — GitHub Pages 공개 배포, 14/14 브라우저 테스트 통과
 - 2026-12-08 셀 `draggable` 누락 수정(끌어서 순서 변경), 컷별 노출·색온도 자동 정렬 추가, 모바일 프리셋 3열
+- 2026-12-22 SEO 전수 재점검: 타이틀 235개를 60자 이내로 재작성(`tools/optimize_titles.py`), 메타 설명 130개 문장형 교체(`tools/fix_descriptions.py`), CTA 미리보기 이미지 231개 `loading="lazy"`(`tools/optimize_img_lazy.py`), 주 허브 3개 h1→h2 계층 수정, 딥 감사 도구 `tools/seo_deep_audit.py` + reports/ 추가

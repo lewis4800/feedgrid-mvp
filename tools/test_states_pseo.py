@@ -164,8 +164,8 @@ def static_checks():
     root_calcs = [u for u in locs if u.endswith("-calculator.html") and "/states/" not in u and "/states-mortgage/" not in u and "/states-airbnb/" not in u and "/states-renovation/" not in u]
     state_urls = [u for u in locs if "/states/" in u and u.endswith("-calculator.html")]
     hub_urls = [u for u in locs if u.endswith("/states/index.html")]
-    log(len(root_calcs) == 21 and len(state_urls) == 51 and len(hub_urls) == 1 and len(locs) >= 73,
-        "sitemap.xml: 루트 21 + 주별 51 + 허브 1 = 73+ URL", "%d / %d / %d / total %d" % (len(root_calcs), len(state_urls), len(hub_urls), len(locs)))
+    log(len(root_calcs) == 23 and len(state_urls) == 51 and len(hub_urls) == 1 and len(locs) >= 235,
+        "sitemap.xml: 루트 23 + 주별 51 + 허브 1 = 235 URL", "%d / %d / %d / total %d" % (len(root_calcs), len(state_urls), len(hub_urls), len(locs)))
     missing_urls = [u for u in state_urls + hub_urls if not os.path.exists(os.path.join(ROOT, u.replace(SITE + "/", "")))]
     log(len(missing_urls) == 0, "sitemap.xml: 52개 신규 URL 모두 로컬 파일 존재", str(missing_urls[:3]))
 
@@ -283,6 +283,9 @@ def check_state_page(page, base, sd, mobile=False):
         log(faq_ok, "%s: 주별 FAQ 7문항 (첫 질문: %s)" % (tag, first_q[:60]), str(faq_cnt))
 
         # CTA: #resCta + bottom cta-main with kit-56 image + sale label + trust badges
+        # 2026-12-22: CTA preview images are loading="lazy" — scroll the CTA block into view first.
+        page.locator('section.cta-grid').scroll_into_view_if_needed()
+        page.wait_for_timeout(350)
         cta = page.evaluate("""() => {
             const rc = document.querySelector('#resCta');
             const card = document.querySelector('section.cta-grid .cta.cta-main');
@@ -308,10 +311,17 @@ def check_state_page(page, base, sd, mobile=False):
         }""")
         exp_trust = ["Instant download", "0 formula errors verified \u00b7 3,880 live formulas",
                      "9-tab Excel & Google Sheets + 14-page PDF playbook", "New What-If Scenario Studio tab"]
-        cta_ok = (cta["rcExists"] and norm(cta["rcSale"]) == SALE_LABEL + " \u2192" and "etsy.com/listing/4644025326" in cta["rcSaleHref"]
-                  and "ko-fi.com/s/2f98a63a18" in cta["rcBtn"] and cta["rcAfterBig"]
+        # 2026-12-22 marketplace rebalance: primary market rotates per page (Etsy/Gumroad/Whop/Payhip/itch);
+        # assert the sale link, button and sale-flag agree on one market + UTM instead of a fixed Etsy URL.
+        def _mk(u):
+            return next((m for m in ("etsy.com", "gumroad.com", "whop.com", "payhip.com", "itch.io") if m in u), None)
+        _sale_mk = _mk(cta["rcSaleHref"])
+        cta_ok = (cta["rcExists"] and _sale_mk is not None and _sale_mk == _mk(cta["rcBtn"]) == _mk(cta["flagHref"])
+                  and "utm_source=korakit_calc" in cta["rcSaleHref"] and "utm_source=korakit_calc" in cta["rcBtn"]
+                  and norm(cta["rcSale"]).endswith("\u2192")
+                  and norm(cta["rcSale"]).rstrip(" \u2192").strip() == norm(cta["flag"])
+                  and cta["rcAfterBig"]
                   and cta["imgSrc"] == "../assets/previews/kit-56.webp" and cta["imgComplete"] and cta["imgW"] == 640 and cta["imgH"] == 480
-                  and norm(cta["flag"]) == SALE_LABEL and "etsy.com/listing/4644025326" in cta["flagHref"]
                   and cta["trust"] == exp_trust and cta["side"])
         log(cta_ok, "%s: #resCta + 하단 2열 .cta-main (../assets/previews/kit-56.webp 640x480) + 세일·신뢰 배지" % tag,
             "%s | %s | %s" % (cta["imgSrc"], cta["imgW"], (cta["trust"] or [""])[0]))
@@ -417,6 +427,8 @@ def check_hub(page, base):
     page.goto(base + "states/index.html", wait_until="networkidle")
     page.wait_for_timeout(250)
     log(len(errors) == 0, "hub: 콘솔·pageerror 0", str(errors[:2]))
+    page.locator('section.cta-grid').scroll_into_view_if_needed()
+    page.wait_for_timeout(350)
     info = page.evaluate("""() => {
         const rows = Array.from(document.querySelectorAll('#hubTable tbody tr'));
         const links = Array.from(document.querySelectorAll('#hubTable a')).map(a => a.getAttribute('href'));
@@ -436,7 +448,7 @@ def check_hub(page, base):
     item_n = max([x["n"] for x in info["lds"] if x["t"] == "ItemList"] or [0])
     log(info["n"] == 51 and set(info["links"]) == exp_links,
         "hub: 51개 주 행 · 51개 주 페이지 링크", "%d rows, %d links" % (info["n"], len(set(info["links"]))))
-    log(info["canon"] == SITE + "/states/index.html" and "50-State LLC vs S-Corp" in info["title"]
+    log(info["canon"] == SITE + "/states/index.html" and "LLC vs S-Corp" in info["title"] and "All 50 States" in info["title"]
         and types == ["BreadcrumbList", "CollectionPage", "FAQPage", "ItemList"] and faq_n >= 5 and item_n == 51,
         "hub: canonical·title·JSON-LD(CollectionPage+ItemList 51+FAQPage)", "%s faq=%d item=%d" % (types, faq_n, item_n))
     log(info["img"] == "../assets/previews/kit-56.webp" and info["imgW"] == 640,
@@ -486,8 +498,8 @@ def check_base_and_kits(page, base):
     })""")
     log(len(errors) == 0 and len(k["hub"]) == 1 and k["hub"][0][0] == "./states/index.html"
         and "Browse All 50 US State Calculators" in k["hub"][0][1]
-        and k["freeA"] == 21 and k["cards"] == 59,
-        "kits.html: states/index.html 링크 · #free-tools 21 · 카드 59 유지 · 콘솔 에러 0", json.dumps(k))
+        and k["freeA"] == 23 and k["cards"] == 60,
+        "kits.html: states/index.html 링크 · #free-tools 23 · 카드 60 유지 · 콘솔 에러 0", json.dumps(k))
 
 
 def check_existing_calculators(page, base):

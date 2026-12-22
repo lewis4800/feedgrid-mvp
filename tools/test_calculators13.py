@@ -423,8 +423,8 @@ def main():
         # ============================================== site-wide files
         sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
         locs = re.findall(r"<loc>(.*?)</loc>", sm)
-        log(len(locs) == 234 and any(P1 in u for u in locs) and any(P2 in u for u in locs),
-            "sitemap.xml: 234 URL · 새 계산기 2종 포함", str(len(locs)))
+        log(len(locs) == 235 and any(P1 in u for u in locs) and any(P2 in u for u in locs),
+            "sitemap.xml: 235 URL · 새 계산기 2종 포함", str(len(locs)))
 
         pg = ctx.new_page()
         pg.goto(base + "kits.html", wait_until="domcontentloaded")
@@ -433,9 +433,10 @@ def main():
         title = pg.title()
         para = pg.inner_text("#free-tools p:first-of-type")
         stat = pg.evaluate("Array.from(document.querySelectorAll('.stats .stat')).map(s => s.textContent.trim())")
-        log(cards == 23 and "23 Free Calculators" in title and "Twenty-three working calculators" in para
+        log(cards == 23 and "55 Digital Kits" in title and "3 Chrome Extensions" in title and "23 Tools" in title
+            and "Twenty-three working calculators" in para
             and any("23 free calculators" in s for s in stat),
-            "kits.html: 무료 계산기 카드 23개 · title 23 Free Calculators · Twenty-three · stat 23", f"cards={cards}")
+            "kits.html: 무료 계산기 카드 23개 · title 55 Digital Kits / 3 Chrome Extensions / 23 Tools · Twenty-three · stat 23", f"cards={cards}")
         ext = pg.evaluate("""() => Array.from(document.querySelectorAll('a[href^="http"]'))
             .filter(a => /payhip\\.com|etsy\\.com|ko-fi\\.com|gumroad\\.com|whop\\.com|itch\\.io|teacherspayteachers\\.com|buymeacoffee\\.com/.test(a.href)).map(a => a.href)""")
         bad = [u for u in ext if not all(k in parse_qs(urlsplit(u).query) for k in ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"))]

@@ -1,0 +1,66 @@
+{
+ "summary": {
+  "pages_total": 236,
+  "indexable_pages": 235,
+  "noindex_pages": 1,
+  "titles_gt60": 0,
+  "titles_lt30": 0,
+  "title_avg_len": 54.7,
+  "title_max_len": 0,
+  "desc_gt160": 0,
+  "desc_lt120": 0,
+  "desc_ellipsis": 0,
+  "og_missing": 0,
+  "twitter_missing": 0,
+  "og_url_ne_canonical": 0,
+  "jsonld_errors": 0,
+  "img_total": 231,
+  "img_lazy": 231,
+  "img_no_lazy_pages": 0,
+  "img_problems": 0,
+  "link_broken": 0,
+  "asset_broken": 0,
+  "anchor_problems": 0,
+  "heading_skip_pages": 0,
+  "h1_count_not_1": 0,
+  "lang_missing": 0,
+  "viewport_missing": 0,
+  "canonical_problems": 0,
+  "thin_content_pages": 1,
+  "not_in_sitemap": 0,
+  "sitemap_url_missing_file": 0,
+  "error_count": 0,
+  "warning_count": 1
+ },
+ "issues": {
+  "title_gt60": [],
+  "desc_gt160": [],
+  "desc_lt120": [],
+  "og_missing": [],
+  "twitter_missing": [],
+  "og_url_ne_canonical": [],
+  "link_broken": [],
+  "asset_broken": [],
+  "anchor_empty_text": [],
+  "anchor_blank_no_noopener": [],
+  "h1_count_not_1": [],
+  "lang_missing": [],
+  "viewport_missing": [],
+  "canonical_missing": [],
+  "canonical_mismatch": [],
+  "not_in_sitemap": [],
+  "sitemap_url_missing_file": []
+ },
+ "notes": {
+  "thin_content": [
+   [
+    "privacy.html",
+    202
+   ]
+  ],
+  "title_lt30": [],
+  "desc_ellipsis": [],
+  "img_no_lazy": [],
+  "heading_skip": []
+ }
+}

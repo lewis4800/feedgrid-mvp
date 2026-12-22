@@ -289,7 +289,8 @@ def main():
         out["warnings"].append(f"pages not in any sitemap: {not_in_sm[:20]} (total {len(not_in_sm)})")
 
     long_titles = [p for p in idx_pages if info[p]["title_len"] > 60]
-    out["warnings"].append(f"titles longer than 60 chars: {len(long_titles)}/{len(idx_pages)}")
+    if long_titles:
+        out["warnings"].append(f"titles longer than 60 chars: {len(long_titles)}/{len(idx_pages)}")
 
     out["summary"] = {
         "sitemap_files": {k: {"count": v.get("url_count"), "kind": v.get("kind"), "valid": v.get("valid")} for k, v in out["sitemaps"].items()},
