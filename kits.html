@@ -1721,7 +1721,7 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
     .brand i { width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: block; }
-    .site-nav { display: flex; gap: 18px; font-size: 14px; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
     .site-nav a { color: var(--muted); text-decoration: none; }
     .site-nav a:hover { color: var(--text); }
 
@@ -1822,7 +1822,7 @@
     }
     .store:hover { border-color: rgba(56, 189, 248, .45); }
     .store strong { color: var(--text); font-size: 16px; }
-    .store-url { color: var(--accent); font-size: 12.5px; }
+    .store-url { color: var(--accent); font-size: 12.5px; overflow-wrap: anywhere; word-break: break-word; }
     .store-meta { color: var(--muted); font-size: 12px; }
 
     .free-box {
@@ -1875,7 +1875,7 @@
     .card .calc-link { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .card .calc-link a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted rgba(56, 189, 248, .55); }
     .card .calc-link a:hover { border-bottom-style: solid; }
-    @media (max-width: 560px) { .sale-bar { font-size: 12.5px; padding: 9px 10px; } }
+    @media (max-width: 560px) { .sale-bar { font-size: 12.5px; padding: 9px 10px; } .store { min-width: 0; } .store-url { font-size: 11px; } }
 </style>
 </head>
 <body>
@@ -1887,6 +1887,8 @@
         <a href="https://payhip.com/b/bHxUR?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°55 Personal Finance OS $2.90</a> <small>(was $11.90)</small> &middot;
         <a href="https://payhip.com/b/R4OFL?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°56 Bookkeeping &amp; Tax OS $3.90</a> <small>(was $12.90)</small> &middot;
         <a href="https://payhip.com/b/kYi4s?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°59 Reseller Inventory OS $3.90</a> <small>(was $11.90)</small> &middot;
+        <a href="https://payhip.com/b/VXxJY?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°60 Cleaning Business OS $3.87</a> &middot;
+        <a href="https://payhip.com/b/HqjF4?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°61 Amazon KDP Royalty OS $2.97</a> &middot;
         <a href="https://payhip.com/b/W1ywp?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°62 W-2 Tips Tracker $2.97</a> &middot;
         <a href="https://payhip.com/b/kSX2i?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°63 Education Freedom $3.87</a> &middot;
         <a href="https://payhip.com/b/ziJZt?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=top_launch_bar&amp;utm_term=kits" target="_blank" rel="noopener">N°64 Sports Betting Tax $3.87</a> &middot;
@@ -2017,7 +2019,7 @@
           <p>Grab any HTML or PDF table and export clean CSV, Markdown or Excel-ready data in one click. Runs 100% locally.</p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Gumroad</span><span class="also">Chrome Web Store (published)</span><span class="also">Microsoft Edge Add-ons (in review)</span></div>
+          <div class="meta"><span class="market">Gumroad</span><span class="also"><a href="https://chromewebstore.google.com/detail/faokfploncapfdfmbdlchnfoefamjgip" target="_blank" rel="noopener">Chrome Web Store (live)</a></span><span class="also">Microsoft Edge Add-ons (in review)</span></div>
           <a class="btn btn-primary" href="https://poloist28.gumroad.com/l/tablesnap-pro?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener">Buy &mdash; $19</a>
         </div>
       </article>
@@ -2031,7 +2033,7 @@
           <p>Read live Etsy search results, spot low-competition listing gaps and export keyword opportunities in one click.</p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Gumroad</span><span class="also">Chrome Web Store (published)</span><span class="also"><a href="https://microsoftedge.microsoft.com/addons/detail/acnkopnhfegioaandccojklegceogakh" target="_blank" rel="noopener">Microsoft Edge Add-ons (live)</a></span></div>
+          <div class="meta"><span class="market">Gumroad</span><span class="also"><a href="https://chromewebstore.google.com/detail/oggbhdldoenlfnbpmmlhhfhfahoocpfj" target="_blank" rel="noopener">Chrome Web Store (live)</a></span><span class="also"><a href="https://microsoftedge.microsoft.com/addons/detail/acnkopnhfegioaandccojklegceogakh" target="_blank" rel="noopener">Microsoft Edge Add-ons (live)</a></span></div>
           <a class="btn btn-primary" href="https://poloist28.gumroad.com/l/etsy-gap-finder-pro?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener">Buy &mdash; $19</a>
         </div>
       </article>
@@ -2872,7 +2874,7 @@
         <h2>Where to buy</h2>
         <span>Same price, same files, five checkouts</span>
       </div>
-      <p class="section-note">Buy from whichever account you already use. Each store has its own card, PayPal and tax handling. The 70% Launch Sale runs through Dec 27: Payhip auto-applies 70% off on the 9 top kits (no code) and <b>FIRST10</b> works on the rest; code <b>FIRST10</b> on Gumroad; Etsy sale FIRST10SALE70.</p>
+      <p class="section-note">Buy from whichever account you already use. Each store has its own card, PayPal and tax handling. The 70% Launch Sale runs through Dec 27: Payhip auto-applies 70% off on kits 60&ndash;65 (no code) and <b>FIRST10</b> works on the rest; code <b>FIRST10</b> on Gumroad; Etsy sale FIRST10SALE70.</p>
       <div class="stores">
       <a class="store" href="https://korakitlab.etsy.com/?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=store_card&amp;utm_term=kits" target="_blank" rel="noopener">
         <strong>Etsy</strong>
@@ -2937,7 +2939,7 @@
         <span class="store-meta">Microsoft Edge Add-ons &middot; Live (v1.0.0) &middot; saves research threads as Markdown / JSON</span>
       </a>
       </div>
-      <p class="section-note">03 TableSnap Cleaner is in review on Microsoft Edge Add-ons; TableSnap Cleaner and Etsy Gap Finder are published on the Chrome Web Store (Chrome developer slot 2/2 full).</p>
+      <p class="section-note">03 TableSnap Cleaner is in review on Microsoft Edge Add-ons; TableSnap Cleaner and Etsy Gap Finder are live on the Chrome Web Store: <a href="https://chromewebstore.google.com/detail/faokfploncapfdfmbdlchnfoefamjgip" target="_blank" rel="noopener">TableSnap</a> &middot; <a href="https://chromewebstore.google.com/detail/oggbhdldoenlfnbpmmlhhfhfahoocpfj" target="_blank" rel="noopener">Etsy Gap Finder</a> (Chrome developer slot 2/2 full).</p>
       <p class="section-note">Free samples on the open marketplaces: <a href="https://korakitlab.itch.io/free-business-calculators?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=open_market_card&amp;utm_term=kits" target="_blank" rel="noopener">itch.io free Business Calculators hub</a> &middot; <a href="https://www.teacherspayteachers.com/Product/Free-Quarterly-Estimated-Tax-Calculator-Spreadsheet-2026-18901113?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=open_market_card&amp;utm_term=kits" target="_blank" rel="noopener">TpT free 2026 Quarterly Tax Estimator</a> &middot; <a href="https://buymeacoffee.com/korakitlab/extras?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=open_market_card&amp;utm_term=kits" target="_blank" rel="noopener">Buy Me a Coffee shop</a></p>
       <p class="section-note" id="store-counts">Live listings by store as of 2026-12-22: Etsy 63 &middot; Payhip 67 &middot; Ko-fi 65 &middot; Gumroad 45 &middot; Whop 19 &middot; Polar 21 &middot; Teachers Pay Teachers 6 &middot; itch.io 9 &middot; Buy Me a Coffee 7 &middot; Amazon KDP 2 (in review). Products: kits 55&ndash;65 plus bundles, free starters and 3 Chrome extensions. The 70% Launch Sale (code FIRST10 on Payhip &amp; Gumroad, Etsy FIRST10SALE70) runs through Dec 27.</p>
     </section>
