@@ -49,15 +49,16 @@ python3 -m http.server 8099     # 저장소 루트에서
 ## 구조
 
 ```
-index.html                 마크업 + SEO/OG/JSON-LD
-assets/css/style.css       스타일(다크 스튜디오 + 인스타 목업)
+index.html                 KoraKit Lab 영어 무료 계산기 허브 (루트 "/", 2026-12-22부터)
+feedgrid.html              FeedGrid 앱 마크업 + SEO/OG/JSON-LD (구 index.html, 2026-12-22 이동)
+assets/css/style.css       FeedGrid 스타일(다크 스튜디오 + 인스타 목업)
 assets/js/app.js           톤 엔진·점수·그리드·ZIP
 assets/js/jszip.min.js     JSZip 3.10.1 (로컬 번들)
 assets/demo/{pack}/01..09.jpg   데모 팩 27장(절차 생성)
 assets/og.png              1200×630 공유 이미지
 assets/favicon.svg
-robots.txt · sitemap.xml
-tools/                     데모 팩·OG 생성기, 브라우저 테스트, 캡처
+robots.txt · sitemap.xml · sitemap-core.xml · sitemap-states.xml · sitemap-index.xml
+tools/                     데모 팩·OG 생성기, 브라우저 테스트, 캡처, build_sitemaps.py, seo_audit_full.py
 ```
 
 ## 톤 엔진 메모
