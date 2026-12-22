@@ -5,7 +5,7 @@
   "noindex_pages": 1,
   "titles_gt60": 0,
   "titles_lt30": 0,
-  "title_avg_len": 54.7,
+  "title_avg_len": 54.6,
   "title_max_len": 0,
   "desc_gt160": 0,
   "desc_lt120": 0,
@@ -14,8 +14,8 @@
   "twitter_missing": 0,
   "og_url_ne_canonical": 0,
   "jsonld_errors": 0,
-  "img_total": 231,
-  "img_lazy": 231,
+  "img_total": 237,
+  "img_lazy": 237,
   "img_no_lazy_pages": 0,
   "img_problems": 0,
   "link_broken": 0,
@@ -26,11 +26,11 @@
   "lang_missing": 0,
   "viewport_missing": 0,
   "canonical_problems": 0,
-  "thin_content_pages": 1,
+  "thin_content_pages": 0,
   "not_in_sitemap": 0,
   "sitemap_url_missing_file": 0,
   "error_count": 0,
-  "warning_count": 1
+  "warning_count": 0
  },
  "issues": {
   "title_gt60": [],
@@ -52,15 +52,10 @@
   "sitemap_url_missing_file": []
  },
  "notes": {
-  "thin_content": [
-   [
-    "privacy.html",
-    202
-   ]
-  ],
   "title_lt30": [],
   "desc_ellipsis": [],
   "img_no_lazy": [],
-  "heading_skip": []
+  "heading_skip": [],
+  "thin_content": []
  }
 }

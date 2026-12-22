@@ -52,7 +52,7 @@
   }
  },
  "robots": {
-  "raw": "User-agent: *\nAllow: /\n\n# KoraKit Lab product hub\nAllow: /kits.html\nAllow: /assets/\n\n# Sitemaps: full list + split index (sitemap-core.xml + sitemap-states.xml)\nSitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap.xml\nSitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap-index.xml",
+  "raw": "User-agent: *\nAllow: /\n\n# KoraKit Lab product hub\nAllow: /kits.html\nAllow: /assets/\nAllow: /llms.txt\n\n# AI search and assistant crawlers — explicitly allowed (GEO)\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\n# Sitemaps: full list + split index (sitemap-core.xml + sitemap-states.xml)\nSitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap.xml\nSitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap-index.xml",
   "disallow_lines": [],
   "sitemap_directives": [
    "https://lewis4800.github.io/feedgrid-mvp/sitemap.xml",
@@ -98,7 +98,7 @@
   "duplicate_descriptions": 0,
   "duplicate_h1": 0,
   "title_len_gt60": 0,
-  "title_len_avg": 54.7,
+  "title_len_avg": 54.6,
   "missing_desc": 0,
   "noindex_pages": [
    "404.html",
@@ -339,16 +339,16 @@
    "canonical": "https://lewis4800.github.io/feedgrid-mvp/",
    "h1_count": 1,
    "h1": "Free US tax & profit calculators — 23 tools, no signup.",
-   "jsonld": 4,
+   "jsonld": 5,
    "og_title": true,
    "in_sitemap": true,
-   "inbound": 2,
+   "inbound": 3,
    "depth": 0
   },
   "kits.html": {
-   "title": "KoraKit Lab — 55 Digital Kits, 3 Chrome Extensions, 23 Tools",
-   "title_len": 60,
-   "desc_len": 159,
+   "title": "KoraKit Lab — 62 Digital Kits, 3 Extensions, 23 Tools",
+   "title_len": 53,
+   "desc_len": 160,
    "robots": "index, follow, max-image-preview:large, max-snippet:-1",
    "canonical": "https://lewis4800.github.io/feedgrid-mvp/kits.html",
    "h1_count": 1,
@@ -3456,7 +3456,7 @@
   "home-renovation-roi-bid-calculator.html": 233,
   "homebuyer-cash-to-close-calculator.html": 233,
   "import-tariff-landed-cost-calculator.html": 233,
-  "index.html": 2,
+  "index.html": 3,
   "kits.html": 234,
   "llc-vs-scorp-tax-savings-calculator.html": 233,
   "mortgage-extra-payment-payoff-calculator.html": 233,

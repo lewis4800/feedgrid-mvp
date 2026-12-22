@@ -1,0 +1,87 @@
+# KoraKit Lab
+
+> KoraKit Lab publishes free, browser-only US tax and profit calculators plus practical Excel/Google Sheets kits (9-tab workbooks with 14-page PDF playbooks) for Etsy and e-commerce sellers, Airbnb hosts, freelancers, creators, clinics and households. Every calculator shows the 2026 IRS and platform-fee math; every paid kit is an instant digital download with a one-time price and no subscription.
+
+- Site: https://lewis4800.github.io/feedgrid-mvp/
+- Product hub: https://lewis4800.github.io/feedgrid-mvp/kits.html
+- Publisher: KoraKit Lab (An Man), contact polo4800@gmail.com
+- Price range: free calculators $0; paid kits regular $7.90–$29, 70% Launch Sale through Dec 27, 2026 (Payhip auto-applies 70% off on kits 60–65, code FIRST10 on Gumroad/Payhip, Etsy sale FIRST10SALE70) → sale prices $2.90–$4.47 on the newest kits.
+- Format: Excel 2016+ and Google Sheets (no macros), plus a 14-page PDF playbook; Chrome extensions run locally in the browser.
+- Delivery: instant download after checkout. No account, no subscription.
+
+## Free calculators (23, no signup, run in the browser, nothing sent to a server)
+
+- 1099 Quarterly Tax Safe-Harbor Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/1099-tax-calculator.html — 1040-ES safe harbor (90% of this year or 100%/110% of last year) and the four due dates.
+- Schedule C Quarterly Tax Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/small-business-quarterly-tax-calculator.html — self-employment tax 92.35% × 15.3%, federal income tax, QBI and quarterly set-aside.
+- LLC vs S-Corp Tax Savings Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/llc-vs-scorp-tax-savings-calculator.html — SE tax vs payroll tax, QBI, break-even salary.
+- W-2 Tips & Overtime Deduction Calculator 2026 (Schedule 1-A): https://lewis4800.github.io/feedgrid-mvp/w2-tips-overtime-deduction-calculator.html — §224 tips deduction (up to $25,000) and §225 overtime deduction with MAGI phase-out.
+- Education Freedom Tax Credit Calculator 2027 (IRC §25F): https://lewis4800.github.io/feedgrid-mvp/education-freedom-tax-credit-calculator.html — $1,700 credit, state-credit-first rule, liability limit and 5-year FIFO carryforward.
+- Etsy Fee Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/etsy-fee-calculator.html — $0.20 listing, 6.5% transaction, 3% + $0.25 processing, 15%/12% Offsite Ads, true profit.
+- Etsy vs Shopify Fee & Profit Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/etsy-vs-shopify-profit-margin-calculator.html
+- TikTok Shop Fee & Net Margin Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/tiktok-shop-margin-calculator.html
+- Ecommerce ROAS Break-Even & Max CPA Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/ecommerce-roas-break-even-calculator.html
+- Import Tariff & Landed Cost Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/import-tariff-landed-cost-calculator.html
+- Freelance Hourly Rate & Retainer Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/freelance-hourly-rate-retainer-calculator.html
+- SaaS Unit Economics & Runway Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/saas-unit-economics-runway-calculator.html
+- YouTube RPM & Creator Profit Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/youtube-rpm-creator-profit-calculator.html
+- Airbnb Co-Host Fee Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/airbnb-cohost-calculator.html
+- Airbnb STR Tax & Depreciation Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/airbnb-str-tax-depreciation-calculator.html
+- Mortgage Extra Payment & Payoff Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/mortgage-extra-payment-payoff-calculator.html
+- First-Time Homebuyer Cash-to-Close & PMI Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/homebuyer-cash-to-close-calculator.html
+- Home Renovation ROI & Contractor Bid Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/home-renovation-roi-bid-calculator.html
+- GC Job Cost & Retainage Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/gc-construction-job-cost-retainage-calculator.html
+- Debt Snowball vs Avalanche & FIRE Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/debt-snowball-avalanche-fire-calculator.html
+- 401(k), Roth IRA & FIRE Retirement Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/401k-roth-ira-fire-retirement-calculator.html
+- Restaurant Food Cost Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/restaurant-food-cost-calculator.html
+- Wedding Budget & Vendor Split Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/wedding-budget-vendor-calculator.html
+
+## 50-state calculator directories (all 50 states + DC, 208 pages)
+
+- LLC vs S-Corp state calculators: https://lewis4800.github.io/feedgrid-mvp/states/index.html
+- Mortgage state calculators: https://lewis4800.github.io/feedgrid-mvp/states-mortgage/index.html
+- Airbnb STR state calculators: https://lewis4800.github.io/feedgrid-mvp/states-airbnb/index.html
+- Home renovation state calculators: https://lewis4800.github.io/feedgrid-mvp/states-renovation/index.html
+
+## Paid digital kits (62 digital kits + 3 live Chrome extensions; checkout links on kits.html)
+
+Each kit is a 9-tab Excel/Google Sheets workbook (0 formula errors verified) plus a 14-page PDF playbook. Launch Sale through Dec 27, 2026 — newest kits 60–65 at 70% off:
+
+- N°60 Cleaning Business — Clients, Jobs, Quotes, Team & Profit OS (2026) — $12.90 → $3.87: https://payhip.com/b/VXxJY
+- N°61 Amazon KDP Royalty, Ads ACOS & Book Profit OS (2026) — $9.90 → $2.97: https://payhip.com/b/HqjF4
+- N°62 2026 W-2 Tips & Overtime Deduction Tracker (Schedule 1-A) — $9.90 → $2.97: https://payhip.com/b/W1ywp
+- N°63 Education Freedom Tax Credit 2027 Planner (IRC §25F) — $12.90 → $3.87: https://payhip.com/b/kSX2i
+- N°64 Sports Betting & Prediction Market Tax Tracker 2026 (90% Loss Cap) — $12.90 → $3.87: https://payhip.com/b/ziJZt
+- N°65 Adoption Tax Credit Command Center 2026 (Form 8839) — $14.90 → $4.47: https://payhip.com/b/rTmjQ
+- N°55 Personal Finance, Net Worth, Debt Snowball & FIRE OS — $11.90 → $2.90: https://payhip.com/b/bHxUR
+- N°56 Small Business Bookkeeping, Cash Flow & Quarterly Tax OS — $12.90 → $3.90: https://payhip.com/b/R4OFL
+- N°59 Reseller Inventory, Cross-Listing & Flip Profit OS — $11.90 → $3.90: https://payhip.com/b/kYi4s
+- Full catalog with prices, specs, free calculators and filters: https://lewis4800.github.io/feedgrid-mvp/kits.html
+
+Chrome extensions (live on Chrome Web Store / Microsoft Edge Add-ons, run locally): Etsy Gap Finder, TableSnap Pro ($19), NoteShelf Pro. ContractShield Pro is coming soon.
+
+## Official store URLs
+
+- Etsy: https://korakitlab.etsy.com
+- Gumroad: https://poloist28.gumroad.com
+- Payhip: https://payhip.com/KoraKitLab
+- Ko-fi: https://ko-fi.com/korakitlab/shop
+- Whop: https://whop.com/korakit-lab/
+- itch.io: https://korakitlab.itch.io/
+- Teachers Pay Teachers: https://www.teacherspayteachers.com/store/korakit-lab
+- Buy Me a Coffee: https://buymeacoffee.com/korakitlab
+
+## Frequently asked questions
+
+- What is KoraKit Lab? A one-person publisher (An Man) of free US tax and profit calculators and Excel spreadsheet kits for sellers, creators, hosts and households. Calculators are free and run in the browser without an account.
+- Are the spreadsheets Excel or Google Sheets? Both. Every workbook opens in Excel 2016+ and imports to Google Sheets without macros.
+- How are the files delivered? Instantly after checkout through the marketplace you buy from (Etsy, Gumroad, Payhip, Ko-fi, Whop, itch.io, Teachers Pay Teachers, Buy Me a Coffee). No shipping and no waiting.
+- Is there a subscription? No. Each kit is a one-time purchase; the free calculators stay free with no signup and no email.
+- What does the Launch Sale cost? 70% off top kits through Dec 27, 2026: $2.97–$4.47 for kits 60–65, $2.90–$3.90 for kits 55, 56 and 59. Payhip applies the discount automatically on kits 60–65 (no code); use code FIRST10 on Gumroad/Payhip for the other kits; Etsy sale code FIRST10SALE70.
+- Do the calculators send my data anywhere? No. Nothing you type leaves your browser, and the pages load no tracking scripts or external fonts.
+- What if a file does not open? Email polo4800@gmail.com with your order number within 30 days and we fix or replace the file free of charge.
+
+## Sitemaps
+
+- Sitemap index: https://lewis4800.github.io/feedgrid-mvp/sitemap-index.xml
+- Core pages: https://lewis4800.github.io/feedgrid-mvp/sitemap-core.xml
+- State pages: https://lewis4800.github.io/feedgrid-mvp/sitemap-states.xml
