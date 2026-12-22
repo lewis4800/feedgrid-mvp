@@ -5,4 +5,6 @@ Allow: /
 Allow: /kits.html
 Allow: /assets/
 
+# Sitemaps: full list + split index (sitemap-core.xml + sitemap-states.xml)
 Sitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap.xml
+Sitemap: https://lewis4800.github.io/feedgrid-mvp/sitemap-index.xml
