@@ -206,10 +206,14 @@ def sale_copy(kit_id):
     """Return (label, price_html, target_url) for the 70% launch-sale kits."""
     k = KITS[kit_id]
     if kit_id in ('62', '63'):
+        # Payhip auto sale LAUNCH70_WAVE2_DEC22 (70% off, no code) — FIRST10 is excluded
+        # from these 9 sale kits; the code only applies on Gumroad here.
         p = k['price']
-        label = 'Launch Sale: 70% Off &mdash; code FIRST10 (first 10 buyers, ends Dec 27)'
-        price = ('Payhip / Gumroad code FIRST10: <s>$%s</s> &rarr; <b>$%s</b> &middot; '
-                 'Etsy 70%% launch price <b>$%s</b>' % (money(p), money(p * 0.3), money(p * 0.3)))
+        label = 'Launch Sale: 70% Off &mdash; auto-applied at checkout, no code needed (ends Dec 27)'
+        price = ('Payhip auto 70%% off: <s>$%s</s> &rarr; <b>$%s</b> (no code) &middot; '
+                 'Gumroad code FIRST10 <b>$%s</b> &middot; '
+                 'Etsy 70%% launch price <b>$%s</b>'
+                 % (money(p), money(p * 0.3), money(p * 0.3), money(p * 0.3)))
         return label, price, k['payhip']
     if kit_id == '55':
         label = 'Launch Sale: 70% Off &mdash; first 10 buyers (ends Dec 27)'
@@ -217,8 +221,9 @@ def sale_copy(kit_id):
                  'Etsy 70% sale <b>$3.57</b>')
         return label, price, k['payhip']
     if kit_id == '56':
-        label = 'Launch Sale: 70% Off &mdash; code FIRST10 (first 10 buyers, ends Dec 27)'
-        price = ('Payhip / Gumroad code FIRST10: <s>$12.90</s> &rarr; <b>$3.87</b> &middot; '
+        label = 'Launch Sale: 70% Off &mdash; $3.90 Launch Special, no code needed (ends Dec 27)'
+        price = ('Payhip Launch Special: <s>$12.90</s> &rarr; <b>$3.90</b> (no code) &middot; '
+                 'Gumroad code FIRST10 <b>$3.87</b> &middot; '
                  'Etsy 70% launch price <b>$3.87</b>')
         return label, price, k['payhip']
     if k.get('payhip'):
@@ -243,7 +248,7 @@ def build_top_bar(campaign, term, prefix, kit_id):
         a(KITS['55']['payhip'], 'N°55 Personal Finance &amp; FIRE OS $2.90') + ' <span style="opacity:.75">(regular $11.90)</span>',
         a(KITS['56']['payhip'], 'N°56 Bookkeeping &amp; Tax OS $3.90') + ' <span style="opacity:.75">(regular $12.90)</span>',
         a(KITS['59']['payhip'], 'N°59 Reseller Inventory OS $3.90') + ' <span style="opacity:.75">(regular $11.90)</span>',
-        a(KITS['62']['payhip'], 'N°62 W-2 Tips &amp; Overtime $2.97 with code FIRST10'),
+        a(KITS['62']['payhip'], 'N°62 W-2 Tips &amp; Overtime $2.97 (auto 70% off, no code)'),
         a(featured_etsy, 'Etsy 70% sale'),
         a(gumroad_first10, 'Gumroad /FIRST10'),
         a(WHOP_STORE, 'Whop store &rarr;'),
@@ -263,7 +268,13 @@ def build_funnel_line(kit_id, campaign, term, prefix, content, css_class):
         return A(url, campaign, content, term, label)
     items = []
     if k.get('payhip'):
-        items.append(a(k['payhip'], 'Payhip (code FIRST10)'))
+        if k.get('payhip_special'):
+            payhip_label = 'Payhip &mdash; $%s Launch Special' % money(k['payhip_special'])
+        elif kit_id in ('62', '63'):
+            payhip_label = 'Payhip (auto 70% off)'
+        else:
+            payhip_label = 'Payhip (code FIRST10)'
+        items.append(a(k['payhip'], payhip_label))
     else:
         items.append(a(PAYHIP_STORE, 'Payhip store (code FIRST10)'))
     if k.get('gumroad'):
@@ -587,7 +598,7 @@ def process_index():
         '      ' + hh(KITS['55']['payhip'], 'home_cta', 'Payhip N°55 $2.90') + '\n'
         '      ' + hh(KITS['56']['payhip'], 'home_cta', 'N°56 $3.90') + '\n'
         '      ' + hh(KITS['59']['payhip'], 'home_cta', 'N°59 $3.90') + '\n'
-        '      ' + hh(KITS['62']['payhip'], 'home_cta', 'N°62 $2.97 (code FIRST10)') + '\n'
+        '      ' + hh(KITS['62']['payhip'], 'home_cta', 'N°62 $2.97 (auto 70% off)') + '\n'
         '      ' + hh(KITS['55']['etsy'], 'home_cta', 'Etsy 70% sale') + '\n'
         '      ' + hh(KITS['64']['gumroad'] + '/FIRST10', 'home_cta', 'Gumroad /FIRST10') + '\n'
         '      ' + hh(WHOP_STORE, 'home_cta', 'Whop store →') + '\n'
