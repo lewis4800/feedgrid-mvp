@@ -7,6 +7,8 @@ import os, sys, json, zipfile, io
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get("BASE", "http://127.0.0.1:8099/")
+# The FeedGrid app moved from the repo root to feedgrid.html (2026-12-22); the root now serves the KoraKit Lab hub.
+APP = os.environ.get("APP_URL", BASE.rstrip("/") + "/feedgrid.html")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "screenshots")
 os.makedirs(OUT, exist_ok=True)
 
@@ -27,7 +29,7 @@ def main():
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
 
-        page.goto(BASE, wait_until="networkidle")
+        page.goto(APP, wait_until="networkidle")
         page.wait_for_timeout(1200)
 
         # 1. 점수 산출
@@ -124,7 +126,7 @@ def main():
         mp = m.new_page()
         merr = []
         mp.on("pageerror", lambda e: merr.append(str(e)))
-        mp.goto(BASE, wait_until="networkidle")
+        mp.goto(APP, wait_until="networkidle")
         mp.wait_for_timeout(1500)
         sw = mp.evaluate("() => document.documentElement.scrollWidth")
         cw = mp.evaluate("() => document.documentElement.clientWidth")
