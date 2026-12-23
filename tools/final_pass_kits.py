@@ -41,14 +41,11 @@ for m in blocks:
         d['numberOfItems'] = len(d['itemListElement']) + 6
         pos = max(x['position'] for x in d['itemListElement'])
         for i, p in enumerate(new_products):
+            # 2026-12-23: list pages must not carry Product/Offer markup (GSC merchant listing
+            # 'image' + product snippet review/aggregateRating warnings). Use plain ListItem.
             d['itemListElement'].append({
                 "@type": "ListItem", "position": pos + 1 + i,
-                "item": {"@type": "Product", "name": p['name'], "description": p['description'],
-                         "category": p['category'], "brand": {"@type": "Brand", "name": "KoraKit Lab"},
-                         "offers": {"@type": "Offer", "price": p['price'], "priceCurrency": "USD",
-                                    "availability": "https://schema.org/InStock", "url": p['url'],
-                                    "seller": {"@type": "Organization", "name": "KoraKit Lab"}},
-                         "url": p['url']}})
+                "name": p['name'], "url": p['url'], "description": p['description']})
         newblock = '<script type="application/ld+json">\n' + json.dumps(d, ensure_ascii=False, indent=2) + '\n</script>'
         s = s[:m.start()] + newblock + s[m.end():]
         done = True
