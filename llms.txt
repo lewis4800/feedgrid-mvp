@@ -56,6 +56,8 @@ Each kit is a 9-tab Excel/Google Sheets workbook (0 formula errors verified) plu
 - N°56 Small Business Bookkeeping, Cash Flow & Quarterly Tax OS — $12.90 → $3.90: https://payhip.com/b/R4OFL
 - N°59 Reseller Inventory, Cross-Listing & Flip Profit OS — $11.90 → $3.90: https://payhip.com/b/kYi4s
 - Full catalog with prices, specs, free calculators and filters: https://lewis4800.github.io/feedgrid-mvp/kits.html
+- High-ticket bundle — Ultimate All-in-One Small Business & Tax OS (26 workbooks, 211 tabs, 55,211 formulas, 378 PDF pages; $49 launch / $129 standard): https://www.etsy.com/listing/4646692331
+- High-ticket bundle — Agency, Bookkeeper & Accountant White-Label Client Vault (62 workbooks in 5 ZIP parts + commercial license, 431 tabs, 88,092 formulas, 995 PDF pages; $149 launch / $349 standard): https://www.etsy.com/listing/4646689910
 
 Chrome extensions (live on Chrome Web Store / Microsoft Edge Add-ons, run locally): Etsy Gap Finder, TableSnap Pro ($19), NoteShelf Pro. ContractShield Pro is coming soon.
 
