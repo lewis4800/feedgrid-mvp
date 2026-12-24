@@ -642,7 +642,7 @@
 
   <div class="sale-bar" id="sale" role="note" aria-label="Launch Sale">
     <span class="sale-tag">&#128293; Launch Sale</span>
-    <span><b>70% OFF &mdash; ends Dec 27:</b>
+    <span><b>70% OFF &mdash; ends Dec 27 (<span data-sale-days>2 days left</span>):</b>
       <a href="https://payhip.com/b/bHxUR?utm_source=korakit_home&amp;utm_medium=web&amp;utm_campaign=home_hub&amp;utm_content=sale_bar&amp;utm_term=home" target="_blank" rel="noopener">N&deg;55 Personal Finance OS $2.90</a> &middot;
       <a href="https://payhip.com/b/R4OFL?utm_source=korakit_home&amp;utm_medium=web&amp;utm_campaign=home_hub&amp;utm_content=sale_bar&amp;utm_term=home" target="_blank" rel="noopener">N&deg;56 Bookkeeping &amp; Tax OS $3.90</a> &middot;
       <a href="https://payhip.com/b/kYi4s?utm_source=korakit_home&amp;utm_medium=web&amp;utm_campaign=home_hub&amp;utm_content=sale_bar&amp;utm_term=home" target="_blank" rel="noopener">N&deg;59 Reseller Inventory OS $3.90</a> &middot;
@@ -666,10 +666,11 @@
   </header>
 
   <section class="hero" style="margin-top:0">
-    <p class="eyebrow">KoraKit Lab &middot; Free calculator hub &middot; updated 2026-12-22</p>
+    <p class="eyebrow">KoraKit Lab &middot; Free calculator hub &middot; updated 2026-12-25</p>
     <h1>Free US tax &amp; profit calculators &mdash; <em>23 tools</em>, no signup.</h1>
     <p class="lede">Run every number in your browser: 2026 IRS safe-harbor, Etsy and TikTok Shop fees, LLC vs S-Corp, mortgage payoff, Airbnb STR depreciation, renovation ROI, freelance rates and SaaS runway &mdash; plus <b>50-state calculators for all 50 states and DC</b> (208 pages). Nothing you type leaves your device.</p>
     <p class="lede" style="margin-top:10px"><b>Ready to skip the spreadsheet build?</b> Every calculator below matches a KoraKit Lab Excel workbook (9 tabs, 0 formula errors, works in Excel &amp; Google Sheets) &mdash; on <b>70% Launch Sale through Dec 27 from $2.90</b> (kits 60&ndash;65 auto-applied on Payhip; code FIRST10 on Gumroad). Instant download, one-time payment, no subscription.</p>
+    <p class="lede" style="margin-top:10px">&#127873; <b>New bonus:</b> N&deg;55, N&deg;57, N&deg;58 and N&deg;42 now include a free <b>15&ndash;20 page Printable Companion Workbook (PDF)</b> &mdash; fill-in worksheets and checklists you can print and write on. <a href="kits.html#bonus-pdfs">See the 4 bonus kits &rarr;</a> &middot; whole library: Bundle A <b>$49</b> / Bundle B <b>$149</b> <a href="kits.html#high-ticket">&rarr;</a></p>
     <div class="stats">
       <span><b>23</b> free calculators</span>
       <span><b>4</b> 50-state directories</span>
@@ -953,5 +954,9 @@
     </div>
   </footer>
 </div>
+<script>
+/* conv triggers 2026-12-25 — launch-sale urgency clock: KST calendar days to Dec 27, 2026 */
+(function(){var els=document.querySelectorAll('[data-sale-days]');if(!els.length)return;var end=Date.parse('2026-12-27T23:59:59+09:00'),now=Date.now();if(now>end){Array.prototype.forEach.call(els,function(e){e.textContent='sale ended';});return;}var k=new Date(now+9*3600000),today=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()),d=Math.round((Date.UTC(2026,11,27)-today)/86400000),t=d<=0?'last day':(d===1?'1 day left':d+' days left');Array.prototype.forEach.call(els,function(e){e.textContent=t;});})();
+</script>
 </body>
 </html>
