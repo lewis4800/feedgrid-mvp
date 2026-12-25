@@ -57,8 +57,16 @@ def log(ok, name, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (' — ' + str(detail) if detail else ''))
 
 
+NEW2 = {'sports-betting-tax-calculator.html', 'adoption-tax-credit-calculator.html'}
+
+
 def calcs():
     return sorted(f for f in os.listdir('.') if f.endswith('-calculator.html'))
+
+
+def legacy_calcs():
+    """The 23 launch-sale calculators (the 2 newest, N°64/N°65, are regular-price only by design)."""
+    return [f for f in calcs() if f not in NEW2]
 
 
 def kit_of(s):
@@ -77,7 +85,9 @@ def check_utm(url, source):
 
 def static_checks():
     files = calcs()
-    log(len(files) == 23, '23 root calculators present', len(files))
+    log(len(files) == 25 and len(legacy_calcs()) == 23,
+        '25 root calculators present — 23 launch-sale + 2 regular-price (N°64/N°65)', len(files))
+    files = legacy_calcs()
     missing = []
     bundle_bad = []
     utm_bad = []
@@ -135,10 +145,19 @@ def static_checks():
         if len(s3) != (4 if f in BONUS_CALCS else 0):
             bonus_bad.append((f, 'bonus anchor count %d' % len(s3)))
 
-    log(not missing, '23/23 계산기: 판매 카운트다운 + Bundle A/B 행', missing[:3])
+    log(not missing, '23/23 레거시 계산기: 판매 카운트다운 + Bundle A/B 행', missing[:3])
     log(not bundle_bad, '번들 행: Etsy·Whop $49/$149 + Bundle A 포함 문구(13종)', bundle_bad[:3])
     log(in_a == sum(1 for f in files if kit_of(open(f, encoding='utf-8').read()) in BUNDLE_A_KITS),
-        '"this kit is in Bundle A" = Bundle A 26종의 계산기만', in_a)
+        '"this kit is in Bundle A" = Bundle A 26종의 계산기만 (레거시 23)', in_a)
+    sale_bad = []
+    for f in sorted(NEW2):
+        t = open(f, encoding='utf-8').read()
+        if any(x in t for x in ('data-sale-days', 'sale-only', 'rc-sale', 'rc-bundle', 'rc-clock', 'FIRST10',
+                                'Launch Sale', '70% off', '70% OFF', '/FIRST10')):
+            sale_bad.append(f)
+        if 'rc-btn' not in t or 'resCta' not in t:
+            sale_bad.append((f, 'no result CTA'))
+    log(not sale_bad, '신규 계산기 2종(N°64·N°65): 세일 문구 없이 정가 CTA만', sale_bad[:2])
     log(not bonus_bad, '보너스 워크북 6계산기 (kit-55×3·57·58·42) + 나머지 17종 없음', bonus_bad[:3])
     log(not utm_bad, '신규 번들 링크 전부 UTM 5종 (korakit_calc)', utm_bad[:2])
 
@@ -202,7 +221,7 @@ def browser_checks():
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 pg.on('pageerror', lambda e: errs.append(str(e)))
                 bad = []
-                for f in calcs():
+                for f in legacy_calcs():
                     pg.goto(base + f, wait_until='load')
                     pg.wait_for_timeout(120)
                     ov = pg.evaluate('document.documentElement.scrollWidth - window.innerWidth')
@@ -211,8 +230,20 @@ def browser_checks():
                     ck = pg.inner_text('#resCta .rc-clock')
                     if ov > 0 or nb != want or 'days left' not in ck:
                         bad.append((f, 'ov=%s bonus=%s clock=%r' % (ov, nb, ck[:30])))
-                log(not bad and not errs, '%dpx 23계산기: 오버플로 0 · 보너스 박스 6/17 · 카운트다운 표시' % w,
+                log(not bad and not errs, '%dpx 23 레거시 계산기: 오버플로 0 · 보너스 박스 6/17 · 카운트다운 표시' % w,
                     (bad[:2], errs[:2]))
+                # the 2 new regular-price calculators: no overflow, no console error, no sale element
+                bad2 = []
+                errs.clear()
+                for f in sorted(NEW2):
+                    pg.goto(base + f, wait_until='load')
+                    pg.wait_for_timeout(120)
+                    ov = pg.evaluate('document.documentElement.scrollWidth - window.innerWidth')
+                    sale = pg.evaluate("document.querySelectorAll('[data-sale-days], .sale-only, .rc-clock, .rc-sale, .rc-bundle').length")
+                    if ov > 0 or sale != 0:
+                        bad2.append((f, 'ov=%s sale=%s' % (ov, sale)))
+                log(not bad2 and not errs, '%dpx 신규 계산기 2종: 오버플로 0 · 세일 요소 0 · 콘솔 에러 0' % w,
+                    (bad2[:2], errs[:2]))
                 ctx.close()
             b.close()
     finally:

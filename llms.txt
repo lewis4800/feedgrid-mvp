@@ -10,13 +10,15 @@
 - Delivery: instant download after checkout. No account, no subscription.
 - Bonus (2026-12-24): N°55, N°57, N°58 and N°42 include a free 15–20-page Printable Companion Workbook (PDF, US Letter — fill-in worksheets and checklists), attached to the download on Etsy and Payhip.
 
-## Free calculators (23, no signup, run in the browser, nothing sent to a server)
+## Free calculators (25, no signup, run in the browser, nothing sent to a server)
 
 - 1099 Quarterly Tax Safe-Harbor Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/1099-tax-calculator.html — 1040-ES safe harbor (90% of this year or 100%/110% of last year) and the four due dates.
 - Schedule C Quarterly Tax Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/small-business-quarterly-tax-calculator.html — self-employment tax 92.35% × 15.3%, federal income tax, QBI and quarterly set-aside.
 - LLC vs S-Corp Tax Savings Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/llc-vs-scorp-tax-savings-calculator.html — SE tax vs payroll tax, QBI, break-even salary.
 - W-2 Tips & Overtime Deduction Calculator 2026 (Schedule 1-A): https://lewis4800.github.io/feedgrid-mvp/w2-tips-overtime-deduction-calculator.html — §224 tips deduction (up to $25,000) and §225 overtime deduction with MAGI phase-out.
 - Education Freedom Tax Credit Calculator 2027 (IRC §25F): https://lewis4800.github.io/feedgrid-mvp/education-freedom-tax-credit-calculator.html — $1,700 credit, state-credit-first rule, liability limit and 5-year FIFO carryforward.
+- Sports Betting Tax Calculator 2026 (90% loss cap, Kalshi §1256): https://lewis4800.github.io/feedgrid-mvp/sports-betting-tax-calculator.html — 90% wagering-loss cap, taxable phantom income, W-2G withholding, itemize-or-not and the Kalshi §1256 60/40 reference. Matched kit: N°64 Sports Betting & Prediction Market Tax Tracker 2026 ($12.90, https://payhip.com/b/ziJZt).
+- Adoption Tax Credit Calculator 2026 (Form 8839): https://lewis4800.github.io/feedgrid-mvp/adoption-tax-credit-calculator.html — $17,670 per eligible child, $5,120 refundable, §137 employer benefits, MAGI phase-out $265,080–$305,080 and the nonrefundable carryforward. Matched kit: N°65 Adoption Tax Credit Command Center 2026 ($14.90, https://payhip.com/b/rTmjQ).
 - Etsy Fee Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/etsy-fee-calculator.html — $0.20 listing, 6.5% transaction, 3% + $0.25 processing, 15%/12% Offsite Ads, true profit.
 - Etsy vs Shopify Fee & Profit Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/etsy-vs-shopify-profit-margin-calculator.html
 - TikTok Shop Fee & Net Margin Calculator 2026: https://lewis4800.github.io/feedgrid-mvp/tiktok-shop-margin-calculator.html

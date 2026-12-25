@@ -8,7 +8,7 @@
   - 기본값·프리셋·경고(phase-out, W-2 vs log gap, MFS, expiry, low liability)
   - UTM 5종 파라미터 100% (9 external anchors/page), 키트 CTA 상수 스왑(live=true) 동작
   - 2026-12-27 23:59 KST 이후 세일 배지·할인가 자동 제거
-  - sitemap 234 URL, kits.html 23 free tools + Twenty-three + 2 sample-card, index.html 링크, 23종 푸터 교차링크
+  - sitemap 237 URL, kits.html 25 free tools + Twenty-five + sample-cards, index.html 링크, 25종 푸터 교차링크 (N°64/N°65 추가 후)
 """
 import os, sys, json, math, re, threading, functools, http.server, socketserver
 from urllib.parse import urlsplit, parse_qs
@@ -24,7 +24,7 @@ SALE_END_JS = "Date.now = () => Date.parse('2026-12-28T00:00:05+09:00');"
 P1 = "w2-tips-overtime-deduction-calculator.html"
 P2 = "education-freedom-tax-credit-calculator.html"
 
-CALCS23 = ["etsy-fee-calculator.html", "1099-tax-calculator.html", "airbnb-cohost-calculator.html",
+CALCS25 = ["etsy-fee-calculator.html", "1099-tax-calculator.html", "airbnb-cohost-calculator.html",
            "homebuyer-cash-to-close-calculator.html", "import-tariff-landed-cost-calculator.html",
            "restaurant-food-cost-calculator.html", "saas-unit-economics-runway-calculator.html",
            "tiktok-shop-margin-calculator.html", "debt-snowball-avalanche-fire-calculator.html",
@@ -34,7 +34,7 @@ CALCS23 = ["etsy-fee-calculator.html", "1099-tax-calculator.html", "airbnb-cohos
            "mortgage-extra-payment-payoff-calculator.html", "llc-vs-scorp-tax-savings-calculator.html",
            "etsy-vs-shopify-profit-margin-calculator.html", "401k-roth-ira-fire-retirement-calculator.html",
            "freelance-hourly-rate-retainer-calculator.html", "ecommerce-roas-break-even-calculator.html",
-           P1, P2]
+           P1, P2, "sports-betting-tax-calculator.html", "adoption-tax-credit-calculator.html"]
 
 
 def rh(x):
@@ -245,8 +245,8 @@ def check_utm_and_links(page, label, campaign):
     log(len(info) >= 26 and not bad and all(c[0] == "korakit_calc" and c[1] == campaign and c[2] == label[:-5] for c in campaigns),
         f"{label}: 외부 마켓 CTA {len(info)}개(핵심 4 + 오픈 3 포함) 전부 UTM 5종 · campaign={campaign}", str(sorted(campaigns)))
     foot = page.evaluate("Array.from(document.querySelectorAll('footer a[href$=\".html\"]')).map(a => a.getAttribute('href'))")
-    need = {"./w2-tips-overtime-deduction-calculator.html", "./education-freedom-tax-credit-calculator.html", "./privacy.html"}
-    log(need.issubset(set(foot)) and len(foot) == 24, f"{label}: 푸터 계산기 교차링크 {len(foot)}개 (kits + 23 tools)")
+    need = {"./w2-tips-overtime-deduction-calculator.html", "./education-freedom-tax-credit-calculator.html", "./sports-betting-tax-calculator.html", "./adoption-tax-credit-calculator.html", "./privacy.html"}
+    log(need.issubset(set(foot)) and len(foot) == 26, f"{label}: 푸터 계산기 교차링크 {len(foot)}개 (kits + 25 tools minus self)")
 
 
 def no_overlap(page, label):
@@ -423,8 +423,9 @@ def main():
         # ============================================== site-wide files
         sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
         locs = re.findall(r"<loc>(.*?)</loc>", sm)
-        log(len(locs) == 235 and any(P1 in u for u in locs) and any(P2 in u for u in locs),
-            "sitemap.xml: 235 URL · 새 계산기 2종 포함", str(len(locs)))
+        log(len(locs) == 237 and any(P1 in u for u in locs) and any(P2 in u for u in locs)
+            and any("sports-betting-tax-calculator.html" in u for u in locs) and any("adoption-tax-credit-calculator.html" in u for u in locs),
+            "sitemap.xml: 237 URL · 계산기 25종 전부 포함", str(len(locs)))
 
         pg = ctx.new_page()
         pg.goto(base + "kits.html", wait_until="domcontentloaded")
@@ -433,10 +434,10 @@ def main():
         title = pg.title()
         para = pg.inner_text("#free-tools p:first-of-type")
         stat = pg.evaluate("Array.from(document.querySelectorAll('.stats .stat')).map(s => s.textContent.trim())")
-        log(cards == 23 and "55 Digital Kits" in title and "3 Chrome Extensions" in title and "23 Tools" in title
-            and "Twenty-three working calculators" in para
-            and any("23 free calculators" in s for s in stat),
-            "kits.html: 무료 계산기 카드 23개 · title 55 Digital Kits / 3 Chrome Extensions / 23 Tools · Twenty-three · stat 23", f"cards={cards}")
+        log(cards == 25 and "62 Digital Kits" in title and "3 Extensions" in title and "25 Tools" in title
+            and "Twenty-five working calculators" in para
+            and any("25 free calculators" in s for s in stat),
+            "kits.html: 무료 계산기 카드 25개 · title 62 Digital Kits / 3 Extensions / 25 Tools · Twenty-five · stat 25", f"cards={cards}")
         ext = pg.evaluate("""() => Array.from(document.querySelectorAll('a[href^="http"]'))
             .filter(a => /payhip\\.com|etsy\\.com|ko-fi\\.com|gumroad\\.com|whop\\.com|itch\\.io|teacherspayteachers\\.com|buymeacoffee\\.com/.test(a.href)).map(a => a.href)""")
         bad = [u for u in ext if not all(k in parse_qs(urlsplit(u).query) for k in ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"))]
@@ -447,12 +448,12 @@ def main():
         log(P1 in idx and P2 in idx, "index.html: 새 계산기 2종 한국어 링크 추가")
 
         okf = True
-        for f in CALCS23:
+        for f in CALCS25:
             s = open(os.path.join(ROOT, f), encoding="utf-8").read()
             if "./w2-tips-overtime-deduction-calculator.html" not in s or "./education-freedom-tax-credit-calculator.html" not in s:
                 okf = False
                 print("  missing footer links in", f)
-        log(okf, f"{len(CALCS23)}개 계산기 전부 푸터에 새 계산기 2종 링크 포함")
+        log(okf, f"{len(CALCS25)}개 계산기 전부 푸터에 새 계산기 2종 링크 포함")
 
         browser.close()
     srv.shutdown()

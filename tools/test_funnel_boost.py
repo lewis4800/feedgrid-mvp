@@ -47,8 +47,12 @@ def log(ok, name, detail=''):
     print(('PASS ' if ok else 'FAIL ') + name + (' — ' + detail if detail else ''))
 
 
+NEW2 = {'sports-betting-tax-calculator.html', 'adoption-tax-credit-calculator.html'}
+
+
 def calc_files():
-    files = [f for f in sorted(os.listdir('.')) if f.endswith('-calculator.html')]
+    # The 2 newest calculators (N°64/N°65) are regular-price by design (no launch-sale bar) — see test_calculators14.py.
+    files = [f for f in sorted(os.listdir('.')) if f.endswith('-calculator.html') and f not in NEW2]
     for fam in ('states', 'states-mortgage', 'states-airbnb', 'states-renovation'):
         files += [fam + '/' + f for f in sorted(os.listdir(fam)) if f.endswith('.html')]
     return files
@@ -72,7 +76,8 @@ def check_utms(f, source):
 
 def static_checks():
     files = calc_files()
-    log(len(files) == 231, 'calculator + state pSEO + hub pages = 231', str(len(files)))
+    log(len(files) == 231 and len(files) + len(NEW2) == 233,
+        'sale-bar funnel pages = 231 (+2 regular-price calculators N°64/N°65 = 233)', str(len(files)))
 
     miss_bar, miss_funnel, miss_open, miss_utm, bad_campaign, raw_amp = [], [], [], [], [], []
     for f in files:
@@ -136,7 +141,7 @@ def static_checks():
 
     # local link sanity: every ./ or ../ href resolves to an existing file
     missing = []
-    for f in files + ['kits.html', 'index.html']:
+    for f in files + sorted(NEW2) + ['kits.html', 'index.html']:
         base = os.path.dirname(f) or '.'
         s = open(f, encoding='utf-8').read()
         for href in re.findall(r'href="(\.{1,2}/[^"#?]+\.html)', s):
