@@ -875,7 +875,7 @@ def build_state_page(sd, base_css):
 </script>
 <script>
 /* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only'), function(e){ e.remove(); }); } })();
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only,#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
@@ -1495,6 +1495,10 @@ def build_hub(base_css):
 
   {{footer}}
 </div>
+<script>
+/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag:not(.special-keep),.rc-sale:not(.special-keep),.sale-only:not(.special-keep),#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
+</script>
 </body>
 </html>
 """, {

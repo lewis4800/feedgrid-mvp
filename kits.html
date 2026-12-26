@@ -2288,7 +2288,7 @@
     /* Launch-week sale: the Dec 20-27 flags retire themselves after 2026-12-27 23:59 KST */
     (function () {
       if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) {
-        Array.prototype.forEach.call(document.querySelectorAll('.sale-flag, .rc-sale, .sale-only'), function (el) { el.remove(); });
+        Array.prototype.forEach.call(document.querySelectorAll('.sale-flag, .rc-sale, .sale-only, #launch-special-bar, .sale-bar'), function (el) { el.remove(); });
       }
     })();
   </script>

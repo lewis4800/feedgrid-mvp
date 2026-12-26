@@ -1005,5 +1005,9 @@
 /* conv triggers 2026-12-25 — launch-sale urgency clock: KST calendar days to Dec 27, 2026 */
 (function(){var els=document.querySelectorAll('[data-sale-days]');if(!els.length)return;var end=Date.parse('2026-12-27T23:59:59+09:00'),now=Date.now();if(now>end){Array.prototype.forEach.call(els,function(e){e.textContent='sale ended';});return;}var k=new Date(now+9*3600000),today=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()),d=Math.round((Date.UTC(2026,11,27)-today)/86400000),t=d<=0?'last day':(d===1?'1 day left':d+' days left');Array.prototype.forEach.call(els,function(e){e.textContent=t;});})();
 </script>
+<script>
+/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
+(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag:not(.special-keep),.rc-sale:not(.special-keep),.sale-only:not(.special-keep),#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
+</script>
 </body>
 </html>
