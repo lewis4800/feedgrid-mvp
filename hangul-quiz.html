@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hangul Quiz — Free Korean Alphabet &amp; Phrase Quiz (한글 퀴즈)</title>
+<meta name="description" content="Free Hangul quiz: read 40 Korean letters, hear the sound and pick the letter, then test 60 real Seoul phrases. No sign-up, works on phone and desktop — made in Seoul by KoraKit Lab." />
+<meta name="keywords" content="hangul quiz, korean alphabet quiz, learn korean quiz, hangul practice, korean letters quiz, read hangul, korean phrases quiz, 한글 퀴즈, learn hangul free" />
+<meta name="author" content="KoraKit Lab" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#F6F1E5" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Hangul Quiz — free Korean alphabet &amp; phrase quiz" />
+<meta property="og:description" content="40 letters, 3 modes (read · listen · phrases), 10 questions a round. Learn to read Korean in minutes — free, no sign-up." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hangul Quiz — free Korean alphabet quiz" />
+<meta name="twitter:description" content="Read 40 Korean letters, hear the sound, match 60 Seoul phrases. Free, no sign-up." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hangul Quiz — Korean Alphabet & Phrase Quiz",
+  "url": "https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Organization", "name": "KoraKit Lab"},
+  "description": "A free interactive Hangul quiz: read the 40 Korean letters, hear the sound and pick the letter, then test 60 real Seoul phrases."
+}
+</script>
+
+<style>
+:root{
+  --cream:#F6F1E5; --paper:#FCF8EE; --panel:#EFE7D5; --ink:#17140F; --ink2:#3B342A; --muted:#6E6555; --faint:#948A7A;
+  --hair:rgba(23,20,15,.16); --hair2:rgba(23,20,15,.34);
+  --celadon:#2F6B5E; --celadon-l:#DCE8E2; --red:#B23A2A; --red-l:#F1DDD6; --ochre:#A97B2C; --ochre-l:#EFE2CA; --indigo:#2C4F70;
+  --ok:#2F6B5E; --bad:#B23A2A;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Inter','Noto Sans KR',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px;}
+header.top{border-bottom:1px solid var(--hair);background:rgba(246,241,229,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:30;}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:54px;}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;letter-spacing:.18em;}
+.brand small{font-family:'Inter';font-weight:600;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-left:10px;}
+.top a.kit{font-size:12px;font-weight:600;letter-spacing:.08em;text-decoration:none;color:var(--cream);background:var(--red);padding:8px 14px;border-radius:99px;}
+.top a.kit:hover{filter:brightness(1.08);}
+
+.hero{padding-top:34px;padding-bottom:8px;}
+.kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:700;display:flex;align-items:center;gap:8px;}
+.kicker::before{content:"";width:22px;height:1.5px;background:var(--red);display:inline-block;}
+h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(32px,6vw,54px);line-height:1.03;letter-spacing:-.02em;margin-top:10px;}
+h1 .kr{font-family:'Noto Sans KR',sans-serif;font-size:.42em;color:var(--muted);font-weight:500;margin-left:10px;letter-spacing:0;}
+.deck{font-size:15px;color:var(--ink2);max-width:640px;margin-top:10px;}
+.deck b{font-weight:600;}
+
+.tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;}
+.tab{border:1.5px solid var(--hair2);background:var(--paper);border-radius:99px;padding:9px 18px;font:600 13.5px 'Inter','Noto Sans KR',sans-serif;color:var(--ink2);cursor:pointer;letter-spacing:.02em;}
+.tab .n{font-family:'Playfair Display',serif;font-style:italic;color:var(--red);margin-right:6px;font-size:15px;}
+.tab:hover{border-color:var(--ink);}
+.tab[aria-pressed="true"]{background:var(--ink);color:#F7F1E2;border-color:var(--ink);}
+.tab[aria-pressed="true"] .n{color:#E8B95F;}
+
+.quiz{margin-top:18px;background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:22px 22px 20px;position:relative;overflow:hidden;}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:700;}
+.qbar .score{color:var(--celadon);}
+.progress{height:6px;background:var(--panel);border-radius:99px;margin-top:10px;overflow:hidden;}
+.progress i{display:block;height:100%;width:0;background:var(--celadon);transition:width .25s ease;}
+.prompt{margin-top:16px;text-align:center;}
+.prompt .hint{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:700;}
+.prompt .big{font-family:'Noto Serif KR','Noto Sans KR',serif;font-size:clamp(70px,17vw,120px);line-height:1.1;margin-top:4px;}
+.prompt .big.phrase{font-size:clamp(28px,6.4vw,44px);font-family:'Noto Sans KR',sans-serif;font-weight:700;line-height:1.25;padding:8px 0 2px;}
+.prompt .sub{font-size:13px;color:var(--muted);margin-top:4px;min-height:20px;}
+.play{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:1.5px solid var(--ink);background:var(--cream);border-radius:99px;padding:10px 20px;font:600 14px 'Inter','Noto Sans KR',sans-serif;cursor:pointer;color:var(--ink);}
+.play:hover{background:var(--ink);color:#F7F1E2;}
+.play svg{flex:none;}
+
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px;}
+.options.jamo{grid-template-columns:repeat(4,1fr);}
+.opt{border:1.5px solid var(--hair2);background:#fffdf6;border-radius:12px;padding:14px 14px;font:500 17px 'Inter','Noto Sans KR',sans-serif;color:var(--ink);cursor:pointer;text-align:center;transition:transform .05s ease, background .12s ease, border-color .12s ease;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.opt.jamo{font-family:'Noto Serif KR','Noto Sans KR',serif;font-size:40px;padding:10px;min-height:78px;}
+.opt:hover:not(:disabled){border-color:var(--ink);transform:translateY(-1px);}
+.opt:disabled{cursor:default;}
+.opt.correct{background:var(--celadon-l);border-color:var(--celadon);color:var(--celadon);font-weight:700;}
+.opt.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.opt .k{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--faint);}
+
+.feedback{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:14px;display:none;border-left:5px solid var(--celadon);background:var(--celadon-l);}
+.feedback.show{display:block;}
+.feedback.bad{border-left-color:var(--red);background:var(--red-l);}
+.feedback .fh{font-weight:700;font-size:13px;letter-spacing:.04em;}
+.feedback .fb{color:var(--ink2);margin-top:4px;}
+.feedback .fb .kr{font-family:'Noto Sans KR',sans-serif;font-weight:600;}
+.feedback .fb i{color:var(--celadon);font-style:italic;}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;}
+.btn{border:none;border-radius:99px;padding:12px 22px;font:600 14.5px 'Inter','Noto Sans KR',sans-serif;cursor:pointer;letter-spacing:.02em;}
+.btn.primary{background:var(--ink);color:#F7F1E2;}
+.btn.primary:hover{background:#000;}
+.btn.ghost{background:transparent;border:1.5px solid var(--hair2);color:var(--ink2);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.hidden{display:none !important;}
+
+.result{margin-top:18px;background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:26px 22px;text-align:center;}
+.result .rk{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:700;}
+.result .score-big{font-family:'Playfair Display',serif;font-weight:600;font-size:64px;line-height:1;margin-top:8px;}
+.result .score-big span{font-size:26px;color:var(--faint);}
+.result .msg{font-size:15px;color:var(--ink2);margin-top:8px;}
+
+.cta{margin-top:22px;background:var(--ink);color:#F7F1E2;border-radius:16px;padding:24px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;}
+.cta .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E8B95F;font-weight:700;}
+.cta h3{font-family:'Playfair Display',serif;font-weight:600;font-size:26px;line-height:1.1;margin-top:6px;}
+.cta h3 em{font-style:italic;color:#E8B95F;}
+.cta p{font-size:13.5px;color:#D8D0BF;margin-top:8px;line-height:1.5;}
+.cta .buy{display:inline-block;margin-top:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 20px;border-radius:99px;}
+.cta .buy:hover{filter:brightness(1.1);}
+.cta .seal{width:64px;height:64px;border:2px solid #E8B95F;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:24px;color:#E8B95F;transform:rotate(-2deg);border-radius:4px;}
+
+.ref{max-width:960px;margin:26px auto 0;padding:0 18px;}
+.ref details{background:var(--paper);border:1px solid var(--hair);border-radius:14px;padding:14px 18px;}
+.ref summary{font-weight:600;cursor:pointer;font-size:14.5px;}
+.ref .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:12px;}
+.ref .cell{border:1px solid var(--hair);border-radius:8px;background:#fffdf6;text-align:center;padding:6px 2px 5px;}
+.ref .cell .ch{font-family:'Noto Serif KR','Noto Sans KR',serif;font-size:26px;line-height:1.05;}
+.ref .cell .rv{font-size:10.5px;color:var(--celadon);font-weight:600;}
+.ref .cell .nm{font-size:9px;color:var(--faint);}
+
+footer{margin-top:30px;border-top:1px solid var(--hair);padding:20px 0 34px;font-size:12px;color:var(--faint);}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+footer a{color:var(--celadon);}
+
+@media (max-width:560px){
+  .options{grid-template-columns:1fr;}
+  .options.jamo{grid-template-columns:repeat(4,1fr);gap:6px;}
+  .cta{grid-template-columns:1fr;}
+  .cta .seal{display:none;}
+  .brand small{display:none;}
+  .quiz{padding:18px 14px 16px;}
+  .top a.kit{padding:7px 11px;font-size:11px;}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">KORAKIT LAB<small>Hangul quiz</small></div>
+    <a class="kit" href="https://korakitlab.etsy.com?utm_source=hangul-quiz&utm_medium=cta&utm_campaign=hangul_master_kit" target="_blank" rel="noopener"
+       data-goatcounter-click="/hangul-quiz/header-etsy" data-goatcounter-title="Hangul quiz — header Etsy CTA">Get the full kit →</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="kicker">Free · no sign-up · 3 modes</div>
+    <h1>Hangul Quiz<span class="kr">한글 퀴즈</span></h1>
+    <p class="deck">Read the 40 Korean letters, hear the sound and pick the letter, then test real Seoul phrases. <b>Ten questions a round</b> — play as many times as you like.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="tabs" role="tablist" aria-label="Quiz mode">
+      <button class="tab" id="tab-read" role="tab" aria-pressed="true" data-mode="read"><span class="n">1</span>Read the letter</button>
+      <button class="tab" id="tab-listen" role="tab" aria-pressed="false" data-mode="listen"><span class="n">2</span>Listen &amp; pick</button>
+      <button class="tab" id="tab-phrase" role="tab" aria-pressed="false" data-mode="phrase"><span class="n">3</span>Seoul phrases</button>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <div class="qbar"><span id="qcount">Question 1 of 10</span><span class="score" id="qscore">Score 0</span></div>
+      <div class="progress"><i id="qprog"></i></div>
+      <div class="prompt">
+        <div class="hint" id="qhint">Which sound is this?</div>
+        <div class="big" id="qbig">ㄱ</div>
+        <div class="sub" id="qsub"></div>
+        <button class="play hidden" id="qplay" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play the sound</span>
+        </button>
+      </div>
+      <div class="options" id="qopts"></div>
+      <div class="feedback" id="qfb" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn ghost" id="qskip" type="button">Skip</button>
+        <button class="btn primary" id="qnext" type="button" disabled>Next question →</button>
+      </div>
+    </div>
+
+    <div class="result hidden" id="result">
+      <div class="rk">Round complete</div>
+      <div class="score-big" id="rscore">8<span>/10</span></div>
+      <div class="msg" id="rmsg">Solid. Play the next round and try the other modes.</div>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn primary" id="ragain" type="button">Play another round</button>
+        <button class="btn ghost" id="rswitch" type="button">Try another mode</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref">
+    <details>
+      <summary>Peek at all 40 letters (cheat sheet)</summary>
+      <div class="grid" id="refgrid"></div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:10px;">Romanisation: Revised Romanisation of Korean (국립국어원). ㅐ/ㅔ and ㅚ/ㅙ/ㅞ sound the same in modern Seoul speech — only the spelling tells them apart.</p>
+    </details>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <div>
+        <div class="k">The full kit · $16.90 · instant download</div>
+        <h3>Hangul &amp; Essential Korean <em>Master Kit</em></h3>
+        <p>24-page printable workbook (stroke order for every letter, batchim &amp; sound rules, 60 Seoul phrases, 12 signs, 7-day plan) · 40 cut-out flashcards · 1-page cheat sheet · US Letter + A4.</p>
+        <a class="buy" href="https://korakitlab.etsy.com?utm_source=hangul-quiz&utm_medium=cta&utm_campaign=hangul_master_kit" target="_blank" rel="noopener"
+           data-goatcounter-click="/hangul-quiz/bottom-etsy" data-goatcounter-title="Hangul quiz — bottom Etsy CTA">See the kit on Etsy →</a>
+      </div>
+      <div class="seal">한글</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KoraKit Lab · Seoul · Made by a native Korean speaker</span>
+    <span><a href="https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html" data-goatcounter-click="/hangul-quiz/share" data-goatcounter-title="Hangul quiz — share">Share this quiz</a> · <a href="https://korakitlab.etsy.com?utm_source=hangul-quiz&utm_medium=cta&utm_campaign=hangul_master_kit" target="_blank" rel="noopener" data-goatcounter-click="/hangul-quiz/footer-etsy">Hangul Master Kit on Etsy</a></span>
+  </div>
+</footer>
+
+<script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  "use strict";
+  var LETTERS = [{"ch": "ㄱ", "rr": "g · k", "name": "기역", "nameRr": "giyeok", "word": "가방", "wordRr": "gabang", "wordEn": "bag", "tip": "Like g in go. At the bottom of a syllable it is a hard, unreleased k — stop the air.", "group": "consonant", "code": "C-01"}, {"ch": "ㄴ", "rr": "n", "name": "니은", "nameRr": "nieun", "word": "나무", "wordRr": "namu", "wordEn": "tree", "tip": "Like n in no. The tip of your tongue touches the back of your top teeth.", "group": "consonant", "code": "C-02"}, {"ch": "ㄷ", "rr": "d · t", "name": "디귿", "nameRr": "digeut", "word": "다리", "wordRr": "dari", "wordEn": "leg · bridge", "tip": "Like d in day. At the bottom of a syllable, an unreleased t.", "group": "consonant", "code": "C-03"}, {"ch": "ㄹ", "rr": "r · l", "name": "리을", "nameRr": "rieul", "word": "라면", "wordRr": "ramyeon", "wordEn": "ramen", "tip": "Tap the roof of your mouth once — the tt in butter (US). At the bottom: l.", "group": "consonant", "code": "C-04"}, {"ch": "ㅁ", "rr": "m", "name": "미음", "nameRr": "mieum", "word": "모자", "wordRr": "moja", "wordEn": "hat", "tip": "Like m in moon. Close your lips, then hum.", "group": "consonant", "code": "C-05"}, {"ch": "ㅂ", "rr": "b · p", "name": "비읍", "nameRr": "bieup", "word": "바다", "wordRr": "bada", "wordEn": "sea", "tip": "Like b in boy. At the bottom of a syllable, an unreleased p.", "group": "consonant", "code": "C-06"}, {"ch": "ㅅ", "rr": "s", "name": "시옷", "nameRr": "siot", "word": "사과", "wordRr": "sagwa", "wordEn": "apple", "tip": "Like s in see. Before ㅣ or ㅑ it softens to sh: 시 [shi].", "group": "consonant", "code": "C-07"}, {"ch": "ㅇ", "rr": "– · ng", "name": "이응", "nameRr": "ieung", "word": "아기", "wordRr": "agi", "wordEn": "baby", "tip": "Silent at the start of a syllable (아 = a). At the bottom it is ng, as in song.", "group": "consonant", "code": "C-08"}, {"ch": "ㅈ", "rr": "j", "name": "지읒", "nameRr": "jieut", "word": "지하철", "wordRr": "jihacheol", "wordEn": "subway", "tip": "Like j in jump — soft, somewhere between j and ch.", "group": "consonant", "code": "C-09"}, {"ch": "ㅊ", "rr": "ch", "name": "치읓", "nameRr": "chieut", "word": "치즈", "wordRr": "chijeu", "wordEn": "cheese", "tip": "ㅈ with a puff of air — ch in cheese.", "group": "consonant", "code": "C-10"}, {"ch": "ㅋ", "rr": "k", "name": "키읔", "nameRr": "kieuk", "word": "커피", "wordRr": "keopi", "wordEn": "coffee", "tip": "ㄱ with a puff of air — k in key.", "group": "consonant", "code": "C-11"}, {"ch": "ㅌ", "rr": "t", "name": "티읕", "nameRr": "tieut", "word": "택시", "wordRr": "taeksi", "wordEn": "taxi", "tip": "ㄷ with a puff of air — t in tea.", "group": "consonant", "code": "C-12"}, {"ch": "ㅍ", "rr": "p", "name": "피읖", "nameRr": "pieup", "word": "피자", "wordRr": "pija", "wordEn": "pizza", "tip": "ㅂ with a puff of air — p in pie.", "group": "consonant", "code": "C-13"}, {"ch": "ㅎ", "rr": "h", "name": "히읗", "nameRr": "hieut", "word": "하늘", "wordRr": "haneul", "wordEn": "sky", "tip": "Like h in hat. In the middle of a word it is soft, almost silent.", "group": "consonant", "code": "C-14"}, {"ch": "ㄲ", "rr": "kk", "name": "쌍기역", "nameRr": "ssanggiyeok", "word": "꼬치", "wordRr": "kkochi", "wordEn": "skewer", "tip": "Tense k: tighten your throat and say it sharp, with no puff.", "group": "double consonant", "code": "C-15"}, {"ch": "ㄸ", "rr": "tt", "name": "쌍디귿", "nameRr": "ssangdigeut", "word": "딸기", "wordRr": "ttalgi", "wordEn": "strawberry", "tip": "Tense t: press your tongue, then release it sharply — no puff.", "group": "double consonant", "code": "C-16"}, {"ch": "ㅃ", "rr": "pp", "name": "쌍비읍", "nameRr": "ssangbieup", "word": "빵", "wordRr": "ppang", "wordEn": "bread", "tip": "Tense p: press your lips together, then pop them open — no puff.", "group": "double consonant", "code": "C-17"}, {"ch": "ㅆ", "rr": "ss", "name": "쌍시옷", "nameRr": "ssangsiot", "word": "쌀", "wordRr": "ssal", "wordEn": "rice", "tip": "Tense s: hiss hard with a tight mouth.", "group": "double consonant", "code": "C-18"}, {"ch": "ㅉ", "rr": "jj", "name": "쌍지읒", "nameRr": "ssangjieut", "word": "짜장면", "wordRr": "jjajangmyeon", "wordEn": "black-bean noodles", "tip": "Tense j: tight, sharp, no puff.", "group": "double consonant", "code": "C-19"}, {"ch": "ㅏ", "rr": "a", "name": "아", "nameRr": "a", "word": "가다", "wordRr": "gada", "wordEn": "to go", "tip": "Like a in father, cut short. Open your mouth wide.", "group": "vowel", "code": "C-20"}, {"ch": "ㅑ", "rr": "ya", "name": "야", "nameRr": "ya", "word": "야구", "wordRr": "yagu", "wordEn": "baseball", "tip": "Like ya in yard.", "group": "vowel", "code": "C-21"}, {"ch": "ㅓ", "rr": "eo", "name": "어", "nameRr": "eo", "word": "어머니", "wordRr": "eomeoni", "wordEn": "mother", "tip": "Open your mouth like the u in sun, lips relaxed — NOT 'oh'. The sound most learners get wrong.", "group": "vowel", "code": "C-22"}, {"ch": "ㅕ", "rr": "yeo", "name": "여", "nameRr": "yeo", "word": "여자", "wordRr": "yeoja", "wordEn": "woman", "tip": "ㅓ with a y — like yaw, but with relaxed, unrounded lips.", "group": "vowel", "code": "C-23"}, {"ch": "ㅗ", "rr": "o", "name": "오", "nameRr": "o", "word": "오이", "wordRr": "oi", "wordEn": "cucumber", "tip": "Like o in go, said short — round your lips.", "group": "vowel", "code": "C-24"}, {"ch": "ㅛ", "rr": "yo", "name": "요", "nameRr": "yo", "word": "요리", "wordRr": "yori", "wordEn": "cooking", "tip": "ㅗ with a y — like yo in yo-yo.", "group": "vowel", "code": "C-25"}, {"ch": "ㅜ", "rr": "u", "name": "우", "nameRr": "u", "word": "우유", "wordRr": "uyu", "wordEn": "milk", "tip": "Like oo in food, cut short. Lips pushed forward.", "group": "vowel", "code": "C-26"}, {"ch": "ㅠ", "rr": "yu", "name": "유", "nameRr": "yu", "word": "유리", "wordRr": "yuri", "wordEn": "glass", "tip": "ㅜ with a y — like you.", "group": "vowel", "code": "C-27"}, {"ch": "ㅡ", "rr": "eu", "name": "으", "nameRr": "eu", "word": "그림", "wordRr": "geurim", "wordEn": "picture", "tip": "Lips flat and relaxed: say 'uh' with your mouth stretched a little. No English equivalent.", "group": "vowel", "code": "C-28"}, {"ch": "ㅣ", "rr": "i", "name": "이", "nameRr": "i", "word": "이름", "wordRr": "ireum", "wordEn": "name", "tip": "Like ee in see, cut short.", "group": "vowel", "code": "C-29"}, {"ch": "ㅐ", "rr": "ae", "name": "애", "nameRr": "ae", "word": "개", "wordRr": "gae", "wordEn": "dog", "tip": "Like e in bed. In modern Seoul ㅐ and ㅔ sound the same — only the spelling tells them apart.", "group": "compound vowel", "code": "C-30"}, {"ch": "ㅒ", "rr": "yae", "name": "얘", "nameRr": "yae", "word": "얘기", "wordRr": "yaegi", "wordEn": "story · talk", "tip": "y + ae — like ye in yes.", "group": "compound vowel", "code": "C-31"}, {"ch": "ㅔ", "rr": "e", "name": "에", "nameRr": "e", "word": "네", "wordRr": "ne", "wordEn": "yes", "tip": "Like e in bed. Same sound as ㅐ in modern Seoul speech.", "group": "compound vowel", "code": "C-32"}, {"ch": "ㅖ", "rr": "ye", "name": "예", "nameRr": "ye", "word": "예", "wordRr": "ye", "wordEn": "yes (formal)", "tip": "Like yeah — the polite 'yes'.", "group": "compound vowel", "code": "C-33"}, {"ch": "ㅘ", "rr": "wa", "name": "와", "nameRr": "wa", "word": "화장실", "wordRr": "hwajangsil", "wordEn": "restroom", "tip": "ㅗ + ㅏ = wa, like wa in water (no t).", "group": "compound vowel", "code": "C-34"}, {"ch": "ㅙ", "rr": "wae", "name": "왜", "nameRr": "wae", "word": "왜", "wordRr": "wae", "wordEn": "why", "tip": "ㅗ + ㅐ = wae — like we in wet (in modern Seoul ㅙ = ㅞ = ㅚ).", "group": "compound vowel", "code": "C-35"}, {"ch": "ㅚ", "rr": "oe", "name": "외", "nameRr": "oe", "word": "회", "wordRr": "hoe", "wordEn": "raw fish", "tip": "Written 'oe'. In modern Seoul it is said like we in wet: 회 [hwe].", "group": "compound vowel", "code": "C-36"}, {"ch": "ㅝ", "rr": "wo", "name": "워", "nameRr": "wo", "word": "뭐", "wordRr": "mwo", "wordEn": "what", "tip": "ㅜ + ㅓ = wo — like 'wor' in word (no r).", "group": "compound vowel", "code": "C-37"}, {"ch": "ㅞ", "rr": "we", "name": "웨", "nameRr": "we", "word": "웨이팅", "wordRr": "weiting", "wordEn": "waiting list", "tip": "Like we in wet.", "group": "compound vowel", "code": "C-38"}, {"ch": "ㅟ", "rr": "wi", "name": "위", "nameRr": "wi", "word": "위", "wordRr": "wi", "wordEn": "above · stomach", "tip": "Like we in swing.", "group": "compound vowel", "code": "C-39"}, {"ch": "ㅢ", "rr": "ui", "name": "의", "nameRr": "ui", "word": "의사", "wordRr": "uisa", "wordEn": "doctor", "tip": "Say ㅡ then ㅣ quickly. At the start: [ui]. After a consonant: [i] 희망 [himang]. As the particle 의: [e].", "group": "compound vowel", "code": "C-40"}];
+  var PHRASES = [{"kr": "안녕하세요.", "rr": "annyeonghaseyo.", "en": "Hello.", "cat": "On the street & getting around"}, {"kr": "감사합니다.", "rr": "gamsahamnida.", "en": "Thank you.", "cat": "On the street & getting around"}, {"kr": "죄송합니다.", "rr": "joesonghamnida.", "en": "I'm sorry.", "cat": "On the street & getting around"}, {"kr": "실례합니다.", "rr": "sillyehamnida.", "en": "Excuse me.", "cat": "On the street & getting around"}, {"kr": "네. / 아니요.", "rr": "ne. / aniyo.", "en": "Yes. / No.", "cat": "On the street & getting around"}, {"kr": "화장실이 어디예요?", "rr": "hwajangsiri eodiyeyo?", "en": "Where is the restroom?", "cat": "On the street & getting around"}, {"kr": "지하철역이 어디예요?", "rr": "jihacheollyeogi eodiyeyo?", "en": "Where is the subway station?", "cat": "On the street & getting around"}, {"kr": "공항버스는 어디서 타요?", "rr": "gonghangbeoseuneun eodiseo tayo?", "en": "Where do I catch the airport bus?", "cat": "On the street & getting around"}, {"kr": "이 주소로 가 주세요.", "rr": "i jusoro ga juseyo.", "en": "Please take me to this address.", "cat": "On the street & getting around"}, {"kr": "여기서 세워 주세요.", "rr": "yeogiseo sewo juseyo.", "en": "Please stop here.", "cat": "On the street & getting around"}, {"kr": "얼마나 걸려요?", "rr": "eolmana geollyeoyo?", "en": "How long does it take?", "cat": "On the street & getting around"}, {"kr": "영어로 말해 주세요.", "rr": "yeongeoro malhae juseyo.", "en": "Please speak in English.", "cat": "On the street & getting around"}, {"kr": "아메리카노 한 잔 주세요.", "rr": "americano han jan juseyo.", "en": "One americano, please.", "cat": "At the café"}, {"kr": "아이스 라떼 한 잔 주세요.", "rr": "aiseu ratte han jan juseyo.", "en": "One iced latte, please.", "cat": "At the café"}, {"kr": "덜 달게 해 주세요.", "rr": "deol dalge hae juseyo.", "en": "Less sweet, please.", "cat": "At the café"}, {"kr": "샷 추가해 주세요.", "rr": "syat chuga hae juseyo.", "en": "One extra shot, please.", "cat": "At the café"}, {"kr": "디카페인으로 주세요.", "rr": "dikapeineuro juseyo.", "en": "Decaf, please.", "cat": "At the café"}, {"kr": "오트밀크로 바꿔 주세요.", "rr": "oteumilkeuro bakkwo juseyo.", "en": "Oat milk instead, please.", "cat": "At the café"}, {"kr": "포장해 주세요.", "rr": "pojanghae juseyo.", "en": "To go, please.", "cat": "At the café"}, {"kr": "여기서 마실게요.", "rr": "yeogiseo masilgeyo.", "en": "For here, please.", "cat": "At the café"}, {"kr": "텀블러에 담아 주세요.", "rr": "teombeulleoe dama juseyo.", "en": "Could you put it in my tumbler?", "cat": "At the café"}, {"kr": "콘센트 있는 자리 있나요?", "rr": "konseonteu inneun jari innayo?", "en": "Is there a seat with a power outlet?", "cat": "At the café"}, {"kr": "와이파이 비밀번호가 뭐예요?", "rr": "waipai bimilbeonhoga mwoyeyo?", "en": "What's the Wi-Fi password?", "cat": "At the café"}, {"kr": "계산해 주세요.", "rr": "gyesanhae juseyo.", "en": "The bill, please.", "cat": "At the café"}, {"kr": "두 명이요.", "rr": "du myeongiyo.", "en": "Table for two.", "cat": "At the restaurant"}, {"kr": "이거 주세요.", "rr": "igeo juseyo.", "en": "I'll have this one.", "cat": "At the restaurant"}, {"kr": "뭐가 맛있어요?", "rr": "mwoga masisseoyo?", "en": "What's good here?", "cat": "At the restaurant"}, {"kr": "추천해 주세요.", "rr": "chucheonhae juseyo.", "en": "What do you recommend?", "cat": "At the restaurant"}, {"kr": "안 매운 걸로 주세요.", "rr": "an maeun geollo juseyo.", "en": "Not spicy, please.", "cat": "At the restaurant"}, {"kr": "덜 맵게 해 주세요.", "rr": "deol maepge hae juseyo.", "en": "Please make it mild.", "cat": "At the restaurant"}, {"kr": "채식 메뉴 있어요?", "rr": "chaesik menyu isseoyo?", "en": "Do you have vegetarian options?", "cat": "At the restaurant"}, {"kr": "반찬 더 주세요.", "rr": "banchan deo juseyo.", "en": "More side dishes, please.", "cat": "At the restaurant"}, {"kr": "물 좀 주세요.", "rr": "mul jom juseyo.", "en": "Water, please.", "cat": "At the restaurant"}, {"kr": "이거 뭐예요?", "rr": "igeo mwoyeyo?", "en": "What is this?", "cat": "At the restaurant"}, {"kr": "남기고 포장해 주세요.", "rr": "namgigo pojanghae juseyo.", "en": "Could I take the rest to go?", "cat": "At the restaurant"}, {"kr": "따로 계산해 주세요.", "rr": "ttaro gyesanhae juseyo.", "en": "Separate checks, please.", "cat": "At the restaurant"}, {"kr": "이거 얼마예요?", "rr": "igeo eolmayeyo?", "en": "How much is this?", "cat": "Shopping"}, {"kr": "더 큰 사이즈 있어요?", "rr": "deo keun saijeu isseoyo?", "en": "Do you have a bigger size?", "cat": "Shopping"}, {"kr": "이거 입어 봐도 돼요?", "rr": "igeo ibeo bwado dwaeyo?", "en": "Can I try this on?", "cat": "Shopping"}, {"kr": "다른 색 있어요?", "rr": "dareun saek isseoyo?", "en": "Do you have another color?", "cat": "Shopping"}, {"kr": "카드 돼요?", "rr": "kadeu dwaeyo?", "en": "Do you take card?", "cat": "Shopping"}, {"kr": "면세 되나요?", "rr": "myeonse doenayo?", "en": "Is this tax-free?", "cat": "Shopping"}, {"kr": "영수증 주세요.", "rr": "yeongsujeung juseyo.", "en": "Receipt, please.", "cat": "Shopping"}, {"kr": "봉투 필요 없어요.", "rr": "bongtu piryo eopseoyo.", "en": "No bag, thanks.", "cat": "Shopping"}, {"kr": "구경만 할게요.", "rr": "gugyeongman halgeyo.", "en": "I'm just looking.", "cat": "Shopping"}, {"kr": "어디서 살 수 있어요?", "rr": "eodiseo sal su isseoyo?", "en": "Where can I buy this?", "cat": "Shopping"}, {"kr": "교환할 수 있어요?", "rr": "gyohwanhal su isseoyo?", "en": "Can I exchange this?", "cat": "Shopping"}, {"kr": "할인 있어요?", "rr": "harin isseoyo?", "en": "Is there a discount?", "cat": "Shopping"}, {"kr": "예약하고 싶어요.", "rr": "yeyakago sipeoyo.", "en": "I'd like to make an appointment.", "cat": "Skin clinic & Olive Young"}, {"kr": "피부과에 가고 싶어요.", "rr": "pibugwae gago sipeoyo.", "en": "I'd like to go to a dermatology clinic.", "cat": "Skin clinic & Olive Young"}, {"kr": "상담 먼저 받고 싶어요.", "rr": "sangdam meonjeo batgo sipeoyo.", "en": "I'd like a consultation first.", "cat": "Skin clinic & Olive Young"}, {"kr": "여드름 치료 받고 싶어요.", "rr": "yeodeureum chiryo badgo sipeoyo.", "en": "I'd like acne treatment.", "cat": "Skin clinic & Olive Young"}, {"kr": "피부가 민감해요.", "rr": "pibuga mingamhaeyo.", "en": "My skin is sensitive.", "cat": "Skin clinic & Olive Young"}, {"kr": "지성 피부예요.", "rr": "jiseong pibuyeyo.", "en": "I have oily skin.", "cat": "Skin clinic & Olive Young"}, {"kr": "건성 피부예요.", "rr": "geonseong pibuyeyo.", "en": "I have dry skin.", "cat": "Skin clinic & Olive Young"}, {"kr": "이거 알레르기가 있어요.", "rr": "igeo allereugiga isseoyo.", "en": "I'm allergic to this.", "cat": "Skin clinic & Olive Young"}, {"kr": "영어 할 수 있는 직원 있나요?", "rr": "yeongeo hal su inneun jikwon innayo?", "en": "Is there an English-speaking staff member?", "cat": "Skin clinic & Olive Young"}, {"kr": "선크림 추천해 주세요.", "rr": "seonkeurim chucheonhae juseyo.", "en": "Can you recommend a sunscreen?", "cat": "Skin clinic & Olive Young"}, {"kr": "이거 재고 있나요?", "rr": "igeo jaego innayo?", "en": "Do you have this in stock?", "cat": "Skin clinic & Olive Young"}, {"kr": "이 성분이 뭐예요?", "rr": "i seongbuni mwoyeyo?", "en": "What is this ingredient?", "cat": "Skin clinic & Olive Young"}];
+  var ROUND = 10;
+  var state = {mode:"read", q:[], i:0, score:0, answered:false, modeLabel:{}};
+
+  var $ = function(id){ return document.getElementById(id); };
+  var qcount=$("qcount"), qscore=$("qscore"), qprog=$("qprog"), qhint=$("qhint"), qbig=$("qbig"),
+      qsub=$("qsub"), qplay=$("qplay"), qopts=$("qopts"), qfb=$("qfb"), qnext=$("qnext"), qskip=$("qskip"),
+      quizEl=$("quiz"), resultEl=$("result"), rscore=$("rscore"), rmsg=$("rmsg");
+
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  /* ── speech ── */
+  var koVoice = null;
+  function loadVoices(){
+    if(!("speechSynthesis" in window)) return;
+    var vs = window.speechSynthesis.getVoices() || [];
+    for(var i=0;i<vs.length;i++){ if((vs[i].lang||"").toLowerCase().indexOf("ko")===0){ koVoice=vs[i]; break; } }
+  }
+  if("speechSynthesis" in window){ loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+  function speak(text){
+    if(!("speechSynthesis" in window)) return false;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR"; u.rate = 0.75; u.pitch = 1;
+      if(koVoice) u.voice = koVoice;
+      window.speechSynthesis.speak(u);
+      return true;
+    }catch(e){ return false; }
+  }
+
+  /* ── build a round ── */
+  function makeRound(mode){
+    var q = [];
+    if(mode === "read"){
+      var pool = shuffle(LETTERS).slice(0, ROUND);
+      pool.forEach(function(L){
+        var others = LETTERS.filter(function(x){ return x.rr !== L.rr; });
+        var opts = shuffle([L.rr].concat(shuffle(others).slice(0,3).map(function(x){ return x.rr; })));
+        q.push({type:"read", letter:L, options:opts, answer:L.rr});
+      });
+    } else if(mode === "listen"){
+      var pool2 = shuffle(LETTERS).slice(0, ROUND);
+      pool2.forEach(function(L){
+        var others = LETTERS.filter(function(x){ return x.ch !== L.ch; });
+        var opts = shuffle([L.ch].concat(shuffle(others).slice(0,3).map(function(x){ return x.ch; })));
+        q.push({type:"listen", letter:L, options:opts, answer:L.ch});
+      });
+    } else {
+      var pool3 = shuffle(PHRASES).slice(0, ROUND);
+      pool3.forEach(function(P){
+        var others = PHRASES.filter(function(x){ return x.en !== P.en; });
+        var opts = shuffle([P.en].concat(shuffle(others).slice(0,3).map(function(x){ return x.en; })));
+        q.push({type:"phrase", phrase:P, options:opts, answer:P.en});
+      });
+    }
+    return q;
+  }
+
+  function setTabs(mode){
+    document.querySelectorAll(".tab").forEach(function(t){
+      t.setAttribute("aria-pressed", t.getAttribute("data-mode") === mode ? "true" : "false");
+    });
+  }
+
+  function start(mode){
+    state.mode = mode; state.q = makeRound(mode); state.i = 0; state.score = 0;
+    setTabs(mode);
+    quizEl.classList.remove("hidden"); resultEl.classList.add("hidden");
+    render();
+  }
+
+  function render(){
+    state.answered = false;
+    var item = state.q[state.i];
+    qcount.textContent = "Question " + (state.i+1) + " of " + state.q.length;
+    qscore.textContent = "Score " + state.score;
+    qprog.style.width = ((state.i) / state.q.length * 100) + "%";
+    qfb.className = "feedback"; qfb.innerHTML = "";
+    qnext.disabled = true; qnext.textContent = "Next question →";
+    qskip.disabled = false;
+    qopts.className = "options"; qopts.innerHTML = "";
+    qplay.classList.add("hidden"); qsub.textContent = ""; qbig.className = "big";
+
+    if(item.type === "read"){
+      qhint.textContent = "Which sound is this letter?";
+      qbig.textContent = item.letter.ch;
+      item.options.forEach(function(o){
+        var b = document.createElement("button");
+        b.className = "opt"; b.type = "button"; b.textContent = o; b.dataset.val = o;
+        b.addEventListener("click", function(){ answer(b, o); });
+        qopts.appendChild(b);
+      });
+    } else if(item.type === "listen"){
+      qhint.textContent = "Listen — which letter is it?";
+      qbig.textContent = "♪";
+      qbig.style.fontFamily = "'Inter', sans-serif";
+      qopts.className = "options jamo";
+      qsub.textContent = "Hear the letter's Korean name, then pick the letter below.";
+      qplay.classList.remove("hidden");
+      qplay.querySelector("span").textContent = "Play the sound";
+      item.options.forEach(function(o){
+        var b = document.createElement("button");
+        b.className = "opt jamo"; b.type = "button"; b.textContent = o; b.dataset.val = o;
+        b.addEventListener("click", function(){ answer(b, o); });
+        qopts.appendChild(b);
+      });
+      qplay.onclick = function(){
+        var ok = speak(item.letter.name);
+        qplay.querySelector("span").textContent = ok ? "Play again" : "Audio not available on this device";
+      };
+      setTimeout(function(){ speak(item.letter.name); }, 350);
+    } else {
+      qhint.textContent = "What does this phrase mean?";
+      qbig.className = "big phrase"; qbig.textContent = item.phrase.kr;
+      item.options.forEach(function(o){
+        var b = document.createElement("button");
+        b.className = "opt"; b.type = "button"; b.textContent = o; b.dataset.val = o;
+        b.addEventListener("click", function(){ answer(b, o); });
+        qopts.appendChild(b);
+      });
+    }
+  }
+
+  function answer(btn, val){
+    if(state.answered) return;
+    state.answered = true;
+    var item = state.q[state.i];
+    var correct = (val === item.answer);
+    if(correct) state.score++;
+    qscore.textContent = "Score " + state.score;
+    var nodes = qopts.querySelectorAll(".opt");
+    for(var i=0;i<nodes.length;i++){
+      var n = nodes[i]; n.disabled = true;
+      if(n.dataset.val === item.answer) n.classList.add("correct");
+      else if(n === btn) n.classList.add("wrong");
+    }
+    qfb.className = "feedback show" + (correct ? "" : " bad");
+    var head = correct ? "정답! Correct." : "Not quite — the answer is highlighted.";
+    var body = "";
+    if(item.type === "read"){
+      var L = item.letter;
+      body = "<span class='kr'>" + esc(L.ch) + " " + esc(L.name) + "</span> <i>(" + esc(L.nameRr) + ")</i> — " + esc(L.rr) +
+             ". Example: <span class='kr'>" + esc(L.word) + "</span> <i>" + esc(L.wordRr) + "</i> (" + esc(L.wordEn) + "). " + esc(L.tip);
+    } else if(item.type === "listen"){
+      var L2 = item.letter;
+      body = "You heard <span class='kr'>" + esc(L2.name) + "</span> — the name of <span class='kr'>" + esc(L2.ch) + "</span> (" + esc(L2.rr) + "). Example: <span class='kr'>" + esc(L2.word) + "</span> <i>" + esc(L2.wordRr) + "</i> (" + esc(L2.wordEn) + ").";
+    } else {
+      var P = item.phrase;
+      body = "<span class='kr'>" + esc(P.kr) + "</span> <i>" + esc(P.rr) + "</i> — “" + esc(P.en) + "”";
+    }
+    qfb.innerHTML = "<div class='fh'>" + head + "</div><div class='fb'>" + body + "</div>";
+    qnext.disabled = false; qskip.disabled = true;
+    qnext.textContent = (state.i === state.q.length - 1) ? "See my score →" : "Next question →";
+  }
+
+  function next(){
+    if(state.i >= state.q.length - 1){ finish(); return; }
+    state.i++; render();
+  }
+
+  function finish(){
+    quizEl.classList.add("hidden");
+    resultEl.classList.remove("hidden");
+    rscore.innerHTML = state.score + "<span>/" + state.q.length + "</span>";
+    var pct = state.score / state.q.length;
+    if(pct === 1) rmsg.textContent = "Perfect round. Switch mode and keep the streak going.";
+    else if(pct >= 0.8) rmsg.textContent = "Excellent — you can read this alphabet. Try the other modes.";
+    else if(pct >= 0.5) rmsg.textContent = "Good start. The tips in each answer are the fastest fix — play one more round.";
+    else rmsg.textContent = "Keep going — open the cheat sheet below, skim the letters, then try again.";
+    state.i = state.q.length;
+    qprog.style.width = "100%";
+    resultEl.scrollIntoView({behavior:"smooth", block:"center"});
+    if(window.goatcounter && window.goatcounter.count){
+      try{ window.goatcounter.count({path:"/hangul-quiz/round-complete-"+state.mode, title:"Hangul quiz round complete — "+state.mode, event:true}); }catch(e){}
+    }
+  }
+
+  /* ── wiring ── */
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){ start(t.getAttribute("data-mode")); });
+  });
+  qnext.addEventListener("click", next);
+  qskip.addEventListener("click", function(){ if(!state.answered){ state.answered = true;
+      var item = state.q[state.i]; var nodes = qopts.querySelectorAll(".opt");
+      for(var i=0;i<nodes.length;i++){ nodes[i].disabled = true; if(nodes[i].dataset.val === item.answer) nodes[i].classList.add("correct"); }
+      qnext.disabled = false; qskip.disabled = true;
+      qnext.textContent = (state.i === state.q.length - 1) ? "See my score →" : "Next question →";
+      qfb.className = "feedback show bad"; qfb.innerHTML = "<div class='fh'>Skipped</div><div class='fb'>The answer is highlighted above.</div>";
+    } });
+  $("ragain").addEventListener("click", function(){ start(state.mode); });
+  $("rswitch").addEventListener("click", function(){
+    var order = ["read","listen","phrase"]; var nx = order[(order.indexOf(state.mode)+1)%3]; start(nx);
+  });
+
+  /* cheat-sheet grid */
+  var rg = $("refgrid");
+  LETTERS.forEach(function(L){
+    var d = document.createElement("div"); d.className = "cell";
+    d.innerHTML = "<div class='ch'>" + esc(L.ch) + "</div><div class='rv'>" + esc(L.rr) + "</div><div class='nm'>" + esc(L.nameRr) + "</div>";
+    rg.appendChild(d);
+  });
+
+  start("read");
+})();
+</script>
+</body>
+</html>
