@@ -18,7 +18,7 @@ s = s.replace('content="KoraKit Lab Shop — 55 Digital Kits, 3 Chrome Extension
 s = s.replace('content="55 digital kits and 3 Chrome extensions (58 products) plus 23 free calculators. Etsy and Airbnb profit spreadsheets, browser tools, K-beauty guides, creator hook vaults. Instant download from $7.90."',
               'content="62 digital kits and 3 live Chrome extensions (65 products) plus 23 free calculators. Launch Sale through Dec 27: 70% off top kits from $2.90. Excel &amp; Google Sheets, instant download."')
 s = s.replace('content="KoraKit Lab — 55 practical digital kits and Chrome extensions, instant download from $7.90 to $29"',
-              'content="KoraKit Lab — 62 practical digital kits and Chrome extensions, Launch Sale 70% off from $2.90 through Dec 27"')
+              'content="KoraKit Lab — 62 practical digital kits and Chrome extensions, Excel &amp; Google Sheets workbooks from $7.90"')
 s = s.replace('content="Every KoraKit Lab product in one place: 55 digital kits, 3 Chrome extensions (58 products) and 23 free interactive calculators. Instant download, $7.90–$29."',
               'content="Every KoraKit Lab product in one place: 62 digital kits, 3 live Chrome extensions (65 products) and 23 free interactive calculators. 70% launch sale from $2.90 through Dec 27."')
 s = s.replace('content="KoraKit Lab product hub — 55 digital kits, 3 Chrome extensions and 23 free calculators"',
@@ -106,15 +106,15 @@ cards_html = '''
           <img class="card-prev" src="assets/previews/kit-60.webp" width="640" height="480" loading="lazy" decoding="async" alt="Cleaning Business OS 2026 — profit dashboard preview (Excel &amp; Google Sheets)" />
           <div class="tag-row">
             <span class="cat"><i class="dot c-agency"></i>Small Business &amp; Agencies</span>
-            <span class="price">$3.87 <s>$12.90</s></span>
+            <span class="price">$12.90</span>
           </div>
           <h3>Cleaning Business — Clients, Jobs, Quotes, Team &amp; Profit OS (2026)</h3>
           <p>9-tab workbook (3,440 formulas): a 12-card profit dashboard, client &amp; recurring plan, job and time log, quotes and leads, cleaner hours &amp; pay, invoice aging and the What-If Scenario Studio.</p>
           <p class="spec">9 tabs &middot; 3,440 live formulas &middot; Excel &amp; Google Sheets &middot; 14-page PDF &middot; instant download</p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Payhip</span><span class="also">Launch Sale 70% off auto-applied &middot; also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
-          <a class="btn btn-primary" href="https://payhip.com/b/VXxJY?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-60-cleaning">Buy &mdash; $3.87 <s>$12.90</s></a>
+          <div class="meta"><span class="market">Payhip</span><span class="also">also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
+          <a class="btn btn-primary" href="https://payhip.com/b/VXxJY?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-60-cleaning">Buy &mdash; $12.90</a>
         </div>
       </article>
       <article class="card" id="kit-61-kdp" data-cat="creators" data-name="amazon kdp royalty, ads acos &amp; book profit os (2026)">
@@ -122,15 +122,15 @@ cards_html = '''
           <img class="card-prev" src="assets/previews/kit-61.webp" width="640" height="480" loading="lazy" decoding="async" alt="Amazon KDP Royalty, Ads ACOS &amp; Book Profit OS 2026 — dashboard preview (Excel &amp; Google Sheets)" />
           <div class="tag-row">
             <span class="cat"><i class="dot c-creators"></i>Creators &amp; Content</span>
-            <span class="price">$2.97 <s>$9.90</s></span>
+            <span class="price">$9.90</span>
           </div>
           <h3>Amazon KDP Royalty, Ads ACOS &amp; Book Profit OS (2026)</h3>
           <p>9-tab workbook (1,849 formulas): royalty &amp; KENP dashboard, book catalog, Amazon Ads ACOS tracker, expenses &amp; book profit, launch checklist and the What-If Scenario Studio.</p>
           <p class="spec">9 tabs &middot; 1,849 live formulas &middot; Excel &amp; Google Sheets &middot; 14-page PDF &middot; instant download</p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Payhip</span><span class="also">Launch Sale 70% off auto-applied &middot; also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
-          <a class="btn btn-primary" href="https://payhip.com/b/HqjF4?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-61-kdp">Buy &mdash; $2.97 <s>$9.90</s></a>
+          <div class="meta"><span class="market">Payhip</span><span class="also">also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
+          <a class="btn btn-primary" href="https://payhip.com/b/HqjF4?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-61-kdp">Buy &mdash; $9.90</a>
         </div>
       </article>
       <article class="card" id="kit-62-w2" data-cat="home" data-name="2026 w-2 tips &amp; overtime deduction tracker (schedule 1-a)">
@@ -138,7 +138,7 @@ cards_html = '''
           <img class="card-prev" src="assets/previews/kit-62.webp" width="640" height="480" loading="lazy" decoding="async" alt="2026 W-2 Tips &amp; Overtime Deduction Tracker — dashboard preview (Excel &amp; Google Sheets)" />
           <div class="tag-row">
             <span class="cat"><i class="dot c-home"></i>Home &amp; Family</span>
-            <span class="price">$2.97 <s>$9.90</s></span>
+            <span class="price">$9.90</span>
           </div>
           <h3>2026 W-2 Tips &amp; Overtime Deduction Tracker (Schedule 1-A)</h3>
           <p>9-tab workbook (2,439 formulas): shift &amp; tip log, overtime &amp; FLSA log, W-2 and paystub reconciliation, Schedule 1-A calculator, MAGI phase-out, monthly summary and the What-If Scenario Studio.</p>
@@ -146,8 +146,8 @@ cards_html = '''
           <p class="calc-link">Free calculator: <a href="./w2-tips-overtime-deduction-calculator.html">W-2 Tips &amp; Overtime Deduction Calculator &rarr;</a></p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Payhip</span><span class="also">Launch Sale 70% off auto-applied &middot; also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
-          <a class="btn btn-primary" href="https://payhip.com/b/W1ywp?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-62-w2">Buy &mdash; $2.97 <s>$9.90</s></a>
+          <div class="meta"><span class="market">Payhip</span><span class="also">also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
+          <a class="btn btn-primary" href="https://payhip.com/b/W1ywp?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-62-w2">Buy &mdash; $9.90</a>
         </div>
       </article>
       <article class="card" id="kit-63-education" data-cat="home" data-name="education freedom tax credit 2027 planner (irc §25f)">
@@ -155,7 +155,7 @@ cards_html = '''
           <img class="card-prev" src="assets/previews/kit-63.webp" width="640" height="480" loading="lazy" decoding="async" alt="Education Freedom Tax Credit 2027 Planner (IRC §25F) — dashboard preview (Excel &amp; Google Sheets)" />
           <div class="tag-row">
             <span class="cat"><i class="dot c-home"></i>Home &amp; Family</span>
-            <span class="price">$3.87 <s>$12.90</s></span>
+            <span class="price">$12.90</span>
           </div>
           <h3>Education Freedom Tax Credit 2027 Planner (IRC §25F)</h3>
           <p>9-tab workbook (797 formulas): SGO directory &amp; watchlist, 2027 contribution log, credit calculator &amp; cap, FIFO carryforward ledger, Form 8525 prep, a 2027&ndash;2032 tax plan and the What-If Scenario Studio.</p>
@@ -163,8 +163,8 @@ cards_html = '''
           <p class="calc-link">Free calculator: <a href="./education-freedom-tax-credit-calculator.html">Education Freedom Tax Credit Calculator (&sect;25F) &rarr;</a></p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Payhip</span><span class="also">Launch Sale 70% off auto-applied &middot; also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
-          <a class="btn btn-primary" href="https://payhip.com/b/kSX2i?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-63-education">Buy &mdash; $3.87 <s>$12.90</s></a>
+          <div class="meta"><span class="market">Payhip</span><span class="also">also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
+          <a class="btn btn-primary" href="https://payhip.com/b/kSX2i?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-63-education">Buy &mdash; $12.90</a>
         </div>
       </article>
       <article class="card" id="kit-64-sports" data-cat="home" data-name="sports betting &amp; prediction market tax tracker 2026 (90% loss cap)">
@@ -172,15 +172,15 @@ cards_html = '''
           <img class="card-prev" src="assets/previews/kit-64.webp" width="640" height="480" loading="lazy" decoding="async" alt="Sports Betting &amp; Prediction Market Tax Tracker 2026 — dashboard preview (Excel &amp; Google Sheets)" />
           <div class="tag-row">
             <span class="cat"><i class="dot c-home"></i>Home &amp; Family</span>
-            <span class="price">$3.87 <s>$12.90</s></span>
+            <span class="price">$12.90</span>
           </div>
           <h3>Sports Betting &amp; Prediction Market Tax Tracker 2026 (90% Loss Cap)</h3>
           <p>9-tab workbook (2,347 formulas): session log, W-2G &amp; 1099 reconciliation, wagering loss cap calculator (90% cap), Kalshi &amp; &sect;1256, schedule &amp; tax summary and the What-If Scenario Studio.</p>
           <p class="spec">9 tabs &middot; 2,347 live formulas &middot; Excel &amp; Google Sheets &middot; 14-page PDF &middot; instant download</p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Payhip</span><span class="also">Launch Sale 70% off auto-applied &middot; also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
-          <a class="btn btn-primary" href="https://payhip.com/b/ziJZt?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-64-sports">Buy &mdash; $3.87 <s>$12.90</s></a>
+          <div class="meta"><span class="market">Payhip</span><span class="also">also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
+          <a class="btn btn-primary" href="https://payhip.com/b/ziJZt?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-64-sports">Buy &mdash; $12.90</a>
         </div>
       </article>
       <article class="card" id="kit-65-adoption" data-cat="home" data-name="adoption tax credit command center 2026 (form 8839)">
@@ -188,15 +188,15 @@ cards_html = '''
           <img class="card-prev" src="assets/previews/kit-65.webp" width="640" height="480" loading="lazy" decoding="async" alt="Adoption Tax Credit Command Center 2026 (Form 8839) — dashboard preview (Excel &amp; Google Sheets)" />
           <div class="tag-row">
             <span class="cat"><i class="dot c-home"></i>Home &amp; Family</span>
-            <span class="price">$4.47 <s>$14.90</s></span>
+            <span class="price">$14.90</span>
           </div>
           <h3>Adoption Tax Credit Command Center 2026 (Form 8839)</h3>
           <p>9-tab workbook (859 formulas): child ledger, expense log, credit calculator, FIFO carryforward ledger, Form 8839 prep, MAGI &amp; phase-out, monthly summary and the What-If Scenario Studio.</p>
           <p class="spec">9 tabs &middot; 859 live formulas &middot; Excel &amp; Google Sheets &middot; 14-page PDF &middot; instant download</p>
         </div>
         <div class="card-foot">
-          <div class="meta"><span class="market">Payhip</span><span class="also">Launch Sale 70% off auto-applied &middot; also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
-          <a class="btn btn-primary" href="https://payhip.com/b/rTmjQ?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-65-adoption">Buy &mdash; $4.47 <s>$14.90</s></a>
+          <div class="meta"><span class="market">Payhip</span><span class="also">also on Etsy, Gumroad, Ko-fi &amp; Whop</span></div>
+          <a class="btn btn-primary" href="https://payhip.com/b/rTmjQ?utm_source=korakit_hub&amp;utm_medium=web&amp;utm_campaign=hub_catalog&amp;utm_content=product_card_cta&amp;utm_term=kits" target="_blank" rel="noopener" data-kit="kit-65-adoption">Buy &mdash; $14.90</a>
         </div>
       </article>
 '''

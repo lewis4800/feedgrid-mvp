@@ -1,0 +1,1517 @@
+{
+ "summary": {
+  "html_pages_total": 240,
+  "indexable_pages": 239,
+  "noindex_pages": [
+   "404.html"
+  ],
+  "sitemap_urls_core": 31,
+  "sitemap_urls_states": 208,
+  "sitemap_urls_total": 239,
+  "sitemap_index_children": [
+   "https://lewis4800.github.io/feedgrid-mvp/sitemap-core.xml",
+   "https://lewis4800.github.io/feedgrid-mvp/sitemap-states.xml"
+  ],
+  "NOTE_forbidden_copy_no_guard": 213,
+  "NOTE_forbidden_copy_pages": 213
+ },
+ "issues": {},
+ "notes": {
+  "forbidden_copy_pages": [
+   [
+    "401k-roth-ira-fire-retirement-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "airbnb-cohost-calculator.html",
+    {
+     "70%": 3
+    }
+   ],
+   [
+    "debt-snowball-avalanche-fire-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "restaurant-food-cost-calculator.html",
+    {
+     "70%": 7
+    }
+   ],
+   [
+    "states-airbnb/alabama-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/alaska-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/arizona-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/arkansas-airbnb-str-tax-calculator.html",
+    {
+     "70%": 3
+    }
+   ],
+   [
+    "states-airbnb/california-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/colorado-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/connecticut-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/delaware-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/district-of-columbia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/florida-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/georgia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/hawaii-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/idaho-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/illinois-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/index.html",
+    {
+     "70%": 1
+    }
+   ],
+   [
+    "states-airbnb/indiana-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/iowa-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/kansas-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/kentucky-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/louisiana-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/maine-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/maryland-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/massachusetts-airbnb-str-tax-calculator.html",
+    {
+     "70%": 3
+    }
+   ],
+   [
+    "states-airbnb/michigan-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/minnesota-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/mississippi-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/missouri-airbnb-str-tax-calculator.html",
+    {
+     "70%": 3
+    }
+   ],
+   [
+    "states-airbnb/montana-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/nebraska-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/nevada-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/new-hampshire-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/new-jersey-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/new-mexico-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/new-york-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/north-carolina-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/north-dakota-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/ohio-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/oklahoma-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/oregon-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/pennsylvania-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/rhode-island-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/south-carolina-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/south-dakota-airbnb-str-tax-calculator.html",
+    {
+     "70%": 3
+    }
+   ],
+   [
+    "states-airbnb/tennessee-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/texas-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/utah-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/vermont-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/virginia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/washington-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-airbnb/west-virginia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/wisconsin-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-airbnb/wyoming-airbnb-str-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/alabama-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/alaska-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/arizona-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/arkansas-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/california-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 15
+    }
+   ],
+   [
+    "states-mortgage/colorado-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/connecticut-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 9
+    }
+   ],
+   [
+    "states-mortgage/delaware-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/district-of-columbia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/florida-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/georgia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/hawaii-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/idaho-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/illinois-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/index.html",
+    {
+     "70%": 4
+    }
+   ],
+   [
+    "states-mortgage/indiana-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/iowa-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/kansas-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/kentucky-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/louisiana-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 3
+    }
+   ],
+   [
+    "states-mortgage/maine-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/maryland-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/massachusetts-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/michigan-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/minnesota-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/mississippi-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/missouri-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/montana-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/nebraska-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/nevada-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/new-hampshire-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/new-jersey-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/new-mexico-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/new-york-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/north-carolina-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/north-dakota-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/ohio-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/oklahoma-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/oregon-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/pennsylvania-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/rhode-island-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/south-carolina-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/south-dakota-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/tennessee-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/texas-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/utah-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/vermont-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-mortgage/virginia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/washington-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/west-virginia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/wisconsin-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-mortgage/wyoming-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/alabama-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/alaska-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/arizona-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/arkansas-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/california-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/colorado-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/connecticut-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/delaware-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/district-of-columbia-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/florida-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/georgia-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/hawaii-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/idaho-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/illinois-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/index.html",
+    {
+     "70%": 1
+    }
+   ],
+   [
+    "states-renovation/indiana-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/iowa-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/kansas-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/kentucky-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/louisiana-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/maine-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/maryland-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/massachusetts-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/michigan-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/minnesota-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/mississippi-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/missouri-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/montana-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/nebraska-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/nevada-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/new-hampshire-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/new-jersey-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/new-mexico-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/new-york-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/north-carolina-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/north-dakota-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/ohio-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/oklahoma-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/oregon-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/pennsylvania-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/rhode-island-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/south-carolina-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/south-dakota-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/tennessee-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/texas-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/utah-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/vermont-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/virginia-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/washington-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/west-virginia-home-renovation-cost-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states-renovation/wisconsin-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states-renovation/wyoming-home-renovation-cost-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/alabama-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/alaska-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/arizona-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/arkansas-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/california-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/colorado-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/connecticut-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/delaware-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/district-of-columbia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/florida-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/georgia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/hawaii-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/idaho-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/illinois-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/index.html",
+    {
+     "70%": 1
+    }
+   ],
+   [
+    "states/indiana-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/iowa-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/kansas-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/kentucky-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/louisiana-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/maine-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/maryland-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/massachusetts-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/michigan-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/minnesota-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/mississippi-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/missouri-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/montana-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/nebraska-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/nevada-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/new-hampshire-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/new-jersey-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/new-mexico-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/new-york-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/north-carolina-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/north-dakota-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/ohio-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/oklahoma-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/oregon-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/pennsylvania-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/rhode-island-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/south-carolina-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/south-dakota-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/tennessee-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/texas-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/utah-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/vermont-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/virginia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/washington-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/west-virginia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "states/wisconsin-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 6
+    }
+   ],
+   [
+    "states/wyoming-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 2
+    }
+   ],
+   [
+    "wedding-budget-vendor-calculator.html",
+    {
+     "70%": 3
+    }
+   ]
+  ],
+  "forbidden_copy_no_guard": [
+   "401k-roth-ira-fire-retirement-calculator.html",
+   "airbnb-cohost-calculator.html",
+   "debt-snowball-avalanche-fire-calculator.html",
+   "restaurant-food-cost-calculator.html",
+   "states-airbnb/alabama-airbnb-str-tax-calculator.html",
+   "states-airbnb/alaska-airbnb-str-tax-calculator.html",
+   "states-airbnb/arizona-airbnb-str-tax-calculator.html",
+   "states-airbnb/arkansas-airbnb-str-tax-calculator.html",
+   "states-airbnb/california-airbnb-str-tax-calculator.html",
+   "states-airbnb/colorado-airbnb-str-tax-calculator.html",
+   "states-airbnb/connecticut-airbnb-str-tax-calculator.html",
+   "states-airbnb/delaware-airbnb-str-tax-calculator.html",
+   "states-airbnb/district-of-columbia-airbnb-str-tax-calculator.html",
+   "states-airbnb/florida-airbnb-str-tax-calculator.html",
+   "states-airbnb/georgia-airbnb-str-tax-calculator.html",
+   "states-airbnb/hawaii-airbnb-str-tax-calculator.html",
+   "states-airbnb/idaho-airbnb-str-tax-calculator.html",
+   "states-airbnb/illinois-airbnb-str-tax-calculator.html",
+   "states-airbnb/index.html",
+   "states-airbnb/indiana-airbnb-str-tax-calculator.html",
+   "states-airbnb/iowa-airbnb-str-tax-calculator.html",
+   "states-airbnb/kansas-airbnb-str-tax-calculator.html",
+   "states-airbnb/kentucky-airbnb-str-tax-calculator.html",
+   "states-airbnb/louisiana-airbnb-str-tax-calculator.html",
+   "states-airbnb/maine-airbnb-str-tax-calculator.html",
+   "states-airbnb/maryland-airbnb-str-tax-calculator.html",
+   "states-airbnb/massachusetts-airbnb-str-tax-calculator.html",
+   "states-airbnb/michigan-airbnb-str-tax-calculator.html",
+   "states-airbnb/minnesota-airbnb-str-tax-calculator.html",
+   "states-airbnb/mississippi-airbnb-str-tax-calculator.html",
+   "states-airbnb/missouri-airbnb-str-tax-calculator.html",
+   "states-airbnb/montana-airbnb-str-tax-calculator.html",
+   "states-airbnb/nebraska-airbnb-str-tax-calculator.html",
+   "states-airbnb/nevada-airbnb-str-tax-calculator.html",
+   "states-airbnb/new-hampshire-airbnb-str-tax-calculator.html",
+   "states-airbnb/new-jersey-airbnb-str-tax-calculator.html",
+   "states-airbnb/new-mexico-airbnb-str-tax-calculator.html",
+   "states-airbnb/new-york-airbnb-str-tax-calculator.html",
+   "states-airbnb/north-carolina-airbnb-str-tax-calculator.html",
+   "states-airbnb/north-dakota-airbnb-str-tax-calculator.html",
+   "states-airbnb/ohio-airbnb-str-tax-calculator.html",
+   "states-airbnb/oklahoma-airbnb-str-tax-calculator.html",
+   "states-airbnb/oregon-airbnb-str-tax-calculator.html",
+   "states-airbnb/pennsylvania-airbnb-str-tax-calculator.html",
+   "states-airbnb/rhode-island-airbnb-str-tax-calculator.html",
+   "states-airbnb/south-carolina-airbnb-str-tax-calculator.html",
+   "states-airbnb/south-dakota-airbnb-str-tax-calculator.html",
+   "states-airbnb/tennessee-airbnb-str-tax-calculator.html",
+   "states-airbnb/texas-airbnb-str-tax-calculator.html",
+   "states-airbnb/utah-airbnb-str-tax-calculator.html",
+   "states-airbnb/vermont-airbnb-str-tax-calculator.html",
+   "states-airbnb/virginia-airbnb-str-tax-calculator.html",
+   "states-airbnb/washington-airbnb-str-tax-calculator.html",
+   "states-airbnb/west-virginia-airbnb-str-tax-calculator.html",
+   "states-airbnb/wisconsin-airbnb-str-tax-calculator.html",
+   "states-airbnb/wyoming-airbnb-str-tax-calculator.html",
+   "states-mortgage/alabama-mortgage-extra-payment-calculator.html",
+   "states-mortgage/alaska-mortgage-extra-payment-calculator.html",
+   "states-mortgage/arizona-mortgage-extra-payment-calculator.html",
+   "states-mortgage/arkansas-mortgage-extra-payment-calculator.html",
+   "states-mortgage/california-mortgage-extra-payment-calculator.html",
+   "states-mortgage/colorado-mortgage-extra-payment-calculator.html",
+   "states-mortgage/connecticut-mortgage-extra-payment-calculator.html",
+   "states-mortgage/delaware-mortgage-extra-payment-calculator.html",
+   "states-mortgage/district-of-columbia-mortgage-extra-payment-calculator.html",
+   "states-mortgage/florida-mortgage-extra-payment-calculator.html",
+   "states-mortgage/georgia-mortgage-extra-payment-calculator.html",
+   "states-mortgage/hawaii-mortgage-extra-payment-calculator.html",
+   "states-mortgage/idaho-mortgage-extra-payment-calculator.html",
+   "states-mortgage/illinois-mortgage-extra-payment-calculator.html",
+   "states-mortgage/index.html",
+   "states-mortgage/indiana-mortgage-extra-payment-calculator.html",
+   "states-mortgage/iowa-mortgage-extra-payment-calculator.html",
+   "states-mortgage/kansas-mortgage-extra-payment-calculator.html",
+   "states-mortgage/kentucky-mortgage-extra-payment-calculator.html",
+   "states-mortgage/louisiana-mortgage-extra-payment-calculator.html",
+   "states-mortgage/maine-mortgage-extra-payment-calculator.html",
+   "states-mortgage/maryland-mortgage-extra-payment-calculator.html",
+   "states-mortgage/massachusetts-mortgage-extra-payment-calculator.html",
+   "states-mortgage/michigan-mortgage-extra-payment-calculator.html",
+   "states-mortgage/minnesota-mortgage-extra-payment-calculator.html",
+   "states-mortgage/mississippi-mortgage-extra-payment-calculator.html",
+   "states-mortgage/missouri-mortgage-extra-payment-calculator.html",
+   "states-mortgage/montana-mortgage-extra-payment-calculator.html",
+   "states-mortgage/nebraska-mortgage-extra-payment-calculator.html",
+   "states-mortgage/nevada-mortgage-extra-payment-calculator.html",
+   "states-mortgage/new-hampshire-mortgage-extra-payment-calculator.html",
+   "states-mortgage/new-jersey-mortgage-extra-payment-calculator.html",
+   "states-mortgage/new-mexico-mortgage-extra-payment-calculator.html",
+   "states-mortgage/new-york-mortgage-extra-payment-calculator.html",
+   "states-mortgage/north-carolina-mortgage-extra-payment-calculator.html",
+   "states-mortgage/north-dakota-mortgage-extra-payment-calculator.html",
+   "states-mortgage/ohio-mortgage-extra-payment-calculator.html",
+   "states-mortgage/oklahoma-mortgage-extra-payment-calculator.html",
+   "states-mortgage/oregon-mortgage-extra-payment-calculator.html",
+   "states-mortgage/pennsylvania-mortgage-extra-payment-calculator.html",
+   "states-mortgage/rhode-island-mortgage-extra-payment-calculator.html",
+   "states-mortgage/south-carolina-mortgage-extra-payment-calculator.html",
+   "states-mortgage/south-dakota-mortgage-extra-payment-calculator.html",
+   "states-mortgage/tennessee-mortgage-extra-payment-calculator.html",
+   "states-mortgage/texas-mortgage-extra-payment-calculator.html",
+   "states-mortgage/utah-mortgage-extra-payment-calculator.html",
+   "states-mortgage/vermont-mortgage-extra-payment-calculator.html",
+   "states-mortgage/virginia-mortgage-extra-payment-calculator.html",
+   "states-mortgage/washington-mortgage-extra-payment-calculator.html",
+   "states-mortgage/west-virginia-mortgage-extra-payment-calculator.html",
+   "states-mortgage/wisconsin-mortgage-extra-payment-calculator.html",
+   "states-mortgage/wyoming-mortgage-extra-payment-calculator.html",
+   "states-renovation/alabama-home-renovation-cost-calculator.html",
+   "states-renovation/alaska-home-renovation-cost-calculator.html",
+   "states-renovation/arizona-home-renovation-cost-calculator.html",
+   "states-renovation/arkansas-home-renovation-cost-calculator.html",
+   "states-renovation/california-home-renovation-cost-calculator.html",
+   "states-renovation/colorado-home-renovation-cost-calculator.html",
+   "states-renovation/connecticut-home-renovation-cost-calculator.html",
+   "states-renovation/delaware-home-renovation-cost-calculator.html",
+   "states-renovation/district-of-columbia-home-renovation-cost-calculator.html",
+   "states-renovation/florida-home-renovation-cost-calculator.html",
+   "states-renovation/georgia-home-renovation-cost-calculator.html",
+   "states-renovation/hawaii-home-renovation-cost-calculator.html",
+   "states-renovation/idaho-home-renovation-cost-calculator.html",
+   "states-renovation/illinois-home-renovation-cost-calculator.html",
+   "states-renovation/index.html",
+   "states-renovation/indiana-home-renovation-cost-calculator.html",
+   "states-renovation/iowa-home-renovation-cost-calculator.html",
+   "states-renovation/kansas-home-renovation-cost-calculator.html",
+   "states-renovation/kentucky-home-renovation-cost-calculator.html",
+   "states-renovation/louisiana-home-renovation-cost-calculator.html",
+   "states-renovation/maine-home-renovation-cost-calculator.html",
+   "states-renovation/maryland-home-renovation-cost-calculator.html",
+   "states-renovation/massachusetts-home-renovation-cost-calculator.html",
+   "states-renovation/michigan-home-renovation-cost-calculator.html",
+   "states-renovation/minnesota-home-renovation-cost-calculator.html",
+   "states-renovation/mississippi-home-renovation-cost-calculator.html",
+   "states-renovation/missouri-home-renovation-cost-calculator.html",
+   "states-renovation/montana-home-renovation-cost-calculator.html",
+   "states-renovation/nebraska-home-renovation-cost-calculator.html",
+   "states-renovation/nevada-home-renovation-cost-calculator.html",
+   "states-renovation/new-hampshire-home-renovation-cost-calculator.html",
+   "states-renovation/new-jersey-home-renovation-cost-calculator.html",
+   "states-renovation/new-mexico-home-renovation-cost-calculator.html",
+   "states-renovation/new-york-home-renovation-cost-calculator.html",
+   "states-renovation/north-carolina-home-renovation-cost-calculator.html",
+   "states-renovation/north-dakota-home-renovation-cost-calculator.html",
+   "states-renovation/ohio-home-renovation-cost-calculator.html",
+   "states-renovation/oklahoma-home-renovation-cost-calculator.html",
+   "states-renovation/oregon-home-renovation-cost-calculator.html",
+   "states-renovation/pennsylvania-home-renovation-cost-calculator.html",
+   "states-renovation/rhode-island-home-renovation-cost-calculator.html",
+   "states-renovation/south-carolina-home-renovation-cost-calculator.html",
+   "states-renovation/south-dakota-home-renovation-cost-calculator.html",
+   "states-renovation/tennessee-home-renovation-cost-calculator.html",
+   "states-renovation/texas-home-renovation-cost-calculator.html",
+   "states-renovation/utah-home-renovation-cost-calculator.html",
+   "states-renovation/vermont-home-renovation-cost-calculator.html",
+   "states-renovation/virginia-home-renovation-cost-calculator.html",
+   "states-renovation/washington-home-renovation-cost-calculator.html",
+   "states-renovation/west-virginia-home-renovation-cost-calculator.html",
+   "states-renovation/wisconsin-home-renovation-cost-calculator.html",
+   "states-renovation/wyoming-home-renovation-cost-calculator.html",
+   "states/alabama-llc-vs-scorp-tax-calculator.html",
+   "states/alaska-llc-vs-scorp-tax-calculator.html",
+   "states/arizona-llc-vs-scorp-tax-calculator.html",
+   "states/arkansas-llc-vs-scorp-tax-calculator.html",
+   "states/california-llc-vs-scorp-tax-calculator.html",
+   "states/colorado-llc-vs-scorp-tax-calculator.html",
+   "states/connecticut-llc-vs-scorp-tax-calculator.html",
+   "states/delaware-llc-vs-scorp-tax-calculator.html",
+   "states/district-of-columbia-llc-vs-scorp-tax-calculator.html",
+   "states/florida-llc-vs-scorp-tax-calculator.html",
+   "states/georgia-llc-vs-scorp-tax-calculator.html",
+   "states/hawaii-llc-vs-scorp-tax-calculator.html",
+   "states/idaho-llc-vs-scorp-tax-calculator.html",
+   "states/illinois-llc-vs-scorp-tax-calculator.html",
+   "states/index.html",
+   "states/indiana-llc-vs-scorp-tax-calculator.html",
+   "states/iowa-llc-vs-scorp-tax-calculator.html",
+   "states/kansas-llc-vs-scorp-tax-calculator.html",
+   "states/kentucky-llc-vs-scorp-tax-calculator.html",
+   "states/louisiana-llc-vs-scorp-tax-calculator.html",
+   "states/maine-llc-vs-scorp-tax-calculator.html",
+   "states/maryland-llc-vs-scorp-tax-calculator.html",
+   "states/massachusetts-llc-vs-scorp-tax-calculator.html",
+   "states/michigan-llc-vs-scorp-tax-calculator.html",
+   "states/minnesota-llc-vs-scorp-tax-calculator.html",
+   "states/mississippi-llc-vs-scorp-tax-calculator.html",
+   "states/missouri-llc-vs-scorp-tax-calculator.html",
+   "states/montana-llc-vs-scorp-tax-calculator.html",
+   "states/nebraska-llc-vs-scorp-tax-calculator.html",
+   "states/nevada-llc-vs-scorp-tax-calculator.html",
+   "states/new-hampshire-llc-vs-scorp-tax-calculator.html",
+   "states/new-jersey-llc-vs-scorp-tax-calculator.html",
+   "states/new-mexico-llc-vs-scorp-tax-calculator.html",
+   "states/new-york-llc-vs-scorp-tax-calculator.html",
+   "states/north-carolina-llc-vs-scorp-tax-calculator.html",
+   "states/north-dakota-llc-vs-scorp-tax-calculator.html",
+   "states/ohio-llc-vs-scorp-tax-calculator.html",
+   "states/oklahoma-llc-vs-scorp-tax-calculator.html",
+   "states/oregon-llc-vs-scorp-tax-calculator.html",
+   "states/pennsylvania-llc-vs-scorp-tax-calculator.html",
+   "states/rhode-island-llc-vs-scorp-tax-calculator.html",
+   "states/south-carolina-llc-vs-scorp-tax-calculator.html",
+   "states/south-dakota-llc-vs-scorp-tax-calculator.html",
+   "states/tennessee-llc-vs-scorp-tax-calculator.html",
+   "states/texas-llc-vs-scorp-tax-calculator.html",
+   "states/utah-llc-vs-scorp-tax-calculator.html",
+   "states/vermont-llc-vs-scorp-tax-calculator.html",
+   "states/virginia-llc-vs-scorp-tax-calculator.html",
+   "states/washington-llc-vs-scorp-tax-calculator.html",
+   "states/west-virginia-llc-vs-scorp-tax-calculator.html",
+   "states/wisconsin-llc-vs-scorp-tax-calculator.html",
+   "states/wyoming-llc-vs-scorp-tax-calculator.html",
+   "wedding-budget-vendor-calculator.html"
+  ]
+ },
+ "page_findings": {}
+}

@@ -5,7 +5,7 @@
 - Site: https://lewis4800.github.io/feedgrid-mvp/
 - Product hub: https://lewis4800.github.io/feedgrid-mvp/kits.html
 - Publisher: KoraKit Lab (An Man), contact polo4800@gmail.com
-- Price range: free calculators $0; paid kits regular $7.90–$29, 70% Launch Sale through Dec 27, 2026 (Payhip auto-applies 70% off on kits 60–65, code FIRST10 on Gumroad/Payhip, Etsy sale FIRST10SALE70) → sale prices $2.90–$4.47 on the newest kits.
+- Price range: free calculators $0; paid kits $7.90–$29, one-time purchase (no subscription).
 - Format: Excel 2016+ and Google Sheets (no macros), plus a 14-page PDF playbook; Chrome extensions run locally in the browser.
 - Delivery: instant download after checkout. No account, no subscription.
 - Bonus (2026-12-24): N°55, N°57, N°58 and N°42 include a free 15–20-page Printable Companion Workbook (PDF, US Letter — fill-in worksheets and checklists), attached to the download on Etsy and Payhip.
@@ -57,17 +57,17 @@
 
 ## Paid digital kits (62 digital kits + 3 live Chrome extensions; checkout links on kits.html)
 
-Each kit is a 9-tab Excel/Google Sheets workbook (0 formula errors verified) plus a 14-page PDF playbook. Launch Sale through Dec 27, 2026 — newest kits 60–65 at 70% off:
+Each kit is a 9-tab Excel/Google Sheets workbook (0 formula errors verified) plus a 14-page PDF playbook. Newest kits 60–65:
 
-- N°60 Cleaning Business — Clients, Jobs, Quotes, Team & Profit OS (2026) — $12.90 → $3.87: https://payhip.com/b/VXxJY
-- N°61 Amazon KDP Royalty, Ads ACOS & Book Profit OS (2026) — $9.90 → $2.97: https://payhip.com/b/HqjF4
-- N°62 2026 W-2 Tips & Overtime Deduction Tracker (Schedule 1-A) — $9.90 → $2.97: https://payhip.com/b/W1ywp
-- N°63 Education Freedom Tax Credit 2027 Planner (IRC §25F) — $12.90 → $3.87: https://payhip.com/b/kSX2i
-- N°64 Sports Betting & Prediction Market Tax Tracker 2026 (90% Loss Cap) — $12.90 → $3.87: https://payhip.com/b/ziJZt
-- N°65 Adoption Tax Credit Command Center 2026 (Form 8839) — $14.90 → $4.47: https://payhip.com/b/rTmjQ
-- N°55 Personal Finance, Net Worth, Debt Snowball & FIRE OS — $11.90 → $2.90: https://payhip.com/b/bHxUR
-- N°56 Small Business Bookkeeping, Cash Flow & Quarterly Tax OS — $12.90 → $3.90: https://payhip.com/b/R4OFL
-- N°59 Reseller Inventory, Cross-Listing & Flip Profit OS — $11.90 → $3.90: https://payhip.com/b/kYi4s
+- N°60 Cleaning Business — Clients, Jobs, Quotes, Team & Profit OS (2026) — $12.90: https://payhip.com/b/VXxJY
+- N°61 Amazon KDP Royalty, Ads ACOS & Book Profit OS (2026) — $9.90: https://payhip.com/b/HqjF4
+- N°62 2026 W-2 Tips & Overtime Deduction Tracker (Schedule 1-A) — $9.90: https://payhip.com/b/W1ywp
+- N°63 Education Freedom Tax Credit 2027 Planner (IRC §25F) — $12.90: https://payhip.com/b/kSX2i
+- N°64 Sports Betting & Prediction Market Tax Tracker 2026 (90% Loss Cap) — $12.90: https://payhip.com/b/ziJZt
+- N°65 Adoption Tax Credit Command Center 2026 (Form 8839) — $14.90: https://payhip.com/b/rTmjQ
+- N°55 Personal Finance, Net Worth, Debt Snowball & FIRE OS — $11.90: https://payhip.com/b/bHxUR
+- N°56 Small Business Bookkeeping, Cash Flow & Quarterly Tax OS — $12.90: https://payhip.com/b/R4OFL
+- N°59 Reseller Inventory, Cross-Listing & Flip Profit OS — $11.90: https://payhip.com/b/kYi4s
 - Full catalog with prices, specs, free calculators and filters: https://lewis4800.github.io/feedgrid-mvp/kits.html
 - High-ticket bundle — Ultimate All-in-One Small Business & Tax OS (26 workbooks, 211 tabs, 55,211 formulas, 378 PDF pages; $49 launch / $129 standard): https://korakitlab.etsy.com/listing/4646692331
 - High-ticket bundle — Agency, Bookkeeper & Accountant White-Label Client Vault (62 workbooks in 5 ZIP parts + commercial license, 431 tabs, 88,092 formulas, 995 PDF pages; $149 launch / $349 standard): https://korakitlab.etsy.com/listing/4646689910
@@ -91,7 +91,7 @@ Chrome extensions (live on Chrome Web Store / Microsoft Edge Add-ons, run locall
 - Are the spreadsheets Excel or Google Sheets? Both. Every workbook opens in Excel 2016+ and imports to Google Sheets without macros.
 - How are the files delivered? Instantly after checkout through the marketplace you buy from (Etsy, Gumroad, Payhip, Ko-fi, Whop, itch.io, Teachers Pay Teachers, Buy Me a Coffee). No shipping and no waiting.
 - Is there a subscription? No. Each kit is a one-time purchase; the free calculators stay free with no signup and no email.
-- What does the Launch Sale cost? 70% off top kits through Dec 27, 2026: $2.97–$4.47 for kits 60–65, $2.90–$3.90 for kits 55, 56 and 59. Payhip applies the discount automatically on kits 60–65 (no code); use code FIRST10 on Gumroad/Payhip for the other kits; Etsy sale code FIRST10SALE70.
+- What do the kits cost? Regular prices are $7.90–$29 one-time: kits 60–65 $9.90–$14.90, and kits 55, 56 and 59 $11.90–$12.90. Same price on Payhip, Etsy, Gumroad, Ko-fi and Whop; no subscription.
 - Do the calculators send my data anywhere? No. Nothing you type leaves your browser. Pages load Google Fonts and a cookieless GoatCounter pageview counter (no personal data, no ads).
 - What if a file does not open? Email polo4800@gmail.com with your order number within 30 days and we fix or replace the file free of charge.
 

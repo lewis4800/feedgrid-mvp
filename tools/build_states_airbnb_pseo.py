@@ -37,7 +37,7 @@ HUB_URL = SITE + "/states-airbnb/index.html"
 ETSY_LISTING = "https://korakitlab.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost"
 KO_FI = "https://ko-fi.com/s/3b7522ee9b"
 PAYHIP = "https://payhip.com/b/0I467"
-SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
+SALE_LABEL = "Etsy &mdash; regular price"
 AIRBNB_PAGE = "airbnb-str-tax-depreciation-calculator.html"
 
 
@@ -150,9 +150,7 @@ EXTRA_CSS = r"""
 def res_cta_html(r, sd):
     return """
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
-          <a class="rc-sale" href="__ETSY__" target="_blank" rel="noopener">__SALE__ &rarr;</a>
-          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$10.90</s> &rarr; <b>$8.72</b></p>
-          <div class="rc-k">N&deg;42 &middot; Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS &middot; $10.90 Launch Price</div>
+          <div class="rc-k">N&deg;42 &middot; Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS &middot; $10.90</div>
           <p class="rc-line">Cost segregation drops your __STATE__ Schedule E to <b id="rcLoss">__LOSS__</b> with <b id="rcDep">__DEP__</b> of year-1 depreciation &mdash; a <b id="rcSwing">__SWING__</b> tax swing against 27.5-year straight line alone. The full OS runs 18 cost-segregated assets, a 34-booking rental log, participation hours and Schedule E line by line, plus the new What-If Scenario Studio: 8 tabs, 818 formulas.</p>
           <a class="rc-btn" href="__KOFI__" target="_blank" rel="noopener" data-kit="kit-42">Get the full STR Tax OS (Excel + Google Sheets)</a>
           <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 818 live formulas</span><span>8-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
@@ -171,9 +169,7 @@ def cta_grid_html(sd):
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-42-v3.webp" width="640" height="480" decoding="async" alt="Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS — dashboard preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="{{etsy}}" target="_blank" rel="noopener">{{sale}}</a>
-          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$10.90</s> &rarr; <b>$8.72</b></p>
-          <span class="num">N&deg;42 &middot; $10.90 Launch Price &middot; Ko-fi</span>
+          <span class="num">N&deg;42 &middot; $10.90 &middot; Ko-fi</span>
           <h3>Short-Term Rental (Airbnb / VRBO) Tax, Cost Segregation &amp; Depreciation OS (2026)</h3>
           <p>Eight-tab workbook + 14-page playbook: 818 live formulas, 6 charts, plus the new What-If Scenario Studio. 18 cost-segregated assets across five MACRS classes, a 34-booking rental log, the 7-day test, participation hours with all seven material-participation tests, the 14-day rule and Schedule E line by line. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Put this {{state}} STR inside the full 8-tab Excel &amp; Google Sheets OS</p>
@@ -859,8 +855,6 @@ def build_state_page(sd, base_css):
 {{js}}
 </script>
 <script>
-/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only,#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
@@ -1345,7 +1339,7 @@ def build_hub(base_css):
         ("How is the year-1 tax swing calculated?",
          "27.5-year only: building basis (price × 77.5%) × the mid-month first-year rate for April (2.576%). Cost segregation: 26% of the building basis (9.5% five-year + 1.6% seven-year + 14.9% fifteen-year) taken as 100% bonus depreciation, plus 27.5-year depreciation on the remaining 74%. Both are multiplied by the 92.16% rental share, subtracted from rent less rental-share operating costs to get Schedule E line 21, and taxed at the state&rsquo;s combined marginal rate when the activity is non-passive. The state lodging tax is collected from guests on top of rent and is not part of the Schedule E loss."),
         ("What is in the N°42 Short-Term Rental Tax OS?",
-         "An eight-tab Excel and Google Sheets workbook (818 formulas) plus a 14-page playbook, $10.90 ($8.72 with the 20% Etsy launch sale through Dec 27): 18 cost-segregated assets across five MACRS classes, a 34-booking rental log, the 7-day test, participation hours with all seven material-participation tests, the 14-day rule, Schedule E line by line and the new What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4643172770)</a>, <a href=\"https://ko-fi.com/s/3b7522ee9b\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/0I467\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/0I467)</a>."),
+         "An eight-tab Excel and Google Sheets workbook (818 formulas) plus a 14-page playbook, $10.90: 18 cost-segregated assets across five MACRS classes, a 34-booking rental log, the 7-day test, participation hours with all seven material-participation tests, the 14-day rule, Schedule E line by line and the new What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4643172770)</a>, <a href=\"https://ko-fi.com/s/3b7522ee9b\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/0I467\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/0I467)</a>."),
     ]
     faq_html = "\n".join('      <details class="qa"><summary>%s</summary>\n        <p>%s</p></details>' % (q, a) for q, a in faq)
 
@@ -1501,8 +1495,6 @@ def build_hub(base_css):
   {{footer}}
 </div>
 <script>
-/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag:not(.special-keep),.rc-sale:not(.special-keep),.sale-only:not(.special-keep),#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
@@ -1524,9 +1516,7 @@ def hub_cta_main():
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-42-v3.webp" width="640" height="480" decoding="async" alt="Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS — dashboard preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="{{etsy}}" target="_blank" rel="noopener">{{sale}}</a>
-          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$10.90</s> &rarr; <b>$8.72</b></p>
-          <span class="num">N&deg;42 &middot; $10.90 Launch Price &middot; Ko-fi</span>
+          <span class="num">N&deg;42 &middot; $10.90 &middot; Ko-fi</span>
           <h3>Short-Term Rental (Airbnb / VRBO) Tax, Cost Segregation &amp; Depreciation OS (2026)</h3>
           <p>Eight-tab workbook + 14-page playbook: 818 live formulas, 6 charts, plus the new What-If Scenario Studio. 18 cost-segregated assets across five MACRS classes, a 34-booking rental log, the 7-day test, participation hours with all seven material-participation tests, the 14-day rule and Schedule E line by line. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Put your state STR inside the full 8-tab Excel &amp; Google Sheets OS</p>

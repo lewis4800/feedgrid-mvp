@@ -36,7 +36,7 @@ HUB_URL = SITE + "/states-renovation/index.html"
 
 ETSY_LISTING = "https://korakitlab.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet"
 PAYHIP = "https://payhip.com/b/GnwaR"
-SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
+SALE_LABEL = "Etsy &mdash; regular price"
 KIT_ANCHOR = "kit-58-renovation"
 
 
@@ -195,8 +195,6 @@ def state_values(sd):
 def res_cta_html(r, sd):
     return ("""
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
-          <a class="rc-sale" href="__ETSY__" target="_blank" rel="noopener">__SALE__ &rarr;</a>
-          <p class="rc-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
           <div class="rc-k">N&deg;58 &middot; Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS &middot; $11.90</div>
           <p class="rc-line">At the lowest bid (<span id="rcBidName">__BIDNAME__</span>, <b id="rcBid">__BID__</b>) the <b id="rcContPct">__CONTPCT__</b> contingency adds <b id="rcCont">__CONT__</b> for a <b id="rcAllIn">__ALLIN__</b> all-in cost &mdash; <b id="rcGap">__GAP__</b> <span id="rcGapWord">__GAPWORD__</span> your <b id="rcBudget">__BUDGET__</b> budget, or <b id="rcSqft">__SQFT__</b> a sq ft. Against <b id="rcAdded">__ADDED__</b> of added resale value that is <b id="rcRoi">__ROI__</b> ROI (<b id="rcRecoup">__RECOUP__</b> recouped). The full OS runs 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator, plus the new What-If Scenario Studio: 9 tabs, 2,622 formulas.</p>
           <a class="rc-btn" href="__ETSY__" target="_blank" rel="noopener" data-kit="kit-58-renovation">Get the full Renovation OS &mdash; $11.90 on Etsy</a>
@@ -219,8 +217,6 @@ def cta_grid_html(sd):
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-58.webp" width="640" height="480" decoding="async" alt="Home Renovation, Contractor Bid Comparison &amp; Room Budget OS — dashboard preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="{{etsy}}" target="_blank" rel="noopener">{{sale}}</a>
-          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
           <span class="num">N&deg;58 &middot; $11.90 &middot; Etsy</span>
           <h3>Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS (2026)</h3>
           <p>Nine-tab workbook + 14-page playbook: 2,622 formulas, 12 charts, plus the new What-If Scenario Studio. 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator. Excel &amp; Google Sheets, no macros.</p>
@@ -874,8 +870,6 @@ def build_state_page(sd, base_css):
 {{js}}
 </script>
 <script>
-/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only,#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
@@ -1339,7 +1333,7 @@ def build_hub(base_css):
         ("How are the default budget, bids and resale value set on a state page?",
          "The national sample ($60,000 kitchen &amp; baths budget, bids $58,000 / $63,500 / $71,000, 15% contingency, $520,000 home, $75,000 of added value) is scaled to the state: budget = $60,000 &times; the state cost index (rounded to $500), each bid = the same ratio &times; the indexed budget (rounded to $100), home value = the state&rsquo;s ACS median home, and added value = the lowest all-in cost &times; the regional minor-kitchen recoup (rounded to $500). So the default ROI on each state page reflects that region&rsquo;s Zonda Cost vs. Value recoup &mdash; from 94.5% in the West North Central region to 134.3% in New England."),
         ("What is in the N&deg;58 Home Renovation OS?",
-         "A nine-tab Excel and Google Sheets workbook (2,622 formulas) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy launch sale through Dec 27): 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator, plus the What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644142674)</a> and <a href=\"https://payhip.com/b/GnwaR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/GnwaR)</a>."),
+         "A nine-tab Excel and Google Sheets workbook (2,622 formulas) plus a 14-page playbook, $11.90: 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator, plus the What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644142674)</a> and <a href=\"https://payhip.com/b/GnwaR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/GnwaR)</a>."),
     ]
     faq_html = "\n".join('      <details class="qa"><summary>%s</summary>\n        <p>%s</p></details>' % (q, a) for q, a in faq)
 
@@ -1496,8 +1490,6 @@ def build_hub(base_css):
   {{footer}}
 </div>
 <script>
-/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag:not(.special-keep),.rc-sale:not(.special-keep),.sale-only:not(.special-keep),#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
@@ -1518,8 +1510,6 @@ def hub_cta_main():
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-58.webp" width="640" height="480" decoding="async" alt="Home Renovation, Contractor Bid Comparison &amp; Room Budget OS — dashboard preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="{{etsy}}" target="_blank" rel="noopener">{{sale}}</a>
-          <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
           <span class="num">N&deg;58 &middot; $11.90 &middot; Etsy</span>
           <h3>Home Renovation, Contractor Bid Comparison &amp; Room-by-Room Budget OS (2026)</h3>
           <p>Nine-tab workbook + 14-page playbook: 2,622 formulas, 12 charts, plus the new What-If Scenario Studio. 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator. Excel &amp; Google Sheets, no macros.</p>

@@ -2,8 +2,8 @@
 """
 KoraKit Lab funnel boost — 2026-12-22.
 
-Rolls the 70%-off launch hook (Payhip code FIRST10 / Gumroad /FIRST10 /
-Etsy 70% sale / Whop store) onto every calculator page, and wires the three
+Rolls the 70%-off launch hook (Payhip code FIRST10 / Gumroad /
+Etsy / Whop store) onto every calculator page, and wires the three
 zero-traffic open marketplaces (itch.io, Teachers Pay Teachers, Buy Me a Coffee)
 into the hub (kits.html) and the relevant calculators, all with the repo's
 5-part UTM (utm_source · utm_medium · utm_campaign · utm_content · utm_term).
@@ -211,19 +211,19 @@ def sale_copy(kit_id):
         p = k['price']
         label = 'Launch Sale: 70% Off &mdash; auto-applied at checkout, no code needed (ends Dec 27)'
         price = ('Payhip auto 70%% off: <s>$%s</s> &rarr; <b>$%s</b> (no code) &middot; '
-                 'Gumroad code FIRST10 <b>$%s</b> &middot; '
+                 'Gumroad <b>$%s</b> &middot; '
                  'Etsy 70%% launch price <b>$%s</b>'
                  % (money(p), money(p * 0.3), money(p * 0.3), money(p * 0.3)))
         return label, price, k['payhip']
     if kit_id == '55':
         label = 'Launch Sale: 70% Off &mdash; first 10 buyers (ends Dec 27)'
         price = ('Payhip Launch Special: <s>$11.90</s> &rarr; <b>$2.90</b> &middot; '
-                 'Etsy 70% sale <b>$3.57</b>')
+                 'Etsy <b>$3.57</b>')
         return label, price, k['payhip']
     if kit_id == '56':
         label = 'Launch Sale: 70% Off &mdash; $3.90 Launch Special, no code needed (ends Dec 27)'
         price = ('Payhip Launch Special: <s>$12.90</s> &rarr; <b>$3.90</b> (no code) &middot; '
-                 'Gumroad code FIRST10 <b>$3.87</b> &middot; '
+                 'Gumroad <b>$3.87</b> &middot; '
                  'Etsy 70% launch price <b>$3.87</b>')
         return label, price, k['payhip']
     if k.get('payhip'):
@@ -249,8 +249,8 @@ def build_top_bar(campaign, term, prefix, kit_id):
         a(KITS['56']['payhip'], 'N°56 Bookkeeping &amp; Tax OS $3.90') + ' <span style="opacity:.75">(regular $12.90)</span>',
         a(KITS['59']['payhip'], 'N°59 Reseller Inventory OS $3.90') + ' <span style="opacity:.75">(regular $11.90)</span>',
         a(KITS['62']['payhip'], 'N°62 W-2 Tips &amp; Overtime $2.97 (auto 70% off, no code)'),
-        a(featured_etsy, 'Etsy 70% sale'),
-        a(gumroad_first10, 'Gumroad /FIRST10'),
+        a(featured_etsy, 'Etsy'),
+        a(gumroad_first10, 'Gumroad'),
         a(WHOP_STORE, 'Whop store &rarr;'),
     ]
     free = '<a href="%skits.html#free-starters" style="color:#fff;text-decoration:underline">Free starter sheets &rarr;</a>' % prefix
@@ -271,18 +271,18 @@ def build_funnel_line(kit_id, campaign, term, prefix, content, css_class):
         if k.get('payhip_special'):
             payhip_label = 'Payhip &mdash; $%s Launch Special' % money(k['payhip_special'])
         elif kit_id in ('62', '63'):
-            payhip_label = 'Payhip (auto 70% off)'
+            payhip_label = 'Payhip'
         else:
-            payhip_label = 'Payhip (code FIRST10)'
+            payhip_label = 'Payhip'
         items.append(a(k['payhip'], payhip_label))
     else:
-        items.append(a(PAYHIP_STORE, 'Payhip store (code FIRST10)'))
+        items.append(a(PAYHIP_STORE, 'Payhip store'))
     if k.get('gumroad'):
         g = k['gumroad'] + ('/FIRST10' if k.get('gumroad_first10') else '')
-        items.append(a(g, 'Gumroad /FIRST10' if k.get('gumroad_first10') else 'Gumroad'))
+        items.append(a(g, 'Gumroad' if k.get('gumroad_first10') else 'Gumroad'))
     else:
         items.append(a(GUMROAD_STORE, 'Gumroad'))
-    items.append(a(k.get('etsy') or ETSY_SHOP, 'Etsy 70% sale' if k.get('etsy70') else 'Etsy'))
+    items.append(a(k.get('etsy') or ETSY_SHOP, 'Etsy' if k.get('etsy70') else 'Etsy'))
     items.append(a(k.get('whop') or WHOP_STORE, 'Whop'))
     items.append(a(k.get('itch') or ITCH_FREE, 'itch.io'))
     items.append(a(k.get('tpt') or TPT_STORE, 'Teachers Pay Teachers'))
@@ -402,8 +402,8 @@ def process_kits():
         '        ' + pay('63', 'N°63 Education Freedom $3.87') + ' &middot;\n'
         '        ' + pay('64', 'N°64 Sports Betting Tax $3.87') + ' &middot;\n'
         '        ' + pay('65', 'N°65 Adoption Tax Credit $4.47') + ' &middot;\n'
-        '        ' + hu(KITS['55']['etsy'], 'top_launch_bar', 'Etsy 70% sale') + ' &middot;\n'
-        '        ' + hu(KITS['64']['gumroad'] + '/FIRST10', 'top_launch_bar', 'Gumroad code FIRST10') + ' &middot;\n'
+        '        ' + hu(KITS['55']['etsy'], 'top_launch_bar', 'Etsy') + ' &middot;\n'
+        '        ' + hu(KITS['64']['gumroad'] + '/FIRST10', 'top_launch_bar', 'Gumroad') + ' &middot;\n'
         '        ' + hu(WHOP_STORE, 'top_launch_bar', 'Whop store &rarr;') + '\n'
         '      </span>\n'
         '      <a href="#free-starters">Free starter sheets &rarr;</a>\n'
@@ -529,7 +529,7 @@ def process_kits():
     assert old_faq in s, 'faq marketplace answer not found'
     new_faq = ('<p>The same kit is priced the same across stores; pick the one you already have an account with. Etsy adds local tax at checkout, '
                'Gumroad and Payhip accept cards and PayPal, Whop delivers the files through its Files app, and Ko-fi is the fastest for a single file. '
-               'During the Launch Sale (through Dec 27) use code <b>FIRST10</b> for 70% off on Payhip and Gumroad; the Etsy 70% sale (FIRST10SALE70) '
+               'During the Launch Sale (through Dec 27) use code <b>FIRST10</b> for 70% off on Payhip and Gumroad; the Etsy (FIRST10SALE70) '
                'applies automatically to the top kits.</p>')
     s = s.replace(old_faq, new_faq, 1)
     faq_close = '      <details>\n        <summary>Is there anything free to try first?</summary>'
@@ -594,13 +594,13 @@ def process_index():
     assert marker in s, 'foot-kit-links marker not found'
     deal = (
         '    <p class="foot-kit-links foot-kit-deal">\n'
-        '      🔥 <b>Launch Sale — 70% OFF, first 10 buyers (ends Dec 27):</b>\n'
+        '      🔥 <b>KoraKit Lab kits — instant download at regular price:</b>\n'
         '      ' + hh(KITS['55']['payhip'], 'home_cta', 'Payhip N°55 $2.90') + '\n'
         '      ' + hh(KITS['56']['payhip'], 'home_cta', 'N°56 $3.90') + '\n'
         '      ' + hh(KITS['59']['payhip'], 'home_cta', 'N°59 $3.90') + '\n'
         '      ' + hh(KITS['62']['payhip'], 'home_cta', 'N°62 $2.97 (auto 70% off)') + '\n'
-        '      ' + hh(KITS['55']['etsy'], 'home_cta', 'Etsy 70% sale') + '\n'
-        '      ' + hh(KITS['64']['gumroad'] + '/FIRST10', 'home_cta', 'Gumroad /FIRST10') + '\n'
+        '      ' + hh(KITS['55']['etsy'], 'home_cta', 'Etsy') + '\n'
+        '      ' + hh(KITS['64']['gumroad'] + '/FIRST10', 'home_cta', 'Gumroad') + '\n'
         '      ' + hh(WHOP_STORE, 'home_cta', 'Whop store →') + '\n'
         '    </p>\n'
         '    <p class="foot-kit-links foot-kit-open">\n'

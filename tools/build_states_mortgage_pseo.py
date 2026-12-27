@@ -37,7 +37,7 @@ HUB_URL = SITE + "/states-mortgage/index.html"
 ETSY_LISTING = "https://korakitlab.etsy.com/listing/4644030847"
 KO_FI = "https://ko-fi.com/s/3afc6f9dbb"
 PAYHIP = "https://payhip.com/b/bHxUR"
-SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
+SALE_LABEL = "Etsy &mdash; regular price"
 US_MEDIAN_HOME = 371100
 NO_INCOME_TAX = {"AK", "FL", "NV", "NH", "SD", "TN", "TX", "WA", "WY"}
 
@@ -152,9 +152,7 @@ EXTRA_CSS = r"""
 def res_cta_html(r, p):
     return """
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
-          <a class="rc-sale" href="%(etsy)s" target="_blank" rel="noopener">%(sale)s &rarr;</a>
-          <p class="rc-price sale-only">Etsy 20%% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
-          <div class="rc-k">N&deg;55 &middot; Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS &middot; $11.90 Launch Price</div>
+          <div class="rc-k">N&deg;55 &middot; Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS &middot; $11.90</div>
           <p class="rc-line">This payoff cuts <b id="rcSave">%(save)s</b> of interest and <b id="rcMonths">%(months)s</b> off a <b id="rcLoan">%(loan)s</b> loan &mdash; a new payoff date of <b id="rcDate">%(date)s</b>. The full OS puts this mortgage inside your net worth: a 12-account balance sheet, 19 spending categories with a 50/30/20 scorecard, a six-debt snowball-vs-avalanche engine, 30 subscriptions with a CANCEL / REVIEW / KEEP verdict and a 50-year FIRE projection, plus the new What-If Scenario Studio: 9 tabs, 5,631 formulas.</p>
           <a class="rc-btn" href="%(kofi)s" target="_blank" rel="noopener" data-kit="kit-55-finance">Get the full Personal Finance OS (Excel + Google Sheets)</a>
           <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 5,631 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
@@ -172,9 +170,7 @@ def cta_grid_html(sd):
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-55.webp" width="640" height="480" decoding="async" alt="Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS — dashboard preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="%(etsy)s" target="_blank" rel="noopener">%(sale)s</a>
-          <p class="cta-sale-price sale-only">Etsy 20%% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
-          <span class="num">N&deg;55 &middot; $11.90 Launch Price &middot; Ko-fi</span>
+          <span class="num">N&deg;55 &middot; $11.90 &middot; Ko-fi</span>
           <h3>Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS (2026)</h3>
           <p>Nine-tab workbook + 14-page playbook: 5,631 formulas, 11 charts, plus the new What-If Scenario Studio. 19 spending categories with a 50/30/20 scorecard, a 72-month snowball-vs-avalanche engine, 12 asset accounts and allocation, 30 subscriptions with a CANCEL / REVIEW / KEEP verdict, and a 50-year FIRE projection. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Put this %(state)s mortgage into the full 9-tab Excel &amp; Google Sheets OS</p>
@@ -866,8 +862,6 @@ def build_state_page(sd, base_css):
 %(js)s
 </script>
 <script>
-/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag,.rc-sale,.sale-only,#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
@@ -1348,7 +1342,7 @@ def build_hub(base_css):
         ("Which states have the highest and lowest property taxes?",
          "New Jersey and Illinois top the 2024 effective-rate table at 1.88%, followed by Connecticut (1.54%), Vermont (1.51%) and New Hampshire (1.50%). The lowest are Hawaii (0.29%), Alabama (0.37%), Arizona and Utah (0.48%), South Carolina (0.49%), and Nevada, Colorado and Idaho (0.50%). The lists on this page show the 10 highest, the 6 lowest, the 10 highest monthly PITI and the 10 highest insurance states."),
         ("What is in the N°55 Personal Finance, Net Worth, Debt Snowball & FIRE OS?",
-         "A nine-tab Excel and Google Sheets workbook (5,631 formulas, 11 charts) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy launch sale through Dec 27): Budget & Cash Flow with 19 spending categories and a 50/30/20 scorecard, a 72-month snowball-vs-avalanche debt engine, Net Worth & Assets with 12 accounts, 30 subscriptions with a CANCEL / REVIEW / KEEP verdict, a 50-year FIRE simulator, Year in Review and the What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4644030847\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644030847)</a>, <a href=\"https://ko-fi.com/s/3afc6f9dbb\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/bHxUR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/bHxUR)</a>."),
+         "A nine-tab Excel and Google Sheets workbook (5,631 formulas, 11 charts) plus a 14-page playbook, $11.90: Budget & Cash Flow with 19 spending categories and a 50/30/20 scorecard, a 72-month snowball-vs-avalanche debt engine, Net Worth & Assets with 12 accounts, 30 subscriptions with a CANCEL / REVIEW / KEEP verdict, a 50-year FIRE simulator, Year in Review and the What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4644030847\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644030847)</a>, <a href=\"https://ko-fi.com/s/3afc6f9dbb\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/bHxUR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/bHxUR)</a>."),
     ]
     faq_html = "\n".join('      <details class="qa"><summary>%s</summary>\n        <p>%s</p></details>' % (q, a) for q, a in faq)
 
@@ -1500,8 +1494,6 @@ def build_hub(base_css):
   %(footer)s
 </div>
 <script>
-/* Launch-week sale flags retire themselves after 2026-12-27 23:59 KST */
-(function(){ if (Date.now() > Date.parse('2026-12-27T23:59:59+09:00')) { Array.prototype.forEach.call(document.querySelectorAll('.sale-flag:not(.special-keep),.rc-sale:not(.special-keep),.sale-only:not(.special-keep),#launch-special-bar,.sale-bar'), function(e){ e.remove(); }); } })();
 </script>
 </body>
 </html>
@@ -1522,9 +1514,7 @@ def hub_cta_main():
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-55.webp" width="640" height="480" decoding="async" alt="Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS — dashboard preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="%(etsy)s" target="_blank" rel="noopener">%(sale)s</a>
-          <p class="cta-sale-price sale-only">Etsy 20%% Off Launch Sale (Dec 20&ndash;27): <s>$11.90</s> &rarr; <b>$9.52</b></p>
-          <span class="num">N&deg;55 &middot; $11.90 Launch Price &middot; Ko-fi</span>
+          <span class="num">N&deg;55 &middot; $11.90 &middot; Ko-fi</span>
           <h3>Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS (2026)</h3>
           <p>Nine-tab workbook + 14-page playbook: 5,631 formulas, 11 charts, plus the new What-If Scenario Studio. 19 spending categories with a 50/30/20 scorecard, a 72-month snowball-vs-avalanche engine, 12 asset accounts and allocation, 30 subscriptions with a CANCEL / REVIEW / KEEP verdict, and a 50-year FIRE projection. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Put your mortgage inside your full net worth in the 9-tab Excel &amp; Google Sheets OS</p>
