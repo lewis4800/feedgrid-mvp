@@ -278,6 +278,30 @@
   .cta-main .cta-bonus b{font-weight:800}
   .cta-main .cta-bonus a{color:var(--accent2);font-weight:700}
   @media (max-width:560px){ .res-cta .rc-clock{font-size:10.5px} }
+  /* 2026-12-27 — result bridge: compact inline upgrade card right under the result box */
+  .up-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 0;padding:16px 18px;border-radius:14px;background:#FFF8E6;border:2px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.16);color:var(--ink)}
+  .up-card.solo{grid-template-columns:minmax(0,1fr)}
+  .up-card .up-shot{margin:0;min-width:0}
+  .up-card .up-shot img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--rule);box-shadow:0 6px 14px rgba(0,0,0,.14);background:#fff}
+  .up-card .up-main{min-width:0}
+  .up-card .up-kicker{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  .up-card .up-kicker b{font-family:var(--mono);font-weight:800}
+  .up-card .up-h{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);line-height:1.16;margin:0 0 6px;color:var(--ink)}
+  .up-card .up-h b{font-family:var(--mono);font-weight:700}
+  .up-card .up-line{font-size:13.5px;line-height:1.5;color:var(--ink);margin:0 0 10px;max-width:84ch}
+  .up-card .up-line b{font-family:var(--mono);font-weight:700}
+  .up-card .up-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px}
+  .up-card .up-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.25;padding:11px 16px;border-radius:8px;border:1px solid var(--accent)}
+  .up-card .up-btn:hover{background:var(--ink);border-color:var(--ink)}
+  .up-card .up-btn.sec{background:#fff;color:var(--accent) !important;border:1px solid var(--accent)}
+  .up-card .up-btn.sec:hover{background:var(--ink);color:#fff !important;border-color:var(--ink)}
+  .up-card .up-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 6px;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .up-card .up-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .up-card .up-bundle{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0}
+  .up-card .up-bundle a{color:var(--accent2);font-weight:700}
+  @media (max-width:720px){ .up-card{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:13px;padding:14px} .up-card.solo{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:520px){ .up-card{grid-template-columns:minmax(0,1fr);gap:10px} .up-card .up-shot{max-width:180px} .up-card .up-btn{display:block;text-align:center} }
+  @media print{ .up-card{display:none} }
 </style>
 <script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -471,6 +495,21 @@
         </p>
       </section>
     </div>
+
+    <!-- 2026-12-27 · result bridge — compact inline upgrade card right under the result box -->
+    <aside class="up-card solo" id="resultBridge" aria-label="Turn this budget into the full Wedding OS">
+      <div class="up-main">
+        <p class="up-kicker">Next step &middot; N&deg;57 Wedding &amp; Event Budget, Vendor Payment &amp; Day-Of Timeline OS &middot; <b>$7.90</b> &middot; instant download</p>
+        <h3 class="up-h">Your <b id="upLeft">$24,120</b> left after <b id="upCatering">$20,880</b> catering is what the full OS spreads across 8 vendor categories.</h3>
+        <p class="up-line"><b id="upGuests">120</b> guests at <b id="upPlate">$174</b> a plate &mdash; deposit <b id="upDeposit">$13,500</b> (<b id="upDepPct">30%</b>) at signing. The 9-tab OS scores 24 vendor quotes across 8 categories, puts 33 payments on a due-date clock, seats 96 guests at 10 tables and runs the 36-cue day-of timeline &mdash; 9 tabs, 2,896 formulas.</p>
+        <div class="up-btns">
+          <a class="up-btn" href="https://poloist28.gumroad.com/l/wedding-event-budget-vendor-payment-timeline-os-2026?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_wedding_budget_vendor&amp;utm_content=result_bridge_primary_gumroad&amp;utm_term=wedding-budget-vendor-calculator" data-goatcounter-click="/result-bridge/wedding-budget/gumroad" data-goatcounter-title="Result bridge N°57 — Gumroad $7.90" target="_blank" rel="noopener">Download on Gumroad &mdash; $7.90</a>
+          <a class="up-btn sec" href="https://www.etsy.com/listing/4644141598/wedding-budget-spreadsheet-vendor?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_wedding_budget_vendor&amp;utm_content=result_bridge_secondary_etsy&amp;utm_term=wedding-budget-vendor-calculator" data-goatcounter-click="/result-bridge/wedding-budget/etsy" data-goatcounter-title="Result bridge N°57 — Etsy" target="_blank" rel="noopener">Buy on Etsy &rarr;</a>
+        </div>
+        <p class="up-trust"><span>Instant download</span><span>9 tabs &middot; 2,896 formulas &middot; 0 formula errors verified</span><span>Excel + Google Sheets + 14-page PDF playbook</span><span>No macros &middot; 100% unlocked formulas</span><span>Etsy adds the free 20-page printable companion workbook</span></p>
+        <p class="up-bundle">Whole stack? <a href="https://www.etsy.com/listing/4646689910?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_wedding_budget_vendor&amp;utm_content=result_bridge_bundle_b&amp;utm_term=wedding-budget-vendor-calculator" data-goatcounter-click="/result-bridge/wedding-budget/bundle-b" data-goatcounter-title="Result bridge — Bundle B, 62 workbooks, $149" target="_blank" rel="noopener">Bundle B &mdash; all 62 workbooks &middot; $149</a> (individually $1,898.80).</p>
+      </div>
+    </aside>
 
     <section class="ladder" aria-label="Vendor split by category">
       <h3>Vendor split &mdash; where the money lands, category by category</h3>
@@ -861,6 +900,13 @@
     $("rcDeposit").textContent = money0(r.totalDeposit);
     $("rcBalance").textContent = money0(r.totalBalance);
     $("rcBalDate").textContent = r.balanceLabel || "the date you set";
+    /* result bridge (2026-12-27) */
+    $("upLeft").textContent = money0(r.remaining);
+    $("upCatering").textContent = money0(r.cateringCost);
+    $("upGuests").textContent = r.guests;
+    $("upPlate").textContent = money0(r.effPlate);
+    $("upDeposit").textContent = money0(r.totalDeposit);
+    $("upDepPct").textContent = (r.depositPct * 100).toFixed(1).replace(/\.0$/, "") + "%";
 
     /* stats */
     $("rsGuest").textContent = r.guests > 0 ? money0(r.allInPerGuest) : "—";

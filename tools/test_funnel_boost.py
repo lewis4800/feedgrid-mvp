@@ -97,7 +97,10 @@ def static_checks():
         n, bad, srcs, raws = check_utms(f, 'korakit_calc')
         if bad:
             miss_utm.append((f, bad[:2]))
-        if set(srcs) - {'korakit_calc'}:
+        extra = set(srcs) - {'korakit_calc'}
+        # 2026-12-27: the result bridge (#resultBridge) under the result box carries its own
+        # attribution (utm_source=calc_result · utm_medium=inline_cta · utm_content=result_bridge_*)
+        if extra - {'calc_result'} or (extra and 'id="resultBridge"' not in s):
             bad_campaign.append((f, list(srcs)))
         if raws:
             raw_amp.append((f, raws))
@@ -106,7 +109,19 @@ def static_checks():
     log(not miss_funnel, '231페이지 모두 data-funnel="markets" 2줄(결과 CTA + 가이드 CTA)', str(miss_funnel[:3]))
     log(not miss_open, '231페이지 모두 itch.io · TpT · Buy Me a Coffee 링크 포함', str(miss_open[:3]))
     log(not miss_utm, '계산기/주 페이지 외부 마켓 링크 전부 UTM 5종', str(miss_utm[:2]))
-    log(not bad_campaign, '계산기/주 페이지 utm_source 전부 korakit_calc', str(bad_campaign[:2]))
+    log(not bad_campaign, '계산기/주 페이지 utm_source 전부 korakit_calc (resultBridge만 calc_result)', str(bad_campaign[:2]))
+    bridge_bad = []
+    for f in files:
+        s = open(f, encoding='utf-8').read()
+        m = re.search(r'<aside class="up-card[^"]*" id="resultBridge".*?</aside>', s, re.S)
+        if not m:
+            continue
+        for u in ANCHOR_RE.findall(m.group(0)):
+            q = parse_qs(urlsplit(u.replace('&amp;', '&')).query)
+            if (q.get('utm_source') != ['calc_result'] or q.get('utm_medium') != ['inline_cta']
+                    or not q.get('utm_content', [''])[0].startswith('result_bridge')):
+                bridge_bad.append((f, u[:100]))
+    log(not bridge_bad, 'resultBridge 링크 전부 utm_source=calc_result · utm_medium=inline_cta · utm_content=result_bridge_*', str(bridge_bad[:2]))
     log(not raw_amp, 'href 쿼리 & → &amp; 이스케이프 누락 0', str(raw_amp[:2]))
 
     # 70% hook on the 62/63 pages

@@ -254,6 +254,30 @@
   .cta-main .cta-bonus b{font-weight:800}
   .cta-main .cta-bonus a{color:var(--accent2);font-weight:700}
   @media (max-width:560px){ .res-cta .rc-clock{font-size:10.5px} }
+  /* 2026-12-27 — result bridge: compact inline upgrade card right under the result box */
+  .up-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 0;padding:16px 18px;border-radius:14px;background:#FFF8E6;border:2px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.16);color:var(--ink)}
+  .up-card.solo{grid-template-columns:minmax(0,1fr)}
+  .up-card .up-shot{margin:0;min-width:0}
+  .up-card .up-shot img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--rule);box-shadow:0 6px 14px rgba(0,0,0,.14);background:#fff}
+  .up-card .up-main{min-width:0}
+  .up-card .up-kicker{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  .up-card .up-kicker b{font-family:var(--mono);font-weight:800}
+  .up-card .up-h{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);line-height:1.16;margin:0 0 6px;color:var(--ink)}
+  .up-card .up-h b{font-family:var(--mono);font-weight:700}
+  .up-card .up-line{font-size:13.5px;line-height:1.5;color:var(--ink);margin:0 0 10px;max-width:84ch}
+  .up-card .up-line b{font-family:var(--mono);font-weight:700}
+  .up-card .up-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px}
+  .up-card .up-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.25;padding:11px 16px;border-radius:8px;border:1px solid var(--accent)}
+  .up-card .up-btn:hover{background:var(--ink);border-color:var(--ink)}
+  .up-card .up-btn.sec{background:#fff;color:var(--accent) !important;border:1px solid var(--accent)}
+  .up-card .up-btn.sec:hover{background:var(--ink);color:#fff !important;border-color:var(--ink)}
+  .up-card .up-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 6px;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .up-card .up-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .up-card .up-bundle{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0}
+  .up-card .up-bundle a{color:var(--accent2);font-weight:700}
+  @media (max-width:720px){ .up-card{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:13px;padding:14px} .up-card.solo{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:520px){ .up-card{grid-template-columns:minmax(0,1fr);gap:10px} .up-card .up-shot{max-width:180px} .up-card .up-btn{display:block;text-align:center} }
+  @media print{ .up-card{display:none} }
 </style>
 <script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -475,6 +499,24 @@
       </section>
     </div>
 
+    <!-- 2026-12-27 · result bridge — compact inline upgrade card right under the result box -->
+    <aside class="up-card" id="resultBridge" aria-label="Turn this month into the full Co-Host OS">
+      <figure class="up-shot">
+        <img src="assets/previews/kit-36-v3.webp" width="640" height="480" loading="lazy" decoding="async" alt="Airbnb Co-Host Pitch, Fee and Owner Report OS — 6-tab Excel workbook preview" />
+      </figure>
+      <div class="up-main">
+        <p class="up-kicker">Next step &middot; N&deg;36 Airbnb Co-Host Pitch, Fee &amp; Owner Report OS &middot; <b>$24.90</b> &middot; instant download</p>
+        <h3 class="up-h">Your <b id="upNet">$1,820</b> owner net is one month. The full OS prices the same month five ways and puts the fee base in writing.</h3>
+        <p class="up-line">One month, the same co-host % on three different bases: gross <b id="upGrossFee">$910</b> &middot; host payout <b id="upPayoutFee">$769</b> &middot; net before the co-host fee <b id="upNetFee">$546</b>. The 6-tab OS compares all five fee structures, puts the base into the co-host agreement (12 clauses) and builds the one-page monthly owner report that renews it.</p>
+        <div class="up-btns">
+          <a class="up-btn" href="https://poloist28.gumroad.com/l/airbnb-cohost-fee-owner-report-2026?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_airbnb_cohost&amp;utm_content=result_bridge_primary_gumroad&amp;utm_term=airbnb-cohost-calculator" data-goatcounter-click="/result-bridge/airbnb-cohost/gumroad" data-goatcounter-title="Result bridge N°36 — Gumroad $24.90" target="_blank" rel="noopener">Download on Gumroad &mdash; $24.90</a>
+          <a class="up-btn sec" href="https://www.etsy.com/listing/4643059826/airbnb-co-host-fee-owner-report?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_airbnb_cohost&amp;utm_content=result_bridge_secondary_etsy&amp;utm_term=airbnb-cohost-calculator" data-goatcounter-click="/result-bridge/airbnb-cohost/etsy" data-goatcounter-title="Result bridge N°36 — Etsy" target="_blank" rel="noopener">Buy on Etsy &rarr;</a>
+        </div>
+        <p class="up-trust"><span>Instant download</span><span>6 tabs &middot; 377 formulas &middot; 0 formula errors verified</span><span>Excel + Google Sheets + 16-page PDF playbook</span><span>No macros &middot; 100% unlocked formulas</span></p>
+        <p class="up-bundle">Whole stack? <a href="https://www.etsy.com/listing/4646689910?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_airbnb_cohost&amp;utm_content=result_bridge_bundle_b&amp;utm_term=airbnb-cohost-calculator" data-goatcounter-click="/result-bridge/airbnb-cohost/bundle-b" data-goatcounter-title="Result bridge — Bundle B, 62 workbooks, $149" target="_blank" rel="noopener">Bundle B &mdash; all 62 workbooks &middot; $149</a> (individually $1,898.80). N&deg;36 is sold on its own, not inside Bundle A.</p>
+      </div>
+    </aside>
+
     <section class="ladder" aria-label="Occupancy ladder">
       <h3>What occupancy does to the split</h3>
       <p>Same listing, same rates &mdash; only the occupancy moves. The co-host is paid on the base you chose in the form; so is this table.</p>
@@ -670,6 +712,11 @@
     netBig.textContent = money(r.ownerNet);
     netBig.className = "bignum " + (r.ownerNet >= 0 ? "pos" : "neg");
     $("rcNet").textContent = money(r.ownerNet);
+    /* result bridge (2026-12-27) */
+    $("upNet").textContent = money(r.ownerNet);
+    $("upGrossFee").textContent = money(r.gross * r.cohostRate);
+    $("upPayoutFee").textContent = money(r.payout * r.cohostRate);
+    $("upNetFee").textContent = money(Math.max(0, r.netBeforeCohost) * r.cohostRate);
     $("netLab").textContent = "owner net per month · " + pct(r.margin) + " of gross booking revenue";
 
     $("grossOut").textContent = money(r.gross);

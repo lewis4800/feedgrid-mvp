@@ -138,7 +138,11 @@ def static_checks():
         s2 = [u for u in anchors(s) if any(x in u for x in BUNDLE_IDS) or 'korakit-lab/ultimate' in u
               or 'korakit-lab/agency-bookkeeper' in u]
         for u in s2:
-            if not check_utm(u, 'korakit_calc'):
+            q = parse_qs(urlsplit(u.replace('&amp;', '&')).query)
+            bridge = (q.get('utm_source') == ['calc_result'] and q.get('utm_medium') == ['inline_cta']
+                      and q.get('utm_content', [''])[0].startswith('result_bridge')
+                      and 'id="resultBridge"' in s)
+            if not check_utm(u, 'korakit_calc') and not bridge:
                 utm_bad.append((f, u[:90]))
         # bonus anchors only on bonus pages
         s3 = [u for u in anchors(s) if 'utm_content=result_bonus' in u or 'utm_content=guide_bonus' in u]
@@ -159,7 +163,7 @@ def static_checks():
             sale_bad.append((f, 'no result CTA'))
     log(not sale_bad, '신규 계산기 2종(N°64·N°65): 세일 문구 없이 정가 CTA만', sale_bad[:2])
     log(not bonus_bad, '보너스 워크북 6계산기 (kit-55×3·57·58·42) + 나머지 17종 없음', bonus_bad[:3])
-    log(not utm_bad, '신규 번들 링크 전부 UTM 5종 (korakit_calc)', utm_bad[:2])
+    log(not utm_bad, '신규 번들 링크 전부 UTM 5종 (korakit_calc · resultBridge는 calc_result)', utm_bad[:2])
 
     k = open('kits.html', encoding='utf-8').read()
     log('id="bonus-pdfs"' in k, 'kits.html: #bonus-pdfs 스트립')

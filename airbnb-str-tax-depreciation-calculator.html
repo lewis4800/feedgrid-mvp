@@ -308,6 +308,30 @@
   .cta-main .cta-bonus b{font-weight:800}
   .cta-main .cta-bonus a{color:var(--accent2);font-weight:700}
   @media (max-width:560px){ .res-cta .rc-clock{font-size:10.5px} }
+  /* 2026-12-27 — result bridge: compact inline upgrade card right under the result box */
+  .up-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 0;padding:16px 18px;border-radius:14px;background:#FFF8E6;border:2px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.16);color:var(--ink)}
+  .up-card.solo{grid-template-columns:minmax(0,1fr)}
+  .up-card .up-shot{margin:0;min-width:0}
+  .up-card .up-shot img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--rule);box-shadow:0 6px 14px rgba(0,0,0,.14);background:#fff}
+  .up-card .up-main{min-width:0}
+  .up-card .up-kicker{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  .up-card .up-kicker b{font-family:var(--mono);font-weight:800}
+  .up-card .up-h{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);line-height:1.16;margin:0 0 6px;color:var(--ink)}
+  .up-card .up-h b{font-family:var(--mono);font-weight:700}
+  .up-card .up-line{font-size:13.5px;line-height:1.5;color:var(--ink);margin:0 0 10px;max-width:84ch}
+  .up-card .up-line b{font-family:var(--mono);font-weight:700}
+  .up-card .up-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px}
+  .up-card .up-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.25;padding:11px 16px;border-radius:8px;border:1px solid var(--accent)}
+  .up-card .up-btn:hover{background:var(--ink);border-color:var(--ink)}
+  .up-card .up-btn.sec{background:#fff;color:var(--accent) !important;border:1px solid var(--accent)}
+  .up-card .up-btn.sec:hover{background:var(--ink);color:#fff !important;border-color:var(--ink)}
+  .up-card .up-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 6px;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .up-card .up-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .up-card .up-bundle{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0}
+  .up-card .up-bundle a{color:var(--accent2);font-weight:700}
+  @media (max-width:720px){ .up-card{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:13px;padding:14px} .up-card.solo{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:520px){ .up-card{grid-template-columns:minmax(0,1fr);gap:10px} .up-card .up-shot{max-width:180px} .up-card .up-btn{display:block;text-align:center} }
+  @media print{ .up-card{display:none} }
 </style>
 <script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -485,7 +509,7 @@
           <a class="rc-sale" href="https://payhip.com/b/0I467?utm_source=korakit_calc&amp;utm_medium=web&amp;utm_campaign=calc_airbnb_str_tax_depreciation&amp;utm_content=result_sale_flag&amp;utm_term=airbnb-str-tax-depreciation-calculator" target="_blank" rel="noopener">Launch Sale: 70% Off &mdash; code FIRST10 on Payhip (first 10 buyers, ends Dec 27) &rarr;</a>
           <p class="rc-price sale-only">Payhip code FIRST10: <s>$10.90</s> &rarr; <b>$3.27</b> &middot; Etsy 20% off through Dec 27: <b>$8.72</b></p>
           <p class="rc-clock sale-only">&#9203; 70% Launch Sale ends <b>Dec 27</b> &middot; <b data-sale-days>2 days left</b> &mdash; FIRST10 code on Payhip, Gumroad &amp; Ko-fi &middot; Etsy sale auto-applied</p>
-          <div class="rc-k">N&deg;42 &middot; Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS &middot; $10.90 Launch Price</div>
+          <div class="rc-k">N&deg;42 &middot; Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS &middot; $10.90</div>
           <p class="rc-line">Cost segregation drops your Schedule E to <b id="rcLoss">&minus;$95,826</b> with <b id="rcDep">$132,358</b> of year-1 depreciation &mdash; a <b id="rcSwing">+$31,556</b> tax swing against 27.5-year straight line alone. The full OS runs 18 cost-segregated assets, a 34-booking rental log, participation hours and Schedule E line by line, plus the new What-If Scenario Studio: 8 tabs, 818 formulas.</p>
           <a class="rc-btn" href="https://ko-fi.com/s/3b7522ee9b?utm_source=korakit_calc&amp;utm_medium=web&amp;utm_campaign=calc_airbnb_str_tax_depreciation&amp;utm_content=result_cta&amp;utm_term=airbnb-str-tax-depreciation-calculator" target="_blank" rel="noopener" data-kit="kit-42">Get the full STR Tax OS (Excel + Google Sheets)</a>
           <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 818 live formulas</span><span>8-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
@@ -575,6 +599,24 @@
       </section>
     </div>
 
+    <!-- 2026-12-27 · result bridge — compact inline upgrade card right under the result box -->
+    <aside class="up-card" id="resultBridge" aria-label="Turn this tax swing into the full STR Tax OS">
+      <figure class="up-shot">
+        <img src="assets/previews/kit-42-v3.webp" width="640" height="480" loading="lazy" decoding="async" alt="Short-Term Rental Tax, Cost Segregation and Schedule E OS — 8-tab Excel workbook preview" />
+      </figure>
+      <div class="up-main">
+        <p class="up-kicker">Next step &middot; N&deg;42 Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS &middot; <b>$10.90</b> &middot; instant download</p>
+        <h3 class="up-h">Your <b id="upSwing">+$31,556</b> year-1 tax swing rests on 18 assets, 34 bookings and 7 tests &mdash; the full OS runs them all.</h3>
+        <p class="up-line">Cost segregation takes your Schedule E to <b id="upLoss">&minus;$95,826</b> with <b id="upDep">$132,358</b> of year-1 depreciation. The 8-tab OS runs the 18 cost-segregated assets, the 34-booking rental log, the 189-hour participation log, the 14-day personal-use rule and Schedule E line by line &mdash; plus a 5&times;5 What-If Studio.</p>
+        <div class="up-btns">
+          <a class="up-btn" href="https://poloist28.gumroad.com/l/str-tax-cost-segregation-schedule-e-os-2026?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_airbnb_str_tax_depreciation&amp;utm_content=result_bridge_primary_gumroad&amp;utm_term=airbnb-str-tax-depreciation-calculator" data-goatcounter-click="/result-bridge/airbnb-str-tax/gumroad" data-goatcounter-title="Result bridge N°42 — Gumroad $10.90" target="_blank" rel="noopener">Download on Gumroad &mdash; $10.90</a>
+          <a class="up-btn sec" href="https://www.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_airbnb_str_tax_depreciation&amp;utm_content=result_bridge_secondary_etsy&amp;utm_term=airbnb-str-tax-depreciation-calculator" data-goatcounter-click="/result-bridge/airbnb-str-tax/etsy" data-goatcounter-title="Result bridge N°42 — Etsy" target="_blank" rel="noopener">Buy on Etsy &rarr;</a>
+        </div>
+        <p class="up-trust"><span>Instant download</span><span>8 tabs &middot; 818 formulas &middot; 0 formula errors verified</span><span>Excel + Google Sheets + 14-page PDF playbook</span><span>No macros &middot; 100% unlocked formulas</span><span>Etsy adds the free 15-page printable companion workbook</span></p>
+        <p class="up-bundle">This OS is inside <a href="https://www.etsy.com/listing/4646692331?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_airbnb_str_tax_depreciation&amp;utm_content=result_bridge_bundle_a&amp;utm_term=airbnb-str-tax-depreciation-calculator" data-goatcounter-click="/result-bridge/airbnb-str-tax/bundle-a" data-goatcounter-title="Result bridge — Bundle A, 26 workbooks, $49" target="_blank" rel="noopener">Bundle A &mdash; 26 workbooks &middot; $49</a> (individually $829.20).</p>
+      </div>
+    </aside>
+
     <section class="ladder" aria-label="Cost segregation share sensitivity">
       <h3>What each cost-segregation share does</h3>
       <p>Same property, same rent &mdash; only the share of building basis reclassified into 5 / 7 / 15-year property changes (split in the same proportions). Your current share is the bold row.</p>
@@ -640,7 +682,7 @@
         <div class="cta-body">
           <a class="sale-flag" href="https://payhip.com/b/0I467?utm_source=korakit_calc&amp;utm_medium=web&amp;utm_campaign=calc_airbnb_str_tax_depreciation&amp;utm_content=guide_sale_flag&amp;utm_term=airbnb-str-tax-depreciation-calculator" target="_blank" rel="noopener">Launch Sale: 70% Off &mdash; code FIRST10 on Payhip (first 10 buyers, ends Dec 27)</a>
           <p class="cta-sale-price sale-only">Payhip code FIRST10: <s>$10.90</s> &rarr; <b>$3.27</b> &middot; Etsy 20% off through Dec 27: <b>$8.72</b></p>
-          <span class="num">N&deg;42 &middot; $10.90 Launch Price &middot; Ko-fi</span>
+          <span class="num">N&deg;42 &middot; $10.90 &middot; Ko-fi</span>
           <h3>Short-Term Rental (Airbnb / VRBO) Tax, Cost Segregation &amp; Depreciation OS (2026)</h3>
           <p>Eight-tab workbook + 14-page playbook: 818 live formulas, 6 charts, plus the new What-If Scenario Studio. 18 cost-segregated assets across five MACRS classes, a 34-booking rental log, the 7-day test, participation hours with all seven material-participation tests, the 14-day rule and Schedule E line by line. Excel &amp; Google Sheets, no macros.</p>
           <p class="cta-export">Export your numbers into the full 8-tab Excel &amp; Google Sheets OS</p>
@@ -949,6 +991,10 @@
     $("rcLoss").textContent = signedMoney0(r.cs.taxable);
     $("rcDep").textContent = money0(r.cs.dep);
     $("rcSwing").textContent = signedMoney0(r.taxSwing);
+    /* result bridge (2026-12-27) */
+    $("upSwing").textContent = signedMoney0(r.taxSwing);
+    $("upLoss").textContent = signedMoney0(r.cs.taxable);
+    $("upDep").textContent = money0(r.cs.dep);
 
     /* stats */
     $("rsStdDep").textContent = money0(r.std.dep);
