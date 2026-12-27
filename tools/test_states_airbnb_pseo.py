@@ -12,7 +12,7 @@
       콘솔·pageerror 0, canonical·title·meta, 주별 기본값(집값·렌트·한계세율·숙박세율 등),
       기본값 결과(세금 스윙·감가상각·Schedule E·숙박세) JS↔Python 대조,
       4시나리오 표 4행 JS↔Python 대조, #stateBox 5수치+2노트, FAQ 6문항,
-      #resCta + 하단 2열 CTA(../assets/previews/kit-42.webp 640x480 · 세일·신뢰 배지 · grid 2열),
+      #resCta + 하단 2열 CTA(../assets/previews/kit-42-v3.webp 640x480 · 세일·신뢰 배지 · grid 2열),
       내부 상대링크 무결성, 가로 넘침 0, 입력↔결과 패널 겹침 없음,
       calculateStrTax() JS↔Python 4케이스, 프리셋 4종 왕복, 입력 변경(렌트·한계세율·숙박세율),
       nocs/passive 경고 표시
@@ -135,7 +135,7 @@ def static_checks():
         h1s.add(m.group(1).strip() if m else "")
         m = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
         descs.add(m.group(1).strip() if m else "")
-        for needle in ('id="stateBox"', 'id="resCta"', "../assets/previews/kit-42.webp",
+        for needle in ('id="stateBox"', 'id="resCta"', "../assets/previews/kit-42-v3.webp",
                        'href="./index.html"', "../airbnb-str-tax-depreciation-calculator.html",
                        "../kits.html#kit-42", "../states/index.html", "../states-mortgage/index.html",
                        'id="scenarioSec"', 'id="scenarioTable"', 'id="scenario0"', 'id="scenario1"',
@@ -419,9 +419,9 @@ def check_state_page(page, base, sd, mobile=False):
                   and norm(cta["rcSale"]).endswith("\u2192")
                   and norm(cta["rcSale"]).rstrip(" \u2192").strip() == norm(cta["flag"])
                   and cta["rcAfterBig"]
-                  and cta["imgSrc"] == "../assets/previews/kit-42.webp" and cta["imgComplete"] and cta["imgW"] == 640 and cta["imgH"] == 480
+                  and cta["imgSrc"] == "../assets/previews/kit-42-v3.webp" and cta["imgComplete"] and cta["imgW"] == 640 and cta["imgH"] == 480
                   and cta["trust"] == exp_trust and cta["cards"] == 2 and cta["cols"] == 2)
-        log(cta_ok, "%s: #resCta + 하단 2열 CTA (kit-42.webp 640x480 · 세일·신뢰 배지 · grid 2열)" % tag,
+        log(cta_ok, "%s: #resCta + 하단 2열 CTA (kit-42-v3.webp 640x480 · 세일·신뢰 배지 · grid 2열)" % tag,
             "%s | %sx%s | cards %s cols %s" % (cta["imgSrc"], cta["imgW"], cta["imgH"], cta["cards"], cta["cols"]))
 
         # internal links integrity
@@ -575,8 +575,8 @@ def check_hub(page, base):
     log(info["canon"] == HUB_URL and "Airbnb STR Tax" in info["title"] and "50 States" in info["title"]
         and types == ["BreadcrumbList", "CollectionPage", "FAQPage", "ItemList"] and faq_n == 6 and item_n == 51,
         "hub: canonical·title·JSON-LD(CollectionPage+ItemList 51+FAQPage 6)", "%s faq=%d item=%d" % (types, faq_n, item_n))
-    log(info["img"] == "../assets/previews/kit-42.webp" and info["imgW"] == 640,
-        "hub: N°42 kit-42.webp 프리뷰(640px) 로드", "%s %s" % (info["img"], info["imgW"]))
+    log(info["img"] == "../assets/previews/kit-42-v3.webp" and info["imgW"] == 640,
+        "hub: N°42 kit-42-v3.webp 프리뷰(640px) 로드", "%s %s" % (info["img"], info["imgW"]))
     need_txt = ("District of Columbia", "15.95%", "Rhode Island", "14%", "Hawaii", "15%", "four-scenario", "N\u00b042")
     log(all(t in info["hubText"] for t in need_txt), "hub: 핵심 문구 (DC 15.95% · RI 14% · HI 15% · four-scenario · N°42)",
         str([t for t in need_txt if t not in info["hubText"]]))

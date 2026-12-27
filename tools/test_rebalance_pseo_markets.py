@@ -22,7 +22,7 @@ os.chdir(ROOT)
 
 SETS = [('states', 0), ('states-airbnb', 2), ('states-mortgage', 4), ('states-renovation', 1)]
 ORDER = ['etsy', 'gumroad', 'whop', 'payhip', 'itch']
-BASES = {'etsy': 'www.etsy.com', 'gumroad': 'poloist28.gumroad.com', 'whop': 'whop.com',
+BASES = {'etsy': 'korakitlab.etsy.com', 'gumroad': 'poloist28.gumroad.com', 'whop': 'whop.com',
          'payhip': 'payhip.com', 'itch': 'itch.io'}
 KIT_PRICE = {'etsy': {'56': '$3.87', '42': '$8.72', '55': '$3.57', '58': '$9.52'},
              'gumroad': {'56': '$3.87', '42': '$10.90', '55': '$11.90', '58': '$11.90'},

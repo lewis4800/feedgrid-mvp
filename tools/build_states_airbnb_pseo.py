@@ -34,7 +34,7 @@ OUT_DIR = os.path.join(ROOT, "states-airbnb")
 LAST_MOD = "2026-12-20"
 HUB_URL = SITE + "/states-airbnb/index.html"
 
-ETSY_LISTING = "https://www.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost"
+ETSY_LISTING = "https://korakitlab.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost"
 KO_FI = "https://ko-fi.com/s/3b7522ee9b"
 PAYHIP = "https://payhip.com/b/0I467"
 SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
@@ -169,7 +169,7 @@ def cta_grid_html(sd):
     return fill("""
     <section class="cta-grid two-up" aria-label="Next step">
       <div class="cta cta-main">
-        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-42.webp" width="640" height="480" decoding="async" alt="Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS — dashboard preview" /></figure>
+        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-42-v3.webp" width="640" height="480" decoding="async" alt="Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS — dashboard preview" /></figure>
         <div class="cta-body">
           <a class="sale-flag" href="{{etsy}}" target="_blank" rel="noopener">{{sale}}</a>
           <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$10.90</s> &rarr; <b>$8.72</b></p>
@@ -1345,7 +1345,7 @@ def build_hub(base_css):
         ("How is the year-1 tax swing calculated?",
          "27.5-year only: building basis (price × 77.5%) × the mid-month first-year rate for April (2.576%). Cost segregation: 26% of the building basis (9.5% five-year + 1.6% seven-year + 14.9% fifteen-year) taken as 100% bonus depreciation, plus 27.5-year depreciation on the remaining 74%. Both are multiplied by the 92.16% rental share, subtracted from rent less rental-share operating costs to get Schedule E line 21, and taxed at the state&rsquo;s combined marginal rate when the activity is non-passive. The state lodging tax is collected from guests on top of rent and is not part of the Schedule E loss."),
         ("What is in the N°42 Short-Term Rental Tax OS?",
-         "An eight-tab Excel and Google Sheets workbook (818 formulas) plus a 14-page playbook, $10.90 ($8.72 with the 20% Etsy launch sale through Dec 27): 18 cost-segregated assets across five MACRS classes, a 34-booking rental log, the 7-day test, participation hours with all seven material-participation tests, the 14-day rule, Schedule E line by line and the new What-If Scenario Studio. It is on <a href=\"https://www.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4643172770)</a>, <a href=\"https://ko-fi.com/s/3b7522ee9b\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/0I467\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/0I467)</a>."),
+         "An eight-tab Excel and Google Sheets workbook (818 formulas) plus a 14-page playbook, $10.90 ($8.72 with the 20% Etsy launch sale through Dec 27): 18 cost-segregated assets across five MACRS classes, a 34-booking rental log, the 7-day test, participation hours with all seven material-participation tests, the 14-day rule, Schedule E line by line and the new What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4643172770/airbnb-tax-spreadsheet-str-cost\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4643172770)</a>, <a href=\"https://ko-fi.com/s/3b7522ee9b\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/0I467\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/0I467)</a>."),
     ]
     faq_html = "\n".join('      <details class="qa"><summary>%s</summary>\n        <p>%s</p></details>' % (q, a) for q, a in faq)
 
@@ -1522,7 +1522,7 @@ def hub_cta_main():
     return fill("""
     <section class="cta-grid two-up" aria-label="Next step" style="margin-top:26px">
       <div class="cta cta-main">
-        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-42.webp" width="640" height="480" decoding="async" alt="Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS — dashboard preview" /></figure>
+        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-42-v3.webp" width="640" height="480" decoding="async" alt="Short-Term Rental Tax, Cost Segregation &amp; Schedule E OS — dashboard preview" /></figure>
         <div class="cta-body">
           <a class="sale-flag" href="{{etsy}}" target="_blank" rel="noopener">{{sale}}</a>
           <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$10.90</s> &rarr; <b>$8.72</b></p>

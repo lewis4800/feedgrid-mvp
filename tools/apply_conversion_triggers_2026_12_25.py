@@ -42,8 +42,8 @@ SALE_END = '2026-12-27'
 MARK = 'conv triggers 2026-12-25'
 
 # ---------------------------------------------------------------- bundles
-ETSY_A = 'https://www.etsy.com/listing/4646692331'
-ETSY_B = 'https://www.etsy.com/listing/4646689910'
+ETSY_A = 'https://korakitlab.etsy.com/listing/4646692331'
+ETSY_B = 'https://korakitlab.etsy.com/listing/4646689910'
 WHOP_A = 'https://whop.com/korakit-lab/ultimate-all-in-one-small-business-tax-os-2026-2027/'
 WHOP_B = 'https://whop.com/korakit-lab/agency-bookkeeper-accountant-white-label-client-vault/'
 
@@ -56,13 +56,13 @@ BUNDLE_A_KITS = {'56', '20', '40', '46', '42', '22', '62', '63', '64', '65',
 # verified: deliverables/etsy-printable-bonuses-2026-12-24/VERIFICATION.md
 BONUS = {
     '55': dict(pages=17, worksheets=12, checklists=3,
-               etsy='https://www.etsy.com/listing/4644030847', payhip='https://payhip.com/b/bHxUR'),
+               etsy='https://korakitlab.etsy.com/listing/4644030847', payhip='https://payhip.com/b/bHxUR'),
     '57': dict(pages=20, worksheets=12, checklists=6,
-               etsy='https://www.etsy.com/listing/4644141598', payhip='https://payhip.com/b/V4C9I'),
+               etsy='https://korakitlab.etsy.com/listing/4644141598', payhip='https://payhip.com/b/V4C9I'),
     '58': dict(pages=16, worksheets=10, checklists=4,
-               etsy='https://www.etsy.com/listing/4644142674', payhip='https://payhip.com/b/GnwaR'),
+               etsy='https://korakitlab.etsy.com/listing/4644142674', payhip='https://payhip.com/b/GnwaR'),
     '42': dict(pages=15, worksheets=10, checklists=3,
-               etsy='https://www.etsy.com/listing/4643172770', payhip='https://payhip.com/b/0I467'),
+               etsy='https://korakitlab.etsy.com/listing/4643172770', payhip='https://payhip.com/b/0I467'),
 }
 
 CSS = """

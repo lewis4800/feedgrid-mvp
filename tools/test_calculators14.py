@@ -482,9 +482,9 @@ def main():
 
         # ============================================== kit CTA live URLs (regular price)
         for label, kit, payhip, etsy, gum in (
-            (P1, "64", "https://payhip.com/b/ziJZt", "https://www.etsy.com/listing/4645496143",
+            (P1, "64", "https://payhip.com/b/ziJZt", "https://korakitlab.etsy.com/listing/4645496143",
              "https://poloist28.gumroad.com/l/sports-betting-prediction-market-tax-tracker-2026-90-loss-cap"),
-            (P2, "65", "https://payhip.com/b/rTmjQ", "https://www.etsy.com/listing/4645490328",
+            (P2, "65", "https://payhip.com/b/rTmjQ", "https://korakitlab.etsy.com/listing/4645490328",
              "https://poloist28.gumroad.com/l/adoption-tax-credit-command-center-2026-form-8839")):
             page2 = ctx.new_page()
             page2.set_content(open(os.path.join(ROOT, label), encoding="utf-8").read(), wait_until="domcontentloaded")

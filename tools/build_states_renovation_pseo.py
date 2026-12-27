@@ -34,7 +34,7 @@ OUT_DIR = os.path.join(ROOT, "states-renovation")
 LAST_MOD = "2026-12-20"
 HUB_URL = SITE + "/states-renovation/index.html"
 
-ETSY_LISTING = "https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet"
+ETSY_LISTING = "https://korakitlab.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet"
 PAYHIP = "https://payhip.com/b/GnwaR"
 SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
 KIT_ANCHOR = "kit-58-renovation"
@@ -1339,7 +1339,7 @@ def build_hub(base_css):
         ("How are the default budget, bids and resale value set on a state page?",
          "The national sample ($60,000 kitchen &amp; baths budget, bids $58,000 / $63,500 / $71,000, 15% contingency, $520,000 home, $75,000 of added value) is scaled to the state: budget = $60,000 &times; the state cost index (rounded to $500), each bid = the same ratio &times; the indexed budget (rounded to $100), home value = the state&rsquo;s ACS median home, and added value = the lowest all-in cost &times; the regional minor-kitchen recoup (rounded to $500). So the default ROI on each state page reflects that region&rsquo;s Zonda Cost vs. Value recoup &mdash; from 94.5% in the West North Central region to 134.3% in New England."),
         ("What is in the N&deg;58 Home Renovation OS?",
-         "A nine-tab Excel and Google Sheets workbook (2,622 formulas) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy launch sale through Dec 27): 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator, plus the What-If Scenario Studio. It is on <a href=\"https://www.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644142674)</a> and <a href=\"https://payhip.com/b/GnwaR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/GnwaR)</a>."),
+         "A nine-tab Excel and Google Sheets workbook (2,622 formulas) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy launch sale through Dec 27): 10 room budgets, 85 estimate lines, a 20-line bid scorecard for 3 contractors, 42 materials with lead-time flags, 8 draws, 16 change orders and an ROI estimator, plus the What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4644142674/home-renovation-budget-spreadsheet\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644142674)</a> and <a href=\"https://payhip.com/b/GnwaR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/GnwaR)</a>."),
     ]
     faq_html = "\n".join('      <details class="qa"><summary>%s</summary>\n        <p>%s</p></details>' % (q, a) for q, a in faq)
 

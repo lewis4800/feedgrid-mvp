@@ -32,7 +32,7 @@ BASE_PATH = os.path.join(ROOT, BASE_NAME)
 STATES_DIR = os.path.join(ROOT, "states")
 LAST_MOD = "2026-12-20"
 
-ETSY_LISTING = "https://www.etsy.com/listing/4644025326"
+ETSY_LISTING = "https://korakitlab.etsy.com/listing/4644025326"
 KO_FI = "https://ko-fi.com/s/2f98a63a18"
 PAYHIP = "https://payhip.com/b/R4OFL"
 SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
@@ -573,13 +573,13 @@ def res_cta_html(r180=None, name=""):
     ent_wrap = ' and <b id="rcEntity">%s</b> of state entity tax' % C.money0(r180["entityTax"])
     return """
         <div class="res-cta" id="resCta" aria-label="Full spreadsheet OS">
-          <a class="rc-sale" href="https://www.etsy.com/listing/4644025326" target="_blank" rel="noopener">Launch Sale: 20%% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
+          <a class="rc-sale" href="https://korakitlab.etsy.com/listing/4644025326" target="_blank" rel="noopener">Launch Sale: 20%% Off on Etsy (Dec 20&ndash;27) &rarr;</a>
           <p class="rc-price sale-only">Etsy 20%% Off Launch Sale (Dec 20&ndash;27): <s>$12.90</s> &rarr; <b>$10.32</b></p>
           <div class="rc-k">N&deg;56 &middot; Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS &middot; $12.90 Launch Price</div>
           <p class="rc-line">At <b id="rcProfit">%(profit)s</b> of net profit and a <b id="rcSalary">%(salary)s</b> salary, an S-Corp keeps <b id="rcSave">%(save)s</b> a year after <b id="rcAdmin">%(admin)s</b> of running costs<span id="rcEntityWrap">%(ent)s</span> &mdash; employment tax drops from <b id="rcSe">%(se)s</b> to <b id="rcPay">%(pay)s</b>. The full OS keeps the ledger, P&amp;L by channel, Schedule C quarterly tax with the safe-harbor check, a 12-month cash-flow forecast, invoices &amp; AR aging and sales by customer, plus the new What-If Scenario Studio: 9 tabs, 3,880 formulas.</p>
           <a class="rc-btn" href="https://ko-fi.com/s/2f98a63a18" target="_blank" rel="noopener" data-kit="kit-56-bookkeeping">Get the full Small Business OS (Excel + Google Sheets)</a>
           <p class="rc-trust"><span>Instant download</span><span>0 formula errors verified &middot; 3,880 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
-          <p class="rc-more">Kit card on the hub: <a href="../kits.html#kit-56-bookkeeping">N&deg;56 Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS &mdash; $12.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/R4OFL" target="_blank" rel="noopener">Small Business OS &mdash; $12.90</a> &middot; on Etsy: <a href="https://www.etsy.com/listing/4644025326" target="_blank" rel="noopener">Small Business OS &mdash; $12.90</a>.</p>
+          <p class="rc-more">Kit card on the hub: <a href="../kits.html#kit-56-bookkeeping">N&deg;56 Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS &mdash; $12.90</a> &middot; Also on Payhip: <a href="https://payhip.com/b/R4OFL" target="_blank" rel="noopener">Small Business OS &mdash; $12.90</a> &middot; on Etsy: <a href="https://korakitlab.etsy.com/listing/4644025326" target="_blank" rel="noopener">Small Business OS &mdash; $12.90</a>.</p>
         </div>""" % {"profit": C.money0(r180["profit"]), "salary": C.money0(r180["W"]), "save": C.money0(abs(r180["savings"])),
                      "admin": C.money0(r180["admin"]), "ent": ent_wrap, "se": C.money0(r180["se"]), "pay": C.money0(r180["payroll"])}
 
@@ -590,7 +590,7 @@ def cta_grid_html(sd):
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-56.webp" width="640" height="480" decoding="async" alt="Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS — workbook preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="https://www.etsy.com/listing/4644025326" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
+          <a class="sale-flag" href="https://korakitlab.etsy.com/listing/4644025326" target="_blank" rel="noopener">Launch Sale: 20% Off on Etsy (Dec 20&ndash;27)</a>
           <p class="cta-sale-price sale-only">Etsy 20% Off Launch Sale (Dec 20&ndash;27): <s>$12.90</s> &rarr; <b>$10.32</b></p>
           <span class="num">N&deg;56 &middot; $12.90 Launch Price &middot; Ko-fi</span>
           <h3>Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS (2026)</h3>
@@ -599,14 +599,14 @@ def cta_grid_html(sd):
           <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 3,880 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
           <a class="btn" href="https://ko-fi.com/s/2f98a63a18" target="_blank" rel="noopener" data-kit="kit-56-bookkeeping">Get the workbook &mdash; $12.90</a>
           <span class="url">ko-fi.com/s/2f98a63a18</span>
-          <p class="alt-links">Kit card on the hub: <a href="../kits.html#kit-56-bookkeeping">N&deg;56 Small Business Bookkeeping OS</a> &middot; Also on <a href="https://payhip.com/b/R4OFL" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://www.etsy.com/listing/4644025326" target="_blank" rel="noopener">Etsy</a></p>
+          <p class="alt-links">Kit card on the hub: <a href="../kits.html#kit-56-bookkeeping">N&deg;56 Small Business Bookkeeping OS</a> &middot; Also on <a href="https://payhip.com/b/R4OFL" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://korakitlab.etsy.com/listing/4644025326" target="_blank" rel="noopener">Etsy</a></p>
         </div>
       </div>
       <div class="cta">
         <span class="num">N&deg;55 &middot; $11.90 &middot; Etsy</span>
         <h3>Personal Finance, Net Worth, Debt Snowball &amp; FIRE OS (2026)</h3>
         <p>Keep the business money separate from the household money: budget, a six-debt snowball vs avalanche engine, net worth, subscriptions and a FIRE projection. Free tool: the mortgage extra payment &amp; payoff calculator.</p>
-        <a class="btn" href="https://www.etsy.com/listing/4644030847" target="_blank" rel="noopener" data-kit="kit-55-finance">See the Personal Finance OS &mdash; $11.90</a>
+        <a class="btn" href="https://korakitlab.etsy.com/listing/4644030847" target="_blank" rel="noopener" data-kit="kit-55-finance">See the Personal Finance OS &mdash; $11.90</a>
         <span class="url">etsy.com/listing/4644030847 &middot; Also on <a href="https://payhip.com/b/bHxUR" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://ko-fi.com/s/3afc6f9dbb" target="_blank" rel="noopener">Ko-fi</a> &middot; <a href="../mortgage-extra-payment-payoff-calculator.html">Mortgage payoff calculator &rarr;</a></span>
         <p class="alt-links">Kit card on the hub: <a href="../kits.html#kit-55-finance">N&deg;55 Personal Finance OS</a></p>
       </div>
@@ -710,7 +710,7 @@ def build_faq(sd, r180, tiers):
     # 7 — kit
     a7 = ("A nine-tab Excel and Google Sheets workbook (3,880 formulas, 9 charts) plus a 14-page playbook, $12.90 ($10.32 with the 20% Etsy sale through Dec 27): " +
           "a 362-row transactions ledger, P&amp;L by channel, Schedule C quarterly tax with the safe-harbor check, a 12-month cash-flow forecast, 27 invoices and AR aging, sales and customers, the Dashboard and the new What-If Scenario Studio. " +
-          "It is on <a href=\"https://www.etsy.com/listing/4644025326\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644025326)</a>, <a href=\"https://ko-fi.com/s/2f98a63a18\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/R4OFL\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/R4OFL)</a>. " +
+          "It is on <a href=\"https://korakitlab.etsy.com/listing/4644025326\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644025326)</a>, <a href=\"https://ko-fi.com/s/2f98a63a18\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/R4OFL\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/R4OFL)</a>. " +
           "Paying yourself a salary in " + name + " too? Run the <a href=\"../small-business-quarterly-tax-calculator.html\">Schedule C quarterly tax calculator</a> or compare another state on the <a href=\"./index.html\">50-state hub</a>.")
     faq.append(("What is in the N\u00b056 Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS?", a7))
     return faq
@@ -1469,7 +1469,7 @@ def build_hub(base_css):
         ("Is an S-Corp worth it in a no-income-tax state?",
          "Yes — the federal saving is largest there because no state tax base difference offsets it. At a $70,000 salary the break-even is about $110,000 of net profit in Texas, Florida, Washington, Nevada, South Dakota, Wyoming, Alaska, New Hampshire and Tennessee (about $110,000–$111,500 depending on the state's minimum fee), and at $180,000 the saving is about $8,700 before the state's own business taxes (Texas franchise tax above $2.65 million, Washington B&O, Tennessee F&E, New Hampshire BPT/BET)."),
         ("What is in the N°56 Small Business Bookkeeping, Cash Flow & Quarterly Tax OS?",
-         "A nine-tab Excel and Google Sheets workbook (3,880 formulas, 9 charts) plus a 14-page playbook, $12.90 ($10.32 with the 20% Etsy sale through Dec 27): a 362-row transactions ledger, P&amp;L by channel, Schedule C quarterly tax with the safe-harbor check, a 12-month cash-flow forecast, 27 invoices and AR aging, sales and customers, the Dashboard and the new What-If Scenario Studio. It is on <a href=\"https://www.etsy.com/listing/4644025326\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644025326)</a>, <a href=\"https://ko-fi.com/s/2f98a63a18\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/R4OFL\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/R4OFL)</a>."),
+         "A nine-tab Excel and Google Sheets workbook (3,880 formulas, 9 charts) plus a 14-page playbook, $12.90 ($10.32 with the 20% Etsy sale through Dec 27): a 362-row transactions ledger, P&amp;L by channel, Schedule C quarterly tax with the safe-harbor check, a 12-month cash-flow forecast, 27 invoices and AR aging, sales and customers, the Dashboard and the new What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4644025326\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644025326)</a>, <a href=\"https://ko-fi.com/s/2f98a63a18\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/R4OFL\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/R4OFL)</a>."),
     ]
     faq_html = "\n".join('      <details class="qa"><summary>%s</summary>\n        <p>%s</p></details>' % (q, a) for q, a in faq)
 
@@ -1621,7 +1621,7 @@ def build_hub(base_css):
       <div class="cta cta-main">
         <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-56.webp" width="640" height="480" decoding="async" alt="Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS — workbook preview" /></figure>
         <div class="cta-body">
-          <a class="sale-flag" href="https://www.etsy.com/listing/4644025326" target="_blank" rel="noopener">Launch Sale: 20%% Off on Etsy (Dec 20&ndash;27)</a>
+          <a class="sale-flag" href="https://korakitlab.etsy.com/listing/4644025326" target="_blank" rel="noopener">Launch Sale: 20%% Off on Etsy (Dec 20&ndash;27)</a>
           <p class="cta-sale-price sale-only">Etsy 20%% Off Launch Sale (Dec 20&ndash;27): <s>$12.90</s> &rarr; <b>$10.32</b></p>
           <span class="num">N&deg;56 &middot; $12.90 Launch Price &middot; Ko-fi</span>
           <h3>Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS (2026)</h3>
@@ -1630,7 +1630,7 @@ def build_hub(base_css):
           <p class="cta-trust"><span>Instant download</span><span>0 formula errors verified &middot; 3,880 live formulas</span><span>9-tab Excel &amp; Google Sheets + 14-page PDF playbook</span><span>New What-If Scenario Studio tab</span></p>
           <a class="btn" href="https://ko-fi.com/s/2f98a63a18" target="_blank" rel="noopener" data-kit="kit-56-bookkeeping">Get the workbook &mdash; $12.90</a>
           <span class="url">ko-fi.com/s/2f98a63a18</span>
-          <p class="alt-links">Kit card on the hub: <a href="../kits.html#kit-56-bookkeeping">N&deg;56 Small Business Bookkeeping OS</a> &middot; Also on <a href="https://payhip.com/b/R4OFL" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://www.etsy.com/listing/4644025326" target="_blank" rel="noopener">Etsy</a></p>
+          <p class="alt-links">Kit card on the hub: <a href="../kits.html#kit-56-bookkeeping">N&deg;56 Small Business Bookkeeping OS</a> &middot; Also on <a href="https://payhip.com/b/R4OFL" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://korakitlab.etsy.com/listing/4644025326" target="_blank" rel="noopener">Etsy</a></p>
         </div>
       </div>
       <div class="cta">

@@ -34,7 +34,7 @@ OUT_DIR = os.path.join(ROOT, "states-mortgage")
 LAST_MOD = "2026-12-20"
 HUB_URL = SITE + "/states-mortgage/index.html"
 
-ETSY_LISTING = "https://www.etsy.com/listing/4644030847"
+ETSY_LISTING = "https://korakitlab.etsy.com/listing/4644030847"
 KO_FI = "https://ko-fi.com/s/3afc6f9dbb"
 PAYHIP = "https://payhip.com/b/bHxUR"
 SALE_LABEL = "Launch Sale: 20% Off on Etsy (Dec 20\u201327)"
@@ -1348,7 +1348,7 @@ def build_hub(base_css):
         ("Which states have the highest and lowest property taxes?",
          "New Jersey and Illinois top the 2024 effective-rate table at 1.88%, followed by Connecticut (1.54%), Vermont (1.51%) and New Hampshire (1.50%). The lowest are Hawaii (0.29%), Alabama (0.37%), Arizona and Utah (0.48%), South Carolina (0.49%), and Nevada, Colorado and Idaho (0.50%). The lists on this page show the 10 highest, the 6 lowest, the 10 highest monthly PITI and the 10 highest insurance states."),
         ("What is in the N°55 Personal Finance, Net Worth, Debt Snowball & FIRE OS?",
-         "A nine-tab Excel and Google Sheets workbook (5,631 formulas, 11 charts) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy launch sale through Dec 27): Budget & Cash Flow with 19 spending categories and a 50/30/20 scorecard, a 72-month snowball-vs-avalanche debt engine, Net Worth & Assets with 12 accounts, 30 subscriptions with a CANCEL / REVIEW / KEEP verdict, a 50-year FIRE simulator, Year in Review and the What-If Scenario Studio. It is on <a href=\"https://www.etsy.com/listing/4644030847\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644030847)</a>, <a href=\"https://ko-fi.com/s/3afc6f9dbb\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/bHxUR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/bHxUR)</a>."),
+         "A nine-tab Excel and Google Sheets workbook (5,631 formulas, 11 charts) plus a 14-page playbook, $11.90 ($9.52 with the 20% Etsy launch sale through Dec 27): Budget & Cash Flow with 19 spending categories and a 50/30/20 scorecard, a 72-month snowball-vs-avalanche debt engine, Net Worth & Assets with 12 accounts, 30 subscriptions with a CANCEL / REVIEW / KEEP verdict, a 50-year FIRE simulator, Year in Review and the What-If Scenario Studio. It is on <a href=\"https://korakitlab.etsy.com/listing/4644030847\" target=\"_blank\" rel=\"noopener\">Etsy (listing 4644030847)</a>, <a href=\"https://ko-fi.com/s/3afc6f9dbb\" target=\"_blank\" rel=\"noopener\">Ko-fi</a> and <a href=\"https://payhip.com/b/bHxUR\" target=\"_blank\" rel=\"noopener\">Payhip (payhip.com/b/bHxUR)</a>."),
     ]
     faq_html = "\n".join('      <details class="qa"><summary>%s</summary>\n        <p>%s</p></details>' % (q, a) for q, a in faq)
 

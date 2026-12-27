@@ -26,7 +26,7 @@ DRY = '--dry' in sys.argv
 SITE = 'https://lewis4800.github.io/feedgrid-mvp/'
 MARKET_HOSTS = {
     'payhip.com': 'payhip',
-    'www.etsy.com': 'etsy', 'etsy.com': 'etsy', 'korakitlab.etsy.com': 'etsy_shop',
+    'www.etsy.com': 'etsy', 'etsy.com': 'etsy', 'korakitlab.etsy.com': 'etsy',
     'ko-fi.com': 'kofi',
     'poloist28.gumroad.com': 'gumroad',
     'www.whop.com': 'whop', 'whop.com': 'whop',

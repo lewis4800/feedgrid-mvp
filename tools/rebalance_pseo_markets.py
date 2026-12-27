@@ -222,7 +222,7 @@ DEALS = {
 # kit 55 links for the LLC-vs-S-Corp cross-sell card (from apply_funnel_boost KITS)
 KIT55_URLS = {
     'payhip': 'https://payhip.com/b/bHxUR',
-    'etsy': 'https://www.etsy.com/listing/4644030847',
+    'etsy': 'https://korakitlab.etsy.com/listing/4644030847',
     'gumroad': 'https://poloist28.gumroad.com/l/personal-finance-net-worth-debt-snowball-fire-os-2026',
     'whop': 'https://whop.com/korakit-lab/products/personal-finance-net-worth-fire-os-2026/',
 }
