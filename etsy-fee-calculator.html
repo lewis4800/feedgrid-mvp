@@ -252,6 +252,30 @@
   .cta-main .cta-bonus b{font-weight:800}
   .cta-main .cta-bonus a{color:var(--accent2);font-weight:700}
   @media (max-width:560px){ .res-cta .rc-clock{font-size:10.5px} }
+  /* 2026-12-27 — result bridge: compact inline upgrade card right under the result box */
+  .up-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 0;padding:16px 18px;border-radius:14px;background:#FFF8E6;border:2px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.16);color:var(--ink)}
+  .up-card.solo{grid-template-columns:minmax(0,1fr)}
+  .up-card .up-shot{margin:0;min-width:0}
+  .up-card .up-shot img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--rule);box-shadow:0 6px 14px rgba(0,0,0,.14);background:#fff}
+  .up-card .up-main{min-width:0}
+  .up-card .up-kicker{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  .up-card .up-kicker b{font-family:var(--mono);font-weight:800}
+  .up-card .up-h{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);line-height:1.16;margin:0 0 6px;color:var(--ink)}
+  .up-card .up-h b{font-family:var(--mono);font-weight:700}
+  .up-card .up-line{font-size:13.5px;line-height:1.5;color:var(--ink);margin:0 0 10px;max-width:84ch}
+  .up-card .up-line b{font-family:var(--mono);font-weight:700}
+  .up-card .up-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px}
+  .up-card .up-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.25;padding:11px 16px;border-radius:8px;border:1px solid var(--accent)}
+  .up-card .up-btn:hover{background:var(--ink);border-color:var(--ink)}
+  .up-card .up-btn.sec{background:#fff;color:var(--accent) !important;border:1px solid var(--accent)}
+  .up-card .up-btn.sec:hover{background:var(--ink);color:#fff !important;border-color:var(--ink)}
+  .up-card .up-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 6px;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .up-card .up-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .up-card .up-bundle{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0}
+  .up-card .up-bundle a{color:var(--accent2);font-weight:700}
+  @media (max-width:720px){ .up-card{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:13px;padding:14px} .up-card.solo{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:520px){ .up-card{grid-template-columns:minmax(0,1fr);gap:10px} .up-card .up-shot{max-width:180px} .up-card .up-btn{display:block;text-align:center} }
+  @media print{ .up-card{display:none} }
 </style>
 <script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -448,6 +472,24 @@
         </p>
       </section>
     </div>
+
+    <!-- 2026-12-27 · result bridge — compact inline upgrade card right under the result box -->
+    <aside class="up-card" id="resultBridge" aria-label="Turn this order into the full Etsy Profit OS">
+      <figure class="up-shot">
+        <img src="assets/previews/kit-03.webp" width="640" height="480" loading="lazy" decoding="async" alt="Etsy Seller True Profit &amp; Fee Calculator OS — 7-tab Excel workbook dashboard preview" />
+      </figure>
+      <div class="up-main">
+        <p class="up-kicker">Next step &middot; N&deg;03A Etsy Seller True Profit &amp; Fee Calculator OS &middot; <b>$12.90</b> &middot; instant download</p>
+        <h3 class="up-h">This order keeps <b id="upNet">$32.28</b> after <b id="upFees">$4.73</b> of Etsy fees. The full OS turns one order into a 12-month P&amp;L.</h3>
+        <p class="up-line">An effective fee of <b id="upEff">10.5%</b> on this order. The 7-tab OS puts 30 listings side by side, every fee on its own line, a &plusmn;10% price lab, your break-even at <b id="upBe">$4.34</b> and the item price that hits your target margin &mdash; <b id="upRec">$6.49</b> with a 30% net margin.</p>
+        <div class="up-btns">
+          <a class="up-btn" href="https://ko-fi.com/s/78599b79c1?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_etsy_fee&amp;utm_content=result_bridge_primary_kofi&amp;utm_term=etsy-fee-calculator" data-goatcounter-click="/result-bridge/etsy-fee/kofi" data-goatcounter-title="Result bridge N°03A — Ko-fi $12.90" target="_blank" rel="noopener">Download on Ko-fi &mdash; $12.90</a>
+          <a class="up-btn sec" href="https://korakitlab.etsy.com/listing/4642620070?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_etsy_fee&amp;utm_content=result_bridge_secondary_etsy&amp;utm_term=etsy-fee-calculator" data-goatcounter-click="/result-bridge/etsy-fee/etsy" data-goatcounter-title="Result bridge N°03A — Etsy $14.90" target="_blank" rel="noopener">Buy on Etsy &rarr;</a>
+        </div>
+        <p class="up-trust"><span>Instant download</span><span>7 tabs &middot; 702 live formulas &middot; 0 formula errors verified</span><span>Excel + Google Sheets + 2-page Quickstart PDF</span><span>No macros &middot; 100% unlocked formulas</span></p>
+        <p class="up-bundle">Whole stack? <a href="https://korakitlab.etsy.com/listing/4646692331?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_etsy_fee&amp;utm_content=result_bridge_bundle_a&amp;utm_term=etsy-fee-calculator" data-goatcounter-click="/result-bridge/etsy-fee/bundle-a" data-goatcounter-title="Result bridge — Bundle A, 26 workbooks, $49" target="_blank" rel="noopener">Bundle A &mdash; 26 workbooks &middot; $49</a></p>
+      </div>
+    </aside>
 
     <section class="ladder" aria-label="Effective fee by price">
       <h3>The fixed $0.45 &mdash; why cheap files lose</h3>
@@ -676,6 +718,15 @@
     }
     var be = solvePrice(inp, 0);
     $("bePrice").textContent = be === null ? "—" : money(be);
+
+    /* result bridge (2026-12-27) */
+    if ($("upNet")) {
+      $("upNet").textContent = money(r.net);
+      $("upFees").textContent = money(r.fees);
+      $("upEff").textContent = pct(r.effFee);
+      $("upBe").textContent = be === null ? "—" : money(be);
+      $("upRec").textContent = rec === null ? "—" : money(rec);
+    }
 
     // warnings
     var w = $("warn");

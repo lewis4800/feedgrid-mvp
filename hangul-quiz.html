@@ -4,12 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Hangul Quiz — Free Korean Alphabet &amp; Phrase Quiz (한글 퀴즈)</title>
-<meta name="description" content="Free Hangul quiz: read 40 Korean letters, hear the sound and pick the letter, then test 60 real Seoul phrases. No sign-up, works on phone and desktop — made in Seoul by KoraKit Lab." />
+<meta name="description" content="Free Hangul quiz: read 40 Korean letters, hear the sound and pick the letter, then test 60 real Seoul phrases. No sign-up, works on phone and desktop." />
 <meta name="keywords" content="hangul quiz, korean alphabet quiz, learn korean quiz, hangul practice, korean letters quiz, read hangul, korean phrases quiz, 한글 퀴즈, learn hangul free" />
 <meta name="author" content="KoraKit Lab" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#F6F1E5" />
 <link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" />
@@ -23,10 +24,12 @@
 <meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Hangul Quiz — free Korean alphabet &amp; phrase quiz | KoraKit Lab" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Hangul Quiz — free Korean alphabet quiz" />
 <meta name="twitter:description" content="Read 40 Korean letters, hear the sound, match 60 Seoul phrases. Free, no sign-up." />
 <meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/korakit-og.png" />
+<meta name="twitter:image:alt" content="Hangul Quiz — free Korean alphabet quiz | KoraKit Lab" />
 
 <script type="application/ld+json">
 {
@@ -40,7 +43,22 @@
   "isAccessibleForFree": true,
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
   "author": {"@type": "Organization", "name": "KoraKit Lab"},
+  "publisher": {"@type": "Organization", "name": "KoraKit Lab", "url": "https://lewis4800.github.io/feedgrid-mvp/kits.html"},
+  "isPartOf": {"@type": "WebPage", "name": "Korea Guides & Quiz", "url": "https://lewis4800.github.io/feedgrid-mvp/korean-guides.html"},
+  "featureList": ["Read the letter — 40 Hangul letters", "Listen & pick — Korean letter names spoken aloud", "Seoul phrases — 60 phrases with meanings", "10 questions a round, free, no sign-up"],
   "description": "A free interactive Hangul quiz: read the 40 Korean letters, hear the sound and pick the letter, then test 60 real Seoul phrases."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is the Hangul quiz free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Hangul quiz is free, needs no sign-up and runs in your browser on phone and desktop."}},
+    {"@type": "Question", "name": "How many Korean letters are in the quiz?", "acceptedAnswer": {"@type": "Answer", "text": "All 40 letters of the Korean alphabet: 14 basic consonants, 5 double consonants, 10 vowels and 11 compound vowels — plus 60 Seoul phrases in the phrase mode."}},
+    {"@type": "Question", "name": "How does the listen mode work?", "acceptedAnswer": {"@type": "Answer", "text": "Listen & pick speaks the Korean name of a letter with your device's speech synthesis (for example 기역 for ㄱ) and you choose the matching letter from four options."}},
+    {"@type": "Question", "name": "What is the difference between the quiz and the Hangul & Essential Korean Master Kit?", "acceptedAnswer": {"@type": "Answer", "text": "The quiz is the free online practice. The Hangul & Essential Korean Master Kit ($16.90) is a 24-page printable workbook with numbered stroke order for every letter, 40 cut-out flashcards, a one-page cheat sheet and the 60 Seoul phrases, in US Letter and A4."}}
+  ]
 }
 </script>
 
@@ -57,7 +75,10 @@ body{background:var(--cream);color:var(--ink);font-family:'Inter','Noto Sans KR'
 .wrap{max-width:960px;margin:0 auto;padding:0 18px;}
 header.top{border-bottom:1px solid var(--hair);background:rgba(246,241,229,.92);backdrop-filter:blur(6px);position:sticky;top:0;z-index:30;}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:54px;}
-.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;letter-spacing:.18em;}
+.brand{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;letter-spacing:.18em;text-decoration:none;color:var(--ink);}
+.top-links{display:flex;align-items:center;gap:12px;}
+.top a.back{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--hair2);}
+.top a.back:hover{color:var(--ink);border-bottom-color:var(--ink);}
 .brand small{font-family:'Inter';font-weight:600;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-left:10px;}
 .top a.kit{font-size:12px;font-weight:600;letter-spacing:.08em;text-decoration:none;color:var(--cream);background:var(--red);padding:8px 14px;border-radius:99px;}
 .top a.kit:hover{filter:brightness(1.08);}
@@ -144,6 +165,34 @@ footer{margin-top:30px;border-top:1px solid var(--hair);padding:20px 0 34px;font
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}
 footer a{color:var(--celadon);}
 
+/* 2026-12-27 — quiz result bridge (after a completed round) + about / FAQ */
+.result-bridge{margin-top:20px;padding:18px 18px 16px;border-radius:14px;background:#FFF8E6;border:2px solid var(--red);text-align:left;}
+.result-bridge .rb-k{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 4px;}
+.result-bridge .rb-h{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(20px,3vw,26px);line-height:1.15;margin:0 0 6px;color:var(--ink);}
+.result-bridge .rb-h b{font-family:'Playfair Display',serif;color:var(--red);}
+.result-bridge p{font-size:13.5px;line-height:1.5;color:var(--ink2);margin:0 0 12px;}
+.result-bridge .rb-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;}
+.result-bridge .rb-btn{display:inline-block;background:var(--red);color:#fff !important;text-decoration:none;font-weight:700;font-size:14px;padding:11px 18px;border-radius:99px;border:1.5px solid var(--red);}
+.result-bridge .rb-btn:hover{background:var(--ink);border-color:var(--ink);}
+.result-bridge .rb-btn.sec{background:#fff;color:var(--red) !important;}
+.result-bridge .rb-btn.sec:hover{background:var(--ink);color:#fff !important;}
+.result-bridge .rb-trust{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700;color:var(--ink);margin:0 0 8px;}
+.result-bridge .rb-trust span{background:#fff;border:1px solid var(--hair);border-radius:99px;padding:3px 8px;}
+.result-bridge .rb-more{font-size:11.5px;color:var(--muted);margin:0;}
+.result-bridge .rb-more a{color:var(--celadon);font-weight:700;}
+.about{max-width:960px;}
+.about h2{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);margin:28px 0 8px;}
+.about p{font-size:14px;color:var(--ink2);max-width:760px;margin:0 0 10px;}
+.about-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px;}
+.about-list li{background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2);}
+.about-list b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+.about details{background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:12px 16px;margin-top:8px;}
+.about summary{font-weight:600;font-size:14px;cursor:pointer;}
+.about details p{margin:6px 0 0;font-size:13px;color:var(--muted);}
+@media (max-width:560px){
+  .about-list{grid-template-columns:1fr;}
+}
+
 @media (max-width:560px){
   .options{grid-template-columns:1fr;}
   .options.jamo{grid-template-columns:repeat(4,1fr);gap:6px;}
@@ -158,9 +207,12 @@ footer a{color:var(--celadon);}
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">KORAKIT LAB<small>Hangul quiz</small></div>
-    <a class="kit" href="https://korakitlab.etsy.com?utm_source=hangul-quiz&utm_medium=cta&utm_campaign=hangul_master_kit" target="_blank" rel="noopener"
-       data-goatcounter-click="/hangul-quiz/header-etsy" data-goatcounter-title="Hangul quiz — header Etsy CTA">Get the full kit →</a>
+    <a class="brand" href="korean-guides.html" data-goatcounter-click="/hangul-quiz/brand-guides" data-goatcounter-title="Hangul quiz — brand link to Korea Guides">KORAKIT LAB<small>Hangul quiz</small></a>
+    <div class="top-links">
+      <a class="back" href="korean-guides.html" data-goatcounter-click="/hangul-quiz/back-guides" data-goatcounter-title="Hangul quiz — back to Korea Guides">&larr; All Korea guides</a>
+      <a class="kit" href="https://korakitlab.etsy.com/listing/4649391829?utm_source=hangul_quiz&amp;utm_medium=cta&amp;utm_campaign=hangul_master_kit&amp;utm_content=header_etsy&amp;utm_term=hangul-quiz" target="_blank" rel="noopener"
+         data-goatcounter-click="/hangul-quiz/header-etsy" data-goatcounter-title="Hangul quiz — header Etsy CTA">Get the full kit →</a>
+    </div>
   </div>
 </header>
 
@@ -206,6 +258,19 @@ footer a{color:var(--celadon);}
         <button class="btn primary" id="ragain" type="button">Play another round</button>
         <button class="btn ghost" id="rswitch" type="button">Try another mode</button>
       </div>
+
+      <!-- 2026-12-27 · result bridge — shown right after a completed round -->
+      <aside class="result-bridge" id="resultBridge" aria-label="Next step — Hangul &amp; Essential Korean Master Kit">
+        <p class="rb-k">Next step &middot; Hangul &amp; Essential Korean Master Kit &middot; $16.90 &middot; instant download</p>
+        <h2 class="rb-h">You scored <b id="rbScore">8/10</b>. The full kit teaches all 40 letters in a day.</h2>
+        <p>24-page printable workbook with numbered stroke order for every letter, 40 cut-out flashcards, a one-page cheat sheet and the 60 Seoul phrases from this quiz — US Letter + A4, print at home or use on an iPad.</p>
+        <div class="rb-btns">
+          <a class="rb-btn" href="https://korakitlab.etsy.com/listing/4649391829?utm_source=hangul_quiz&amp;utm_medium=inline_cta&amp;utm_campaign=hangul_master_kit&amp;utm_content=result_bridge_etsy&amp;utm_term=hangul-quiz" data-goatcounter-click="/hangul-quiz/result-bridge-etsy" data-goatcounter-title="Hangul quiz result bridge — Etsy $16.90" target="_blank" rel="noopener">Get the kit on Etsy — $16.90</a>
+          <a class="rb-btn sec" href="https://poloist28.gumroad.com/l/hangul-korean-master-kit?utm_source=hangul_quiz&amp;utm_medium=inline_cta&amp;utm_campaign=hangul_master_kit&amp;utm_content=result_bridge_gumroad&amp;utm_term=hangul-quiz" data-goatcounter-click="/hangul-quiz/result-bridge-gumroad" data-goatcounter-title="Hangul quiz result bridge — Gumroad $16.90" target="_blank" rel="noopener">Gumroad — $16.90</a>
+        </div>
+        <p class="rb-trust"><span>Instant download</span><span>24-page workbook</span><span>40 flashcards</span><span>US Letter + A4</span><span>Made in Seoul by a native Korean speaker</span></p>
+        <p class="rb-more">Also on <a href="https://payhip.com/b/OZpkt?utm_source=hangul_quiz&amp;utm_medium=inline_cta&amp;utm_campaign=hangul_master_kit&amp;utm_content=result_bridge_payhip&amp;utm_term=hangul-quiz" data-goatcounter-click="/hangul-quiz/result-bridge-payhip" data-goatcounter-title="Hangul quiz result bridge — Payhip $16.90" target="_blank" rel="noopener">Payhip</a> &middot; <a href="https://ko-fi.com/s/bc0940b242?utm_source=hangul_quiz&amp;utm_medium=inline_cta&amp;utm_campaign=hangul_master_kit&amp;utm_content=result_bridge_kofi&amp;utm_term=hangul-quiz" data-goatcounter-click="/hangul-quiz/result-bridge-kofi" data-goatcounter-title="Hangul quiz result bridge — Ko-fi $16.90" target="_blank" rel="noopener">Ko-fi</a> &middot; <a href="korean-guides.html" data-goatcounter-click="/hangul-quiz/result-bridge-guides" data-goatcounter-title="Hangul quiz result bridge — all Korea guides">all five Korea guides &rarr;</a></p>
+      </aside>
     </div>
   </section>
 
@@ -217,13 +282,29 @@ footer a{color:var(--celadon);}
     </details>
   </section>
 
+  <section class="wrap about" aria-labelledby="about-title">
+    <h2 id="about-title">How the Hangul quiz works</h2>
+    <p>The quiz covers all 40 letters of the Korean alphabet — 14 basic consonants, 5 double consonants, 10 vowels and 11 compound vowels — then 60 real Seoul phrases grouped by where you will use them: the street, the café, the restaurant, shopping, and a skin clinic or Olive Young. Each round is 10 questions drawn at random, so every replay is different.</p>
+    <ul class="about-list">
+      <li><b>1 · Read the letter</b>See a jamo and pick the sound it makes. Every answer explains the letter, its Korean name and a real word that uses it.</li>
+      <li><b>2 · Listen &amp; pick</b>Your device speaks the letter's Korean name (기역 for ㄱ, 니은 for ㄴ) and you choose the matching letter from four options.</li>
+      <li><b>3 · Seoul phrases</b>Read a phrase you will actually say in Seoul and pick its meaning — 60 phrases in five everyday groups.</li>
+    </ul>
+    <p>The quiz is free, needs no account and runs in your browser on phone and desktop. It is the free companion to the <a href="#kit-cta">Hangul &amp; Essential Korean Master Kit</a> — a 24-page printable workbook with numbered stroke order for every letter, 40 cut-out flashcards, a one-page cheat sheet and the same 60 phrases, in US Letter and A4.</p>
+    <h2 id="faq-title">Hangul quiz — questions</h2>
+    <details><summary>Is the Hangul quiz free?</summary><p>Yes. The Hangul quiz is free, needs no sign-up and runs in your browser on phone and desktop.</p></details>
+    <details><summary>How many Korean letters are in the quiz?</summary><p>All 40 letters of the Korean alphabet: 14 basic consonants, 5 double consonants, 10 vowels and 11 compound vowels — plus 60 Seoul phrases in the phrase mode.</p></details>
+    <details><summary>How does the listen mode work?</summary><p>Listen &amp; pick speaks the Korean name of a letter with your device's speech synthesis (for example 기역 for ㄱ) and you choose the matching letter from four options.</p></details>
+    <details><summary>What is the difference between the quiz and the Hangul &amp; Essential Korean Master Kit?</summary><p>The quiz is the free online practice. The Hangul &amp; Essential Korean Master Kit ($16.90) is a 24-page printable workbook with numbered stroke order for every letter, 40 cut-out flashcards, a one-page cheat sheet and the 60 Seoul phrases, in US Letter and A4.</p></details>
+  </section>
+
   <section class="wrap">
-    <div class="cta">
+    <div class="cta" id="kit-cta">
       <div>
         <div class="k">The full kit · $16.90 · instant download</div>
         <h3>Hangul &amp; Essential Korean <em>Master Kit</em></h3>
         <p>24-page printable workbook (stroke order for every letter, batchim &amp; sound rules, 60 Seoul phrases, 12 signs, 7-day plan) · 40 cut-out flashcards · 1-page cheat sheet · US Letter + A4.</p>
-        <a class="buy" href="https://korakitlab.etsy.com?utm_source=hangul-quiz&utm_medium=cta&utm_campaign=hangul_master_kit" target="_blank" rel="noopener"
+        <a class="buy" href="https://korakitlab.etsy.com/listing/4649391829?utm_source=hangul_quiz&amp;utm_medium=cta&amp;utm_campaign=hangul_master_kit&amp;utm_content=bottom_etsy&amp;utm_term=hangul-quiz" target="_blank" rel="noopener"
            data-goatcounter-click="/hangul-quiz/bottom-etsy" data-goatcounter-title="Hangul quiz — bottom Etsy CTA">See the kit on Etsy →</a>
       </div>
       <div class="seal">한글</div>
@@ -234,7 +315,7 @@ footer a{color:var(--celadon);}
 <footer>
   <div class="wrap">
     <span>© 2026 KoraKit Lab · Seoul · Made by a native Korean speaker</span>
-    <span><a href="https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html" data-goatcounter-click="/hangul-quiz/share" data-goatcounter-title="Hangul quiz — share">Share this quiz</a> · <a href="https://korakitlab.etsy.com?utm_source=hangul-quiz&utm_medium=cta&utm_campaign=hangul_master_kit" target="_blank" rel="noopener" data-goatcounter-click="/hangul-quiz/footer-etsy">Hangul Master Kit on Etsy</a></span>
+    <span><a href="korean-guides.html" data-goatcounter-click="/hangul-quiz/footer-guides" data-goatcounter-title="Hangul quiz — all Korea guides">All Korea guides</a> · <a href="https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html" data-goatcounter-click="/hangul-quiz/share" data-goatcounter-title="Hangul quiz — share">Share this quiz</a> · <a href="https://korakitlab.etsy.com/listing/4649391829?utm_source=hangul_quiz&amp;utm_medium=cta&amp;utm_campaign=hangul_master_kit&amp;utm_content=footer_etsy&amp;utm_term=hangul-quiz" target="_blank" rel="noopener" data-goatcounter-click="/hangul-quiz/footer-etsy">Hangul Master Kit on Etsy</a></span>
   </div>
 </footer>
 
@@ -417,6 +498,7 @@ footer a{color:var(--celadon);}
     else rmsg.textContent = "Keep going — open the cheat sheet below, skim the letters, then try again.";
     state.i = state.q.length;
     qprog.style.width = "100%";
+    var rbS = $("rbScore"); if (rbS) rbS.textContent = state.score + "/" + state.q.length;
     resultEl.scrollIntoView({behavior:"smooth", block:"center"});
     if(window.goatcounter && window.goatcounter.count){
       try{ window.goatcounter.count({path:"/hangul-quiz/round-complete-"+state.mode, title:"Hangul quiz round complete — "+state.mode, event:true}); }catch(e){}

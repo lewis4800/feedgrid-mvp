@@ -1,0 +1,1975 @@
+{
+ "summary": {
+  "html_pages_total": 240,
+  "indexable_pages": 239,
+  "noindex_pages": [
+   "404.html"
+  ],
+  "sitemap_urls_core": 31,
+  "sitemap_urls_states": 208,
+  "sitemap_urls_total": 239,
+  "sitemap_index_children": [
+   "https://lewis4800.github.io/feedgrid-mvp/sitemap-core.xml",
+   "https://lewis4800.github.io/feedgrid-mvp/sitemap-states.xml"
+  ],
+  "ERR_desc_gt160": 2,
+  "ERR_desc_missing": 1,
+  "ERR_og_missing": 11,
+  "ERR_title_gt60": 1,
+  "ERR_twitter_missing": 4,
+  "ERR_viewport_missing": 1,
+  "NOTE_forbidden_copy_no_guard": 1,
+  "NOTE_forbidden_copy_pages": 234,
+  "NOTE_title_lt30": 1
+ },
+ "issues": {
+  "desc_missing": [
+   "404.html"
+  ],
+  "og_missing": [
+   [
+    "404.html",
+    "og:type"
+   ],
+   [
+    "404.html",
+    "og:site_name"
+   ],
+   [
+    "404.html",
+    "og:locale"
+   ],
+   [
+    "404.html",
+    "og:title"
+   ],
+   [
+    "404.html",
+    "og:description"
+   ],
+   [
+    "404.html",
+    "og:url"
+   ],
+   [
+    "404.html",
+    "og:image"
+   ],
+   [
+    "404.html",
+    "og:image:width"
+   ],
+   [
+    "404.html",
+    "og:image:height"
+   ],
+   [
+    "404.html",
+    "og:image:alt"
+   ],
+   [
+    "hangul-quiz.html",
+    "og:image:alt"
+   ]
+  ],
+  "twitter_missing": [
+   [
+    "404.html",
+    "twitter:card"
+   ],
+   [
+    "404.html",
+    "twitter:title"
+   ],
+   [
+    "404.html",
+    "twitter:description"
+   ],
+   [
+    "404.html",
+    "twitter:image"
+   ]
+  ],
+  "viewport_missing": [
+   "404.html"
+  ],
+  "desc_gt160": [
+   [
+    "hangul-quiz.html",
+    181
+   ],
+   [
+    "korean-guides.html",
+    289
+   ]
+  ],
+  "title_gt60": [
+   [
+    "korean-guides.html",
+    94
+   ]
+  ]
+ },
+ "notes": {
+  "forbidden_copy_pages": [
+   [
+    "1099-tax-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "401k-roth-ira-fire-retirement-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "airbnb-cohost-calculator.html",
+    {
+     "70%": 9,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "airbnb-str-tax-depreciation-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "debt-snowball-avalanche-fire-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "ecommerce-roas-break-even-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 9,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "education-freedom-tax-credit-calculator.html",
+    {
+     "70%": 18,
+     "Dec 27": 6,
+     "FIRST10": 13
+    }
+   ],
+   [
+    "etsy-fee-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 5
+    }
+   ],
+   [
+    "etsy-vs-shopify-profit-margin-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 9,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "feedgrid.html",
+    {
+     "70%": 3,
+     "Dec 27": 1,
+     "FIRST10": 2
+    }
+   ],
+   [
+    "freelance-hourly-rate-retainer-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 5
+    }
+   ],
+   [
+    "gc-construction-job-cost-retainage-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "home-renovation-roi-bid-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "homebuyer-cash-to-close-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 5
+    }
+   ],
+   [
+    "import-tariff-landed-cost-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "index.html",
+    {
+     "70%": 9,
+     "Dec 27": 7,
+     "FIRST10": 6
+    }
+   ],
+   [
+    "kits.html",
+    {
+     "70%": 21,
+     "Dec 27": 10,
+     "FIRST10": 14
+    }
+   ],
+   [
+    "llc-vs-scorp-tax-savings-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 5,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "mortgage-extra-payment-payoff-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "restaurant-food-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "saas-unit-economics-runway-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "small-business-quarterly-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 5,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/alabama-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/alaska-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/arizona-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/arkansas-airbnb-str-tax-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/california-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/colorado-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/connecticut-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/delaware-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/district-of-columbia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/florida-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/georgia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/hawaii-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/idaho-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/illinois-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/index.html",
+    {
+     "70%": 3,
+     "Dec 27": 3,
+     "FIRST10": 2
+    }
+   ],
+   [
+    "states-airbnb/indiana-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/iowa-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/kansas-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/kentucky-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/louisiana-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/maine-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/maryland-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/massachusetts-airbnb-str-tax-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/michigan-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/minnesota-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/mississippi-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/missouri-airbnb-str-tax-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/montana-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/nebraska-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/nevada-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/new-hampshire-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/new-jersey-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/new-mexico-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/new-york-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/north-carolina-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/north-dakota-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/ohio-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/oklahoma-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/oregon-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/pennsylvania-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/rhode-island-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/south-carolina-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/south-dakota-airbnb-str-tax-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/tennessee-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/texas-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/utah-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/vermont-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/virginia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-airbnb/washington-airbnb-str-tax-calculator.html",
+    {
+     "70%": 10,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/west-virginia-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/wisconsin-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-airbnb/wyoming-airbnb-str-tax-calculator.html",
+    {
+     "70%": 4,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-mortgage/alabama-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/alaska-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/arizona-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/arkansas-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/california-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 21,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/colorado-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/connecticut-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 21,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/delaware-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/district-of-columbia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/florida-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/georgia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/hawaii-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/idaho-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/illinois-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/index.html",
+    {
+     "70%": 11,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/indiana-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/iowa-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/kansas-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/kentucky-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/louisiana-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 9,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/maine-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/maryland-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/massachusetts-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/michigan-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/minnesota-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/mississippi-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/missouri-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/montana-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/nebraska-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/nevada-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/new-hampshire-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/new-jersey-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/new-mexico-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/new-york-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/north-carolina-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/north-dakota-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/ohio-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/oklahoma-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/oregon-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/pennsylvania-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/rhode-island-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/south-carolina-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/south-dakota-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/tennessee-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/texas-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/utah-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/vermont-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/virginia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 14,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/washington-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/west-virginia-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-mortgage/wisconsin-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3
+    }
+   ],
+   [
+    "states-mortgage/wyoming-mortgage-extra-payment-calculator.html",
+    {
+     "70%": 16,
+     "Dec 27": 1
+    }
+   ],
+   [
+    "states-renovation/alabama-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/alaska-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/arizona-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/arkansas-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/california-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/colorado-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/connecticut-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/delaware-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/district-of-columbia-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/florida-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/georgia-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/hawaii-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/idaho-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/illinois-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/index.html",
+    {
+     "70%": 4,
+     "Dec 27": 3,
+     "FIRST10": 2
+    }
+   ],
+   [
+    "states-renovation/indiana-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/iowa-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/kansas-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/kentucky-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/louisiana-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/maine-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/maryland-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/massachusetts-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/michigan-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/minnesota-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/mississippi-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/missouri-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/montana-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/nebraska-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/nevada-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/new-hampshire-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/new-jersey-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/new-mexico-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/new-york-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/north-carolina-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/north-dakota-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/ohio-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/oklahoma-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/oregon-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/pennsylvania-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/rhode-island-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/south-carolina-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/south-dakota-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/tennessee-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/texas-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/utah-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/vermont-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/virginia-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/washington-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states-renovation/west-virginia-home-renovation-cost-calculator.html",
+    {
+     "70%": 13,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/wisconsin-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 5,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states-renovation/wyoming-home-renovation-cost-calculator.html",
+    {
+     "70%": 5,
+     "Dec 27": 1,
+     "FIRST10": 3
+    }
+   ],
+   [
+    "states/alabama-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/alaska-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/arizona-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/arkansas-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/california-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/colorado-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/connecticut-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/delaware-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/district-of-columbia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/florida-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/georgia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/hawaii-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/idaho-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/illinois-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/index.html",
+    {
+     "70%": 9,
+     "Dec 27": 2,
+     "FIRST10": 6
+    }
+   ],
+   [
+    "states/indiana-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/iowa-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/kansas-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/kentucky-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/louisiana-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/maine-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/maryland-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/massachusetts-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/michigan-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/minnesota-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/mississippi-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/missouri-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/montana-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/nebraska-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/nevada-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/new-hampshire-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/new-jersey-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/new-mexico-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/new-york-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/north-carolina-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/north-dakota-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/ohio-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/oklahoma-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/oregon-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/pennsylvania-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/rhode-island-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/south-carolina-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/south-dakota-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/tennessee-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/texas-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/utah-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/vermont-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/virginia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 18
+    }
+   ],
+   [
+    "states/washington-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 1,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/west-virginia-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 8,
+     "Dec 27": 3,
+     "FIRST10": 7
+    }
+   ],
+   [
+    "states/wisconsin-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 17,
+     "Dec 27": 1,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "states/wyoming-llc-vs-scorp-tax-calculator.html",
+    {
+     "70%": 15,
+     "Dec 27": 3,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "tiktok-shop-margin-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "w2-tips-overtime-deduction-calculator.html",
+    {
+     "70%": 18,
+     "Dec 27": 6,
+     "FIRST10": 13
+    }
+   ],
+   [
+    "wedding-budget-vendor-calculator.html",
+    {
+     "70%": 9,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ],
+   [
+    "youtube-rpm-creator-profit-calculator.html",
+    {
+     "70%": 6,
+     "Dec 27": 7,
+     "FIRST10": 9
+    }
+   ]
+  ],
+  "title_lt30": [
+   [
+    "404.html",
+    28
+   ]
+  ],
+  "forbidden_copy_no_guard": [
+   "feedgrid.html"
+  ]
+ },
+ "page_findings": {
+  "404.html": [
+   "title_lt30:28",
+   "desc_missing",
+   "og_missing:og:type",
+   "og_missing:og:site_name",
+   "og_missing:og:locale",
+   "og_missing:og:title",
+   "og_missing:og:description",
+   "og_missing:og:url",
+   "og_missing:og:image",
+   "og_missing:og:image:width",
+   "og_missing:og:image:height",
+   "og_missing:og:image:alt",
+   "twitter_missing:twitter:card",
+   "twitter_missing:twitter:title",
+   "twitter_missing:twitter:description",
+   "twitter_missing:twitter:image",
+   "viewport_missing"
+  ],
+  "hangul-quiz.html": [
+   "desc_gt160:181",
+   "og_missing:og:image:alt"
+  ],
+  "korean-guides.html": [
+   "title_gt60:94",
+   "desc_gt160:289"
+  ]
+ }
+}

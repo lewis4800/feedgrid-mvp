@@ -45,6 +45,16 @@
 - Airbnb STR state calculators: https://lewis4800.github.io/feedgrid-mvp/states-airbnb/index.html
 - Home renovation state calculators: https://lewis4800.github.io/feedgrid-mvp/states-renovation/index.html
 
+## Korea field guides & free Hangul quiz (5 guides + 1 free quiz; hub korean-guides.html)
+
+- Hub — Korea Guides & Quiz: https://lewis4800.github.io/feedgrid-mvp/korean-guides.html
+- Free tool — Hangul Quiz (40 letters, 3 modes: read · listen · 60 Seoul phrases; no sign-up): https://lewis4800.github.io/feedgrid-mvp/hangul-quiz.html
+- Hangul & Essential Korean Master Kit — $16.90 — 24-page printable workbook, 40 cut-out flashcards, 1-page cheat sheet, US Letter + A4: https://korakitlab.etsy.com/listing/4649391829 · https://poloist28.gumroad.com/l/hangul-korean-master-kit · https://payhip.com/b/OZpkt · https://ko-fi.com/s/bc0940b242
+- SEOUL EDIT — The Complete K-Beauty Skin Type & Personal Color Guide 2026 — $12.90 — 20-page PDF: https://korakitlab.etsy.com/listing/4649398081 · https://poloist28.gumroad.com/l/seoul-edit-k-beauty-guide · https://payhip.com/b/IV9uw · https://ko-fi.com/s/7883c664f0
+- Korean Native Dogs & Export Guide 2026–2027 — $12.90 — 18-page PDF (Jindo, Pungsan, Sapsali, Donggyeong-i; import rules for 6 countries): https://korakitlab.etsy.com/listing/4649441134 · https://poloist28.gumroad.com/l/korean-native-dog-breeds-guide · https://payhip.com/b/nyS8l · https://ko-fi.com/s/6469fb47ac
+- Roadbook Korea — Korea Motorcycle Touring Guide 2026–2027 — $14.90 — 18-page PDF (6 routes, IDP A-stamp flowchart, 10 laws + fines): https://korakitlab.etsy.com/listing/4649442324 · https://poloist28.gumroad.com/l/korea-motorcycle-touring-guide · https://payhip.com/b/Df7z6 · https://ko-fi.com/s/abb27d7ffc
+- Tori & Tosom Digital Stickers & GIFs — $6.90 — 30 stickers + 12 animated GIFs (EN · JA · ZH · KO + no-text): https://korakitlab.etsy.com/listing/4649407092 · https://poloist28.gumroad.com/l/tori-tosom-digital-stickers · https://payhip.com/b/ND3lp · https://ko-fi.com/s/4de1213a1e
+
 ## Paid digital kits (62 digital kits + 3 live Chrome extensions; checkout links on kits.html)
 
 Each kit is a 9-tab Excel/Google Sheets workbook (0 formula errors verified) plus a 14-page PDF playbook. Launch Sale through Dec 27, 2026 — newest kits 60–65 at 70% off:
@@ -82,7 +92,7 @@ Chrome extensions (live on Chrome Web Store / Microsoft Edge Add-ons, run locall
 - How are the files delivered? Instantly after checkout through the marketplace you buy from (Etsy, Gumroad, Payhip, Ko-fi, Whop, itch.io, Teachers Pay Teachers, Buy Me a Coffee). No shipping and no waiting.
 - Is there a subscription? No. Each kit is a one-time purchase; the free calculators stay free with no signup and no email.
 - What does the Launch Sale cost? 70% off top kits through Dec 27, 2026: $2.97–$4.47 for kits 60–65, $2.90–$3.90 for kits 55, 56 and 59. Payhip applies the discount automatically on kits 60–65 (no code); use code FIRST10 on Gumroad/Payhip for the other kits; Etsy sale code FIRST10SALE70.
-- Do the calculators send my data anywhere? No. Nothing you type leaves your browser, and the pages load no tracking scripts or external fonts.
+- Do the calculators send my data anywhere? No. Nothing you type leaves your browser. Pages load Google Fonts and a cookieless GoatCounter pageview counter (no personal data, no ads).
 - What if a file does not open? Email polo4800@gmail.com with your order number within 30 days and we fix or replace the file free of charge.
 
 ## Sitemaps
