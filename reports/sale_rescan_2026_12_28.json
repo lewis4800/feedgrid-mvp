@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-28",
+ "scope": "site files (all HTML pages except reports/ and tools/, plus llms.txt)",
+ "pages_scanned": 241,
+ "sale_terms": {
+  "Dec 27": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "Dec 20&ndash;27": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "FIRST10": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "LAUNCH PRICE": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "Launch Price": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "LAST DAY": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "last day": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "Launch Sale": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "launch sale": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "Launch Special": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "launch special": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "ends Dec 27": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "data-sale-days": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "sale ended": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "auto 70%": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "70% off": {
+   "occurrences": 94,
+   "files": 32
+  },
+  "70% OFF": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "70% sale": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "70% Launch": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "70% launch": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "20% Off": {
+   "occurrences": 0,
+   "files": 0
+  },
+  "20% off": {
+   "occurrences": 0,
+   "files": 0
+  }
+ },
+ "pct70_total": {
+  "itch_io_winter_sale_context": 558,
+  "non_sale_content": 47
+ },
+ "note": "70% off / 70% sale / 70% Launch are 0; the 94 '70% off' hits are the kept itch.io Winter Sale (ends Jan 5) copy. Non-sale 70% = 0.70% tax rates, 70% occupancy, 70% rule, 70% pre-tax, 70% of spending. 2026-12-27 appears only in code comments (result bridge). was $ / (was $ remain only in itch.io Winter Sale copy + 1 calculator hint.",
+ "git_commit": "a2b7816503bd53da0cfe0bf05ec1bacc1df12b58"
+}

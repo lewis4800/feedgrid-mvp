@@ -2,6 +2,10 @@
 """
 KoraKit Lab funnel boost — 2026-12-22.
 
+HISTORICAL — one-off 2026-12-20~27 launch-sale wave script. The sale ended 2026-12-27;
+the static sale copy was retired on 2026-12-28 by tools/retire_launch_sale_2026_12_28.py.
+Do not rerun: its offer tables still hold the sale-era prices.
+
 Rolls the 70%-off launch hook (Payhip code FIRST10 / Gumroad /
 Etsy / Whop store) onto every calculator page, and wires the three
 zero-traffic open marketplaces (itch.io, Teachers Pay Teachers, Buy Me a Coffee)

@@ -2,6 +2,10 @@
 """
 KoraKit Lab — rebalance state pSEO marketplace CTAs (2026-12-22).
 
+HISTORICAL — one-off 2026-12-20~27 launch-sale wave script. The sale ended 2026-12-27;
+the static sale copy was retired on 2026-12-28 by tools/retire_launch_sale_2026_12_28.py.
+Do not rerun: its offer tables still hold the sale-era prices.
+
 Before this pass the 204 state pages + 4 state hubs carried ~15 Payhip links
 per page (launch bar, result CTA, guide main CTA, FAQ) — Etsy / Gumroad /
 Whop / itch.io were only secondary. This pass rotates the PRIMARY market per

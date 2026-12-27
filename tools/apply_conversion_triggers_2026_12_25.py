@@ -2,6 +2,10 @@
 """
 KoraKit Lab conversion triggers — 2026-12-25 (idempotent).
 
+HISTORICAL — one-off 2026-12-20~27 launch-sale wave script. The sale ended 2026-12-27;
+the static sale copy was retired on 2026-12-28 by tools/retire_launch_sale_2026_12_28.py.
+Do not rerun: its offer tables still hold the sale-era prices.
+
 Brings yesterday's Etsy + Payhip printable bonus workbooks, the two high-ticket
 bundles ($49 / $149) and the Dec 27 launch-sale deadline onto the free hub, right
 under the calculator result:
