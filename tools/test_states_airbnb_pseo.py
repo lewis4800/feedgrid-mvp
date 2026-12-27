@@ -198,10 +198,10 @@ def static_checks():
     sr_hub = [u for u in locs if u.endswith("/states-renovation/index.html")]
     sm_hub = [u for u in locs if u.endswith("/states-mortgage/index.html")]
     states_hub = [u for u in locs if u.endswith("/states/index.html")]
-    log(len(locs) == 235 and len(set(locs)) == 235, "sitemap.xml: 총 235개 URL · 중복 0", "total %d unique %d" % (len(locs), len(set(locs))))
-    log(len(root_calcs) == 23 and len(state_urls) == 51 and len(states_hub) == 1 and len(sm_urls) == 51 and len(sm_hub) == 1
+    log(len(locs) == 239 and len(set(locs)) == 239, "sitemap.xml: 총 239개 URL · 중복 0", "total %d unique %d" % (len(locs), len(set(locs))))
+    log(len(root_calcs) == 25 and len(state_urls) == 51 and len(states_hub) == 1 and len(sm_urls) == 51 and len(sm_hub) == 1
         and len(sa_urls) == 51 and len(sa_hub) == 1 and len(sr_urls) == 51 and len(sr_hub) == 1,
-        "sitemap.xml: 루트 23 + states 51+허브 + states-mortgage 51+허브 + states-airbnb 51+허브 + states-renovation 51+허브 = 235",
+        "sitemap.xml: 루트 25 + states 51+허브 + states-mortgage 51+허브 + states-airbnb 51+허브 + states-renovation 51+허브 = 239",
         "%d / %d / %d / %d / %d / %d / %d / %d / %d" % (len(root_calcs), len(state_urls), len(states_hub), len(sm_urls), len(sm_hub), len(sa_urls), len(sa_hub), len(sr_urls), len(sr_hub)))
     missing = [u for u in sa_urls + sa_hub if not os.path.exists(os.path.join(ROOT, u.replace(SITE + "/", "")))]
     log(len(missing) == 0, "sitemap.xml: states-airbnb 52개 URL 모두 로컬 파일 존재", str(missing[:3]))

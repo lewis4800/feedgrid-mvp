@@ -9,7 +9,7 @@
   - 워크북(N°64·N°65) 재계산 검증값과 기본값·프리셋 100% 일치
   - 세일 문구 0 · 정가 CTA만 ($12.90 / $14.90, Payhip · Etsy · Gumroad 정가 링크, /FIRST10 없음)
   - UTM 5종 파라미터 100% · 메타(JSON-LD WebApplication + FAQPage 7, canonical, OG 7 + Twitter 5)
-  - 푸터 교차링크 27개 (kits + 25 tools + privacy) · sitemap 237 URL · kits.html 25 카드 · index.html · llms.txt
+  - 푸터 교차링크 27개 (kits + 25 tools + privacy) · sitemap 239 URL · kits.html 25 카드 · index.html · llms.txt
   - 390px + 1440px: 오버플로 0 · 콘솔 에러 0
 """
 import os, sys, json, math, re, threading, functools, http.server, socketserver
@@ -278,8 +278,8 @@ def main():
 
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>(.*?)</loc>", sm)
-    log(len(locs) == 237 and any(P1 in u for u in locs) and any(P2 in u for u in locs),
-        "sitemap.xml: 237 URL · 새 계산기 2종 포함", str(len(locs)))
+    log(len(locs) == 239 and any(P1 in u for u in locs) and any(P2 in u for u in locs),
+        "sitemap.xml: 239 URL · 새 계산기 2종 포함", str(len(locs)))
     core = open(os.path.join(ROOT, "sitemap-core.xml"), encoding="utf-8").read()
     log(P1 in core and P2 in core, "sitemap-core.xml: 새 계산기 2종 포함")
 

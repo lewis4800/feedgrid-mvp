@@ -164,8 +164,8 @@ def static_checks():
     root_calcs = [u for u in locs if u.endswith("-calculator.html") and "/states/" not in u and "/states-mortgage/" not in u and "/states-airbnb/" not in u and "/states-renovation/" not in u]
     state_urls = [u for u in locs if "/states/" in u and u.endswith("-calculator.html")]
     hub_urls = [u for u in locs if u.endswith("/states/index.html")]
-    log(len(root_calcs) == 23 and len(state_urls) == 51 and len(hub_urls) == 1 and len(locs) >= 235,
-        "sitemap.xml: 루트 23 + 주별 51 + 허브 1 = 235 URL", "%d / %d / %d / total %d" % (len(root_calcs), len(state_urls), len(hub_urls), len(locs)))
+    log(len(root_calcs) == 25 and len(state_urls) == 51 and len(hub_urls) == 1 and len(locs) >= 239,
+        "sitemap.xml: 루트 25 + 주별 51 + 허브 1 = 239 URL", "%d / %d / %d / total %d" % (len(root_calcs), len(state_urls), len(hub_urls), len(locs)))
     missing_urls = [u for u in state_urls + hub_urls if not os.path.exists(os.path.join(ROOT, u.replace(SITE + "/", "")))]
     log(len(missing_urls) == 0, "sitemap.xml: 52개 신규 URL 모두 로컬 파일 존재", str(missing_urls[:3]))
 
