@@ -251,6 +251,30 @@
   .cta-main .cta-bonus b{font-weight:800}
   .cta-main .cta-bonus a{color:var(--accent2);font-weight:700}
   @media (max-width:560px){ .res-cta .rc-clock{font-size:10.5px} }
+  /* 2026-12-28 — result bridge: compact inline upgrade card right under the result box */
+  .up-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 0;padding:16px 18px;border-radius:14px;background:#FFF8E6;border:2px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.16);color:var(--ink)}
+  .up-card.solo{grid-template-columns:minmax(0,1fr)}
+  .up-card .up-shot{margin:0;min-width:0}
+  .up-card .up-shot img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--rule);box-shadow:0 6px 14px rgba(0,0,0,.14);background:#fff}
+  .up-card .up-main{min-width:0}
+  .up-card .up-kicker{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  .up-card .up-kicker b{font-family:var(--mono);font-weight:800}
+  .up-card .up-h{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);line-height:1.16;margin:0 0 6px;color:var(--ink)}
+  .up-card .up-h b{font-family:var(--mono);font-weight:700}
+  .up-card .up-line{font-size:13.5px;line-height:1.5;color:var(--ink);margin:0 0 10px;max-width:84ch}
+  .up-card .up-line b{font-family:var(--mono);font-weight:700}
+  .up-card .up-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px}
+  .up-card .up-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.25;padding:11px 16px;border-radius:8px;border:1px solid var(--accent)}
+  .up-card .up-btn:hover{background:var(--ink);border-color:var(--ink)}
+  .up-card .up-btn.sec{background:#fff;color:var(--accent) !important;border:1px solid var(--accent)}
+  .up-card .up-btn.sec:hover{background:var(--ink);color:#fff !important;border-color:var(--ink)}
+  .up-card .up-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 6px;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .up-card .up-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .up-card .up-bundle{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0}
+  .up-card .up-bundle a{color:var(--accent2);font-weight:700}
+  @media (max-width:720px){ .up-card{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:13px;padding:14px} .up-card.solo{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:520px){ .up-card{grid-template-columns:minmax(0,1fr);gap:10px} .up-card .up-shot{max-width:180px} .up-card .up-btn{display:block;text-align:center} }
+  @media print{ .up-card{display:none} }
 </style>
 <script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -406,6 +430,24 @@
         </p>
       </section>
     </div>
+
+    <!-- 2026-12-28 · result bridge — compact inline upgrade card right under the result box -->
+    <aside class="up-card" id="resultBridge" aria-label="Turn this safe-harbor number into the full 1099 Tax OS">
+      <figure class="up-shot">
+        <img src="assets/previews/kit-20.webp" width="640" height="480" loading="lazy" decoding="async" alt="Freelance &amp; 1099 Quarterly Tax, Write-Off &amp; Profit Reserve OS — 7-tab workbook preview (Excel &amp; Google Sheets)" />
+      </figure>
+      <div class="up-main">
+        <p class="up-kicker">Next step &middot; N&deg;20 Freelance &amp; 1099 Quarterly Tax, Write-Off &amp; Profit Reserve OS &middot; <b>$22</b> &middot; instant download</p>
+        <h3 class="up-h">Your <b id="upRequired">$12,000</b> safe harbor is <b id="upQuarter">$3,000</b> a quarter. The 7-tab OS tracks all four 1040-ES dates, every 1099 and every write-off for the year.</h3>
+        <p class="up-line">This page stops at the federal safe harbor: projected 2026 tax <b id="upProjected">$16,647</b> including <b id="upSe">$11,304</b> of self-employment tax, with a 90% floor of <b id="upNinety">$14,983</b>. The 7-tab OS adds the 15-category Schedule C write-off ledger, the home office &amp; 2026 mileage log, the 1099 tracker with $600 flags and the reserve-rate dashboard &mdash; 685 live formulas.</p>
+        <div class="up-btns">
+          <a class="up-btn" href="https://ko-fi.com/s/132833fcdc?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_1099_tax&amp;utm_content=result_bridge_primary_kofi&amp;utm_term=1099-tax-calculator" data-goatcounter-click="/result-bridge/1099-tax/kofi" data-goatcounter-title="Result bridge N°20 — Ko-fi $22" target="_blank" rel="noopener">Download on Ko-fi &mdash; $22</a>
+          <a class="up-btn sec" href="https://korakitlab.etsy.com/listing/4642611136?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_1099_tax&amp;utm_content=result_bridge_secondary_etsy&amp;utm_term=1099-tax-calculator" data-goatcounter-click="/result-bridge/1099-tax/etsy" data-goatcounter-title="Result bridge N°20 — Etsy $22" target="_blank" rel="noopener">Buy on Etsy &rarr;</a>
+        </div>
+        <p class="up-trust"><span>Instant download</span><span>7 tabs &middot; 685 live formulas &middot; 0 formula errors verified</span><span>Excel + Google Sheets + 18-page PDF playbook</span><span>No macros &middot; 100% unlocked formulas</span></p>
+        <p class="up-bundle">This OS is inside <a href="https://korakitlab.etsy.com/listing/4646692331?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_1099_tax&amp;utm_content=result_bridge_bundle_a&amp;utm_term=1099-tax-calculator" data-goatcounter-click="/result-bridge/1099-tax/bundle-a" data-goatcounter-title="Result bridge — Bundle A, 26 workbooks, $49" target="_blank" rel="noopener">Bundle A &mdash; 26 workbooks &middot; $49</a> or <a href="https://korakitlab.etsy.com/listing/4646689910?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_1099_tax&amp;utm_content=result_bridge_bundle_b&amp;utm_term=1099-tax-calculator" data-goatcounter-click="/result-bridge/1099-tax/bundle-b" data-goatcounter-title="Result bridge — Bundle B, 62 workbooks, $149" target="_blank" rel="noopener">Bundle B &mdash; 62 workbooks &middot; $149</a>.</p>
+      </div>
+    </aside>
 
     <section class="explain" aria-label="How the safe harbor works">
       <h3>How the safe harbor works</h3>
@@ -650,6 +692,15 @@
     $("bTotal").textContent = money0(r.projectedTax);
 
     renderSchedule(r);
+
+    /* result bridge (2026-12-28) */
+    if ($("upRequired")) {
+      $("upRequired").textContent = money0(r.required);
+      $("upQuarter").textContent = money0(r.perQuarter);
+      $("upProjected").textContent = money0(r.projectedTax);
+      $("upSe").textContent = money0(r.se);
+      $("upNinety").textContent = money0(r.ninety);
+    }
 
     // messages
     var w = $("warn");

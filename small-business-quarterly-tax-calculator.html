@@ -278,6 +278,30 @@
   .cta-main .cta-bonus b{font-weight:800}
   .cta-main .cta-bonus a{color:var(--accent2);font-weight:700}
   @media (max-width:560px){ .res-cta .rc-clock{font-size:10.5px} }
+  /* 2026-12-28 — result bridge: compact inline upgrade card right under the result box */
+  .up-card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 0;padding:16px 18px;border-radius:14px;background:#FFF8E6;border:2px solid var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.16);color:var(--ink)}
+  .up-card.solo{grid-template-columns:minmax(0,1fr)}
+  .up-card .up-shot{margin:0;min-width:0}
+  .up-card .up-shot img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--rule);box-shadow:0 6px 14px rgba(0,0,0,.14);background:#fff}
+  .up-card .up-main{min-width:0}
+  .up-card .up-kicker{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+  .up-card .up-kicker b{font-family:var(--mono);font-weight:800}
+  .up-card .up-h{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);line-height:1.16;margin:0 0 6px;color:var(--ink)}
+  .up-card .up-h b{font-family:var(--mono);font-weight:700}
+  .up-card .up-line{font-size:13.5px;line-height:1.5;color:var(--ink);margin:0 0 10px;max-width:84ch}
+  .up-card .up-line b{font-family:var(--mono);font-weight:700}
+  .up-card .up-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px}
+  .up-card .up-btn{display:inline-block;max-width:100%;background:var(--accent);color:#fff !important;text-decoration:none;font-weight:800;font-size:14.5px;line-height:1.25;padding:11px 16px;border-radius:8px;border:1px solid var(--accent)}
+  .up-card .up-btn:hover{background:var(--ink);border-color:var(--ink)}
+  .up-card .up-btn.sec{background:#fff;color:var(--accent) !important;border:1px solid var(--accent)}
+  .up-card .up-btn.sec:hover{background:var(--ink);color:#fff !important;border-color:var(--ink)}
+  .up-card .up-trust{display:flex;flex-wrap:wrap;gap:5px 6px;margin:0 0 6px;font-size:11px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .up-card .up-trust span{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+  .up-card .up-bundle{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0}
+  .up-card .up-bundle a{color:var(--accent2);font-weight:700}
+  @media (max-width:720px){ .up-card{grid-template-columns:minmax(0,128px) minmax(0,1fr);gap:13px;padding:14px} .up-card.solo{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:520px){ .up-card{grid-template-columns:minmax(0,1fr);gap:10px} .up-card .up-shot{max-width:180px} .up-card .up-btn{display:block;text-align:center} }
+  @media print{ .up-card{display:none} }
 </style>
 <script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -451,6 +475,24 @@
         </p>
       </section>
     </div>
+
+    <!-- 2026-12-28 · result bridge — compact inline upgrade card right under the result box -->
+    <aside class="up-card" id="resultBridge" aria-label="Turn this tax bill into the full Small Business OS">
+      <figure class="up-shot">
+        <img src="assets/previews/kit-56-v3.webp" width="640" height="480" loading="lazy" decoding="async" alt="Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS — 9-tab Excel workbook dashboard preview" />
+      </figure>
+      <div class="up-main">
+        <p class="up-kicker">Next step &middot; N&deg;56 Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS &middot; <b>$12.90</b> &middot; instant download</p>
+        <h3 class="up-h">Your <b id="upTotal">$30,954</b> tax bill is <b id="upQuarter">$7,738</b> a quarter &mdash; <b id="upReserve">$2,579</b> a month to set aside. The 9-tab OS keeps the ledger, the Schedule C tax sheet and the 12-month cash flow in one workbook.</h3>
+        <p class="up-line">This page estimates the tax only: self-employment <b id="upSe">$16,142</b>, federal <b id="upFed">$10,565</b>, state <b id="upState">$4,247</b> &mdash; <b id="upRate">27.1%</b> of net profit, <b id="upAfter">$83,289</b> left after tax. The 9-tab OS adds a 362-row ledger, P&amp;L by channel, 27 invoices &amp; AR aging, sales by customer and the What-If Scenario Studio &mdash; 3,880 formulas.</p>
+        <div class="up-btns">
+          <a class="up-btn" href="https://payhip.com/b/R4OFL?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_small_business_quarterly_tax&amp;utm_content=result_bridge_primary_payhip&amp;utm_term=small-business-quarterly-tax-calculator" data-goatcounter-click="/result-bridge/small-business-quarterly-tax/payhip" data-goatcounter-title="Result bridge N°56 — Payhip $12.90" target="_blank" rel="noopener">Download on Payhip &mdash; $12.90</a>
+          <a class="up-btn sec" href="https://korakitlab.etsy.com/listing/4644025326?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_small_business_quarterly_tax&amp;utm_content=result_bridge_secondary_etsy&amp;utm_term=small-business-quarterly-tax-calculator" data-goatcounter-click="/result-bridge/small-business-quarterly-tax/etsy" data-goatcounter-title="Result bridge N°56 — Etsy $12.90" target="_blank" rel="noopener">Buy on Etsy &rarr;</a>
+        </div>
+        <p class="up-trust"><span>Instant download</span><span>9 tabs &middot; 3,880 live formulas &middot; 0 formula errors verified</span><span>Excel + Google Sheets + 14-page PDF playbook</span><span>No macros &middot; 100% unlocked formulas</span><span>New What-If Scenario Studio tab</span></p>
+        <p class="up-bundle">This OS is inside <a href="https://korakitlab.etsy.com/listing/4646692331?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_small_business_quarterly_tax&amp;utm_content=result_bridge_bundle_a&amp;utm_term=small-business-quarterly-tax-calculator" data-goatcounter-click="/result-bridge/small-business-quarterly-tax/bundle-a" data-goatcounter-title="Result bridge — Bundle A, 26 workbooks, $49" target="_blank" rel="noopener">Bundle A &mdash; 26 workbooks &middot; $49</a> or <a href="https://korakitlab.etsy.com/listing/4646689910?utm_source=calc_result&amp;utm_medium=inline_cta&amp;utm_campaign=calc_small_business_quarterly_tax&amp;utm_content=result_bridge_bundle_b&amp;utm_term=small-business-quarterly-tax-calculator" data-goatcounter-click="/result-bridge/small-business-quarterly-tax/bundle-b" data-goatcounter-title="Result bridge — Bundle B, 62 workbooks, $149" target="_blank" rel="noopener">Bundle B &mdash; 62 workbooks &middot; $149</a>.</p>
+      </div>
+    </aside>
 
     <section class="ladder" aria-label="Profit sensitivity">
       <h3>What each profit level costs in tax</h3>
@@ -765,6 +807,18 @@
     $("lAfterSub").textContent = r.profit > 0 ? ((r.after / r.profit) * 100).toFixed(1) + "% of net profit stays with you" : "enter a net profit to see what stays";
 
     renderSchedule(r);
+
+    /* result bridge (2026-12-28) */
+    if ($("upTotal")) {
+      $("upTotal").textContent = money0(r.total);
+      $("upQuarter").textContent = money0(r.quarter);
+      $("upReserve").textContent = money0(r.monthly);
+      $("upSe").textContent = money0(r.se);
+      $("upFed").textContent = money0(r.fed);
+      $("upState").textContent = money0(r.state);
+      $("upRate").textContent = pct1(r.rate);
+      $("upAfter").textContent = money0(r.after);
+    }
 
     /* callouts */
     $("resBig").textContent = money0(r.monthly);
