@@ -13,7 +13,7 @@
       기본값 결과(절세·총세·손익분기) JS↔Python 대조,
       $100k/$150k/$180k/$250k 표 4행 JS↔Python 대조,
       #stateBox 주별 주의사항 6항목, FAQ 7문항(주 이름 포함),
-      #resCta + 하단 .cta-main (../assets/previews/kit-56.webp 640x480) + 세일 배지 + 신뢰 배지 4종,
+      #resCta + 하단 .cta-main (../assets/previews/kit-56-v3.webp 640x480) + 세일 배지 + 신뢰 배지 4종,
       내부 상대링크 무결성, 가로 넘침 0, 입력↔결과 패널 겹침 없음,
       계산기 core() JS↔Python 4케이스 대조, 프리셋 왕복, 입력 변경(급여 0 경고 등)
   - states/index.html 허브: 51행 표·51개 주 링크, ItemList 51, FAQ, CTA, 모바일 넘침 0
@@ -121,7 +121,7 @@ def static_checks():
         h1s.add(m.group(1).strip() if m else "")
         m = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
         descs.add(m.group(1).strip() if m else "")
-        for needle in ('id="stateBox"', 'id="resCta"', "../assets/previews/kit-56.webp",
+        for needle in ('id="stateBox"', 'id="resCta"', "../assets/previews/kit-56-v3.webp",
                        'href="./index.html"', "../llc-vs-scorp-tax-savings-calculator.html",
                        "../kits.html#kit-56-bookkeeping", 'id="tierTable"', 'id="tier100"',
                        'id="tier150"', 'id="tier180"', 'id="tier250"',
@@ -321,9 +321,9 @@ def check_state_page(page, base, sd, mobile=False):
                   and norm(cta["rcSale"]).endswith("\u2192")
                   and norm(cta["rcSale"]).rstrip(" \u2192").strip() == norm(cta["flag"])
                   and cta["rcAfterBig"]
-                  and cta["imgSrc"] == "../assets/previews/kit-56.webp" and cta["imgComplete"] and cta["imgW"] == 640 and cta["imgH"] == 480
+                  and cta["imgSrc"] == "../assets/previews/kit-56-v3.webp" and cta["imgComplete"] and cta["imgW"] == 640 and cta["imgH"] == 480
                   and cta["trust"] == exp_trust and cta["side"])
-        log(cta_ok, "%s: #resCta + 하단 2열 .cta-main (../assets/previews/kit-56.webp 640x480) + 세일·신뢰 배지" % tag,
+        log(cta_ok, "%s: #resCta + 하단 2열 .cta-main (../assets/previews/kit-56-v3.webp 640x480) + 세일·신뢰 배지" % tag,
             "%s | %s | %s" % (cta["imgSrc"], cta["imgW"], (cta["trust"] or [""])[0]))
 
         # internal links integrity
@@ -451,8 +451,8 @@ def check_hub(page, base):
     log(info["canon"] == SITE + "/states/index.html" and "LLC vs S-Corp" in info["title"] and "All 50 States" in info["title"]
         and types == ["BreadcrumbList", "CollectionPage", "FAQPage", "ItemList"] and faq_n >= 5 and item_n == 51,
         "hub: canonical·title·JSON-LD(CollectionPage+ItemList 51+FAQPage)", "%s faq=%d item=%d" % (types, faq_n, item_n))
-    log(info["img"] == "../assets/previews/kit-56.webp" and info["imgW"] == 640,
-        "hub: N°56 kit-56.webp 프리뷰(640px) 로드", "%s %s" % (info["img"], info["imgW"]))
+    log(info["img"] == "../assets/previews/kit-56-v3.webp" and info["imgW"] == 640,
+        "hub: N°56 kit-56-v3.webp 프리뷰(640px) 로드", "%s %s" % (info["img"], info["imgW"]))
     for needle in ("California 1.5%", "Illinois 1.5%", "DC 8.25%", "no individual income tax", "No income tax"):
         if needle not in info["hubText"]:
             log(False, "hub: 문구 %s 누락" % needle, "")

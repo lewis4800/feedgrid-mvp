@@ -584,7 +584,7 @@ def cta_grid_html(sd):
     return """
     <section class="cta-grid" aria-label="Next step">
       <div class="cta cta-main">
-        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-56.webp" width="640" height="480" decoding="async" alt="Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS — workbook preview" /></figure>
+        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-56-v3.webp" width="640" height="480" decoding="async" alt="Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS — workbook preview" /></figure>
         <div class="cta-body">
           <span class="num">N&deg;56 &middot; $12.90 &middot; Ko-fi</span>
           <h3>Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS (2026)</h3>
@@ -1613,7 +1613,7 @@ def build_hub(base_css):
 
     <section class="cta-grid" aria-label="Next step">
       <div class="cta cta-main">
-        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-56.webp" width="640" height="480" decoding="async" alt="Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS — workbook preview" /></figure>
+        <figure class="cta-shot"><img class="cta-prev" src="../assets/previews/kit-56-v3.webp" width="640" height="480" decoding="async" alt="Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS — workbook preview" /></figure>
         <div class="cta-body">
           <span class="num">N&deg;56 &middot; $12.90 &middot; Ko-fi</span>
           <h3>Small Business Bookkeeping, Cash Flow &amp; Quarterly Tax OS (2026)</h3>
