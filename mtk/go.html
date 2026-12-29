@@ -10,7 +10,7 @@
   GoatCounter site: korakitlab.goatcounter.com (the same counter the feedgrid-mvp pages use)
 
   Usage:  /mtk/go.html?c=<channel>&d=<destination>[&n=<suffix>][&u=<utm_content override>][&mode=gate]
-    c  = payhip | gumroad | medium | threads | pinterest      (utm_source = c)
+    c  = payhip | gumroad | kofi | medium | threads | pinterest      (utm_source = c)
     d  = home | 100 | 340 | 170 | 116                          (fixed whitelist, no open redirect)
     n  = optional short suffix for the GoatCounter path and utm_content ([a-z0-9_-]{1,16})
     u  = optional utm_content override ([a-z0-9_-]{1,40})
@@ -68,6 +68,7 @@
   var CH = {
     payhip:    { m: 'pdf',     p: 'payhip' },
     gumroad:   { m: 'pdf',     p: 'gumroad' },
+    kofi:      { m: 'pdf',     p: 'kofi' },
     medium:    { m: 'article', p: 'med' },
     threads:   { m: 'social',  p: 'th' },
     pinterest: { m: 'pin',     p: 'pin' }
