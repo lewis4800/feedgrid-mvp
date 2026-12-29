@@ -132,7 +132,20 @@
   go.href = target;
   hostline.textContent = 'Destination: ' + target.split('?')[0].replace('https://', '');
 
+  // Filter link-preview crawlers / hidden prefetch tabs so MTK counts reflect real human opens
+  function isLikelyHuman() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    if (/facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|twitterbot|pinterest|slackbot|discordbot|telegrambot|whatsapp|bingbot|googlebot|yandex|headlesschrome|bot\b|crawler|spider/.test(ua)) {
+      return false;
+    }
+    if (document.visibilityState === 'hidden' || document.visibilityState === 'prerender') {
+      return false;
+    }
+    return true;
+  }
+
   function countPageview() {
+    if (!isLikelyHuman()) return;
     if (window.goatcounter && typeof window.goatcounter.count === 'function') {
       window.goatcounter.count({
         path: gpath,
