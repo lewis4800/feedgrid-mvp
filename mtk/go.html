@@ -120,7 +120,10 @@
   }
 
   var content = u || (CH[c].p + '_' + d + (lang !== 'en' ? '_' + lang : '') + (n ? '_' + n : ''));
-  var localizedPath = DEST[d].replace(/^\/en(\/|$)/, '/' + langSeg + '$1');
+  // Per user instruction (2026-12-29): magazines are English-only, so non-English languages land on the localized MTK start page (/ja, /zh-Hant, /zh-Hans, /es, etc.)
+  var localizedPath = (lang !== 'en')
+    ? ('/' + langSeg)
+    : DEST[d];
   var target = BASE + localizedPath +
     '?utm_source=' + encodeURIComponent(c) +
     '&utm_medium=' + encodeURIComponent(CH[c].m) +
