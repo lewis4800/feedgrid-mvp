@@ -73,6 +73,8 @@
     threads:   { m: 'social',  p: 'th' },
     pinterest: { m: 'pin',     p: 'pin' }
   };
+  // Verified HTTP 200 MTK language prefixes (probed 2026-12-29)
+  var LANG = { en:1, ja:1, th:1, vi:1, id:1, es:1, fr:1, de:1, ru:1 };
   var CAMPAIGN = 'mtk_kbeauty_test';
 
   function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
@@ -83,6 +85,8 @@
 
   var c = qs('c').toLowerCase();
   var d = qs('d').toLowerCase();
+  var lRaw = qs('l').toLowerCase();
+  var lang = has(LANG, lRaw) ? lRaw : 'en';
   var n = qs('n').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16);
   var u = qs('u').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
   var mode = qs('mode') === 'gate' ? 'gate' : 'auto';
@@ -101,14 +105,15 @@
     return;
   }
 
-  var content = u || (CH[c].p + '_' + d + (n ? '_' + n : ''));
-  var target = BASE + DEST[d] +
+  var content = u || (CH[c].p + '_' + d + (lang !== 'en' ? '_' + lang : '') + (n ? '_' + n : ''));
+  var localizedPath = DEST[d].replace(/^\/en(\/|$)/, '/' + lang + '$1');
+  var target = BASE + localizedPath +
     '?utm_source=' + encodeURIComponent(c) +
     '&utm_medium=' + encodeURIComponent(CH[c].m) +
     '&utm_campaign=' + CAMPAIGN +
     '&utm_content=' + encodeURIComponent(content);
 
-  var gpath = '/mtk/' + c + '/' + d + (n ? '/' + n : '');
+  var gpath = '/mtk/' + c + '/' + d + (lang !== 'en' ? '/' + lang : '') + (n ? '/' + n : '');
 
   go.href = target;
   hostline.textContent = 'Destination: ' + target.split('?')[0].replace('https://', '');
