@@ -73,8 +73,20 @@
     threads:   { m: 'social',  p: 'th' },
     pinterest: { m: 'pin',     p: 'pin' }
   };
-  // Verified HTTP 200 MTK language prefixes (probed 2026-12-29)
-  var LANG = { en:1, ja:1, th:1, vi:1, id:1, es:1, fr:1, de:1, ru:1 };
+  // Verified HTTP 200 MTK language prefixes (case-sensitive, probed 2026-12-29)
+  var LANG = {
+    'en': 'en',
+    'ja': 'ja',
+    'zh-hans': 'zh-Hans',
+    'zh-hant': 'zh-Hant',
+    'th': 'th',
+    'vi': 'vi',
+    'id': 'id',
+    'es': 'es',
+    'fr': 'fr',
+    'de': 'de',
+    'ru': 'ru'
+  };
   var CAMPAIGN = 'mtk_kbeauty_test';
 
   function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
@@ -87,6 +99,7 @@
   var d = qs('d').toLowerCase();
   var lRaw = qs('l').toLowerCase();
   var lang = has(LANG, lRaw) ? lRaw : 'en';
+  var langSeg = LANG[lang];
   var n = qs('n').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16);
   var u = qs('u').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
   var mode = qs('mode') === 'gate' ? 'gate' : 'auto';
@@ -106,7 +119,7 @@
   }
 
   var content = u || (CH[c].p + '_' + d + (lang !== 'en' ? '_' + lang : '') + (n ? '_' + n : ''));
-  var localizedPath = DEST[d].replace(/^\/en(\/|$)/, '/' + lang + '$1');
+  var localizedPath = DEST[d].replace(/^\/en(\/|$)/, '/' + langSeg + '$1');
   var target = BASE + localizedPath +
     '?utm_source=' + encodeURIComponent(c) +
     '&utm_medium=' + encodeURIComponent(CH[c].m) +
