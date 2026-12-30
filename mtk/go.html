@@ -135,10 +135,10 @@
   }
 
   var content = u || (CH[c].p + '_' + d + (lang !== 'en' ? '_' + lang : '') + (n ? '_' + n : ''));
-  // Per user instruction (2026-12-29): magazines are English-only, so non-English languages land on the localized MTK start page (/ja, /zh-Hant, /zh-Hans, /es, etc.)
+  // Per user instruction (2026-12-30): land English directly on MTK English main page (/en) as well as localized starts for non-English
   var localizedPath = (lang !== 'en')
     ? ('/' + langSeg)
-    : DEST[d];
+    : '/en';
   var target = BASE + localizedPath +
     '?utm_source=' + encodeURIComponent(c) +
     '&utm_medium=' + encodeURIComponent(CH[c].m) +
@@ -204,7 +204,7 @@
 })();
 </script>
 <noscript>
-  <p>JavaScript is off. <a href="https://medicaltravelkorea.com/en/magazine">Open the Medical Travel Korea magazine</a> (the counter cannot run without JavaScript).</p>
+  <p>JavaScript is off. <a href="https://medicaltravelkorea.com/en">Open Medical Travel Korea</a> (the counter cannot run without JavaScript).</p>
 </noscript>
 </body>
 </html>
