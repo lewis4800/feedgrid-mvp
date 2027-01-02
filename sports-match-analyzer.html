@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>스포츠 경기 분석 앱</title>
+<meta name="description" content="본인 경기 영상을 브라우저 안에서만 분석하는 무료 시제품(베타). 움직임 기반 하이라이트 탐지, 수동 이벤트 태깅, 전술 그리기, CSV·분석 리포트 저장까지." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/sports-match-analyzer.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="스포츠 경기 분석 앱 — 경기 영상 하이라이트·태깅·통계 (베타)" />
+<meta property="og:description" content="본인 경기 영상을 브라우저 안에서만 분석합니다. 움직임 기반 하이라이트 탐지, 수동 이벤트 태깅, 전술 그리기, CSV·리포트 저장." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/sports-match-analyzer.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="스포츠 경기 분석 앱 (베타)" />
+<meta name="twitter:description" content="본인 경기 영상을 브라우저 안에서만 분석 — 하이라이트 탐지, 수동 태깅, 전술 그리기, CSV·리포트 저장." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#eef1f5; --panel:#ffffff; --panel2:#f4f6f9; --ink:#141a22; --muted:#5d6a78;
+    --line:#dde3ea; --accent:#e4572e; --accent-ink:#fff;
+    --teamA:#2563eb; --teamB:#dc2626; --good:#15803d;
+    --stage:#0b0f14; --shadow:0 10px 30px rgba(15,23,42,.08);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1016; --panel:#141b24; --panel2:#1a232f; --ink:#eef2f7; --muted:#93a3b4;
+      --line:#263242; --stage:#05080c; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .wrap{max-width:1440px;margin:0 auto;padding:18px 18px 40px}
+
+  /* ---------- header / sport switch ---------- */
+  .top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .title h1{margin:0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em;line-height:1.15}
+  .title p{margin:5px 0 0;color:var(--muted);font-size:14px}
+  .sports{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+  .sports button{
+    border:0;background:transparent;min-height:44px;padding:0 20px;border-radius:999px;
+    font-weight:700;font-size:15px;color:var(--muted);display:flex;align-items:center;gap:8px;
+  }
+  .sports button svg{width:20px;height:20px;flex:none}
+  .sports button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+  @media (max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .panel + .panel{margin-top:16px}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0}
+  .panel-h h2{margin:0;font-size:16px;letter-spacing:-.01em}
+  .panel-h .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .panel-b{padding:14px 16px 16px}
+
+  /* ---------- stage ---------- */
+  .stage-panel{overflow:hidden}
+  .stage{position:relative;background:var(--stage);aspect-ratio:16/9;max-height:72vh;width:100%}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .stage canvas.draw{position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:none}
+  .stage.drawing canvas.draw{pointer-events:auto;cursor:crosshair}
+  .drop{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    text-align:center;padding:24px;color:#dbe6f2;border:2px dashed rgba(255,255,255,.28);margin:14px;border-radius:14px;
+    background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.09),transparent 65%);
+  }
+  .drop.over{border-color:var(--accent);background:rgba(255,255,255,.08)}
+  .drop svg{width:52px;height:52px;opacity:.9}
+  .drop strong{font-size:19px;letter-spacing:-.01em}
+  .drop span{font-size:13.5px;color:#9fb2c6;max-width:440px;line-height:1.55}
+  .btn{
+    border:1px solid var(--line);background:var(--panel2);border-radius:10px;min-height:40px;padding:0 16px;
+    font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:7px;justify-content:center;
+  }
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{background:transparent}
+  .btn.small{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px}
+  .filemeta{display:none;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .filemeta b{color:var(--ink);word-break:break-all}
+  .filemeta .spacer{flex:1}
+
+  /* controls */
+  .controls{padding:12px 16px 14px}
+  .seekrow{position:relative;padding-top:2px}
+  .markers{position:absolute;left:0;right:0;top:-3px;height:12px;pointer-events:none}
+  .markers i{position:absolute;top:0;width:3px;height:12px;border-radius:2px;transform:translateX(-50%)}
+  .markers i.hl{background:#f59e0b}
+  .markers i.evA{background:var(--teamA)}
+  .markers i.evB{background:var(--teamB)}
+  input[type=range].seek{width:100%;height:36px;margin:0;accent-color:var(--accent);cursor:pointer}
+  .ctlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ctlrow .time{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;min-width:118px}
+  .ctlrow .time span{color:var(--muted);font-weight:500}
+  .iconbtn{width:42px;height:42px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:inline-flex;align-items:center;justify-content:center}
+  .iconbtn svg{width:19px;height:19px}
+  .iconbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  select.speed{min-height:42px;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:0 10px;font-weight:700}
+  .loopstate{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .keys{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.7}
+  kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-family:inherit;font-size:11.5px}
+
+  /* draw toolbar */
+  .drawbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 14px}
+  .drawbar .lbl{font-size:13px;font-weight:700;color:var(--muted);margin-right:2px}
+  .swatches{display:flex;gap:6px}
+  .swatches button{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);padding:0}
+  .swatches button[aria-pressed="true"]{border-color:var(--ink)}
+
+  /* ---------- scan / chart ---------- */
+  .scanrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .progress{flex:1;min-width:160px;height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;display:none}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .scanmsg{font-size:13px;color:var(--muted);line-height:1.55}
+  #chart{width:100%;height:120px;display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;touch-action:manipulation}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .hl{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);text-align:left;padding:0;min-height:44px}
+  .hl img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+  .hl .meta{padding:8px 10px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px}
+  .hl .meta b{font-variant-numeric:tabular-nums}
+  .hl .meta span{color:var(--muted)}
+  .empty{border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+  /* ---------- right column ---------- */
+  .scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+  .team{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel2)}
+  .team .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+  .team input{width:100%;border:0;background:transparent;font-weight:800;font-size:15px;padding:2px 0;min-height:32px}
+  .team input:focus{outline:2px solid var(--accent);border-radius:6px}
+  .team .score{font-size:44px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .team .adj{display:flex;gap:6px;margin-top:6px}
+  .team .adj button{flex:1;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:16px}
+  .vs{align-self:center;font-weight:800;color:var(--muted);font-size:13px}
+
+  .teamswitch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .teamswitch button{min-height:46px;border-radius:11px;border:2px solid var(--line);background:var(--panel2);font-weight:800;font-size:14.5px}
+  .teamswitch button[aria-pressed="true"][data-team="A"]{border-color:var(--teamA);background:color-mix(in srgb,var(--teamA) 12%,var(--panel))}
+  .teamswitch button[aria-pressed="true"][data-team="B"]{border-color:var(--teamB);background:color-mix(in srgb,var(--teamB) 12%,var(--panel))}
+  .taggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+  .taggrid button{
+    min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);
+    font-weight:700;font-size:14.5px;padding:6px 4px;line-height:1.25;
+  }
+  .taggrid button small{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+  .taggrid button:active{transform:scale(.97)}
+  .taggrid button.flash{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .taggrid button.flash small{color:rgba(255,255,255,.85)}
+  .playerrow{display:flex;gap:8px;margin-top:10px}
+  .playerrow input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:0 12px}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+
+  .fieldwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1d7a3a}
+  .fieldwrap svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+  .fieldnote{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .fieldnote button{min-height:36px}
+
+  table.stats{width:100%;border-collapse:collapse;font-size:14px}
+  table.stats th,table.stats td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+  table.stats th{color:var(--muted);font-size:12.5px}
+  table.stats td:first-child,table.stats th:first-child{text-align:left;font-weight:700}
+  table.stats td.num{font-weight:800;font-size:16px}
+  .bar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;display:flex;margin-top:4px}
+  .bar i{display:block;height:100%}
+  .bar .a{background:var(--teamA)} .bar .b{background:var(--teamB)}
+  .share{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .share .cell{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2)}
+  .share .cell .k{font-size:12px;color:var(--muted);font-weight:700}
+  .share .cell .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+  .periods{display:flex;gap:6px;align-items:flex-end;height:86px;margin-top:6px}
+  .periods .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .periods .col .stack{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;min-height:3px;background:var(--panel2)}
+  .periods .col .stack i{display:block}
+  .periods .col label{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+
+  .events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+  .events li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel2)}
+  .events .t{font-weight:800;font-variant-numeric:tabular-nums;min-width:52px}
+  .events .chip{font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:3px 8px;flex:none}
+  .events .what{flex:1;min-width:0;font-size:14px}
+  .events .what small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .events button{min-height:38px}
+  .filterrow{display:flex;gap:6px;flex-wrap:wrap}
+  .filterrow button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:13px}
+  .filterrow button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  .exportrow{display:flex;flex-wrap:wrap;gap:8px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media (max-width:720px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .step .n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+  .step h3{margin:0 0 5px;font-size:15px}
+  .step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;
+    font-weight:700;font-size:14px;transition:transform .25s;z-index:50;max-width:92vw;text-align:center;box-shadow:var(--shadow);
+  }
+  .toast.show{transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 32px}
+    .sports{width:100%} .sports button{flex:1;justify-content:center;padding:0 8px}
+    .team .score{font-size:36px}
+    .ctlrow .time{min-width:0;width:100%}
+    .stage{min-height:380px}
+    .stage.has-video{min-height:0}
+    .drop{gap:8px;padding:18px 16px;margin:10px}
+    .drop svg{width:40px;height:40px}
+    .drop strong{font-size:17px}
+  }
+
+  /* ---------- beta notice bar ---------- */
+  .notice{
+    display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
+    background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:var(--shadow);
+  }
+  .notice-text{flex:1 1 460px;min-width:0}
+  .notice strong{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;letter-spacing:-.01em}
+  .notice strong::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  .notice p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.55;word-break:keep-all}
+  .notice-cta{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    min-height:40px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+    font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap;
+  }
+  .notice-cta:hover{filter:brightness(.94)}
+  .notice-cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:560px){
+    .notice{padding:12px 14px}
+    .notice-text{flex-basis:100%}
+    .notice-cta{width:100%;white-space:normal;text-align:center;min-height:44px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="title">
+      <h1>경기 영상 분석</h1>
+      <p>영상을 직접 올려서 장면을 찾고, 이벤트를 기록하고, 통계로 정리하세요.</p>
+    </div>
+    <nav class="sports" aria-label="종목 선택" id="sportSwitch"></nav>
+  </header>
+
+  <aside class="notice" aria-label="시제품 공개 (베타) 안내">
+    <div class="notice-text">
+      <strong>시제품 공개 (베타)</strong>
+      <p>브라우저 내에서 본인 경기 영상만 분석합니다(타인 중계 영상 재판매 금지 · AI 선수 인식 모델 전 단계로 움직임 기반 하이라이트 탐지 + 수동 태깅 지원 · 기록은 CSV/리포트로 저장).</p>
+    </div>
+    <a class="notice-cta" href="mailto:polo4800@gmail.com?subject=%5B%EC%8A%A4%ED%8F%AC%EC%B8%A0%20%EA%B2%BD%EA%B8%B0%20%EB%B6%84%EC%84%9D%20%EC%95%B1%5D%20%EB%AC%B4%EB%A3%8C%20%EB%B6%84%EC%84%9D%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%A2%85%EB%AA%A9%28%EC%95%BC%EA%B5%AC%2F%EC%B6%95%EA%B5%AC%2F%EB%86%8D%EA%B5%AC%29%3A%20%0A%ED%8C%80%EB%AA%85%2F%EC%84%B1%ED%95%A8%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%EB%B3%B8%EC%9D%B8%20%EA%B2%BD%EA%B8%B0%20%EC%98%81%EC%83%81%20%EB%B3%B4%EC%9C%A0%20%EC%97%AC%EB%B6%80%3A%20%EC%98%88%2F%EC%95%84%EB%8B%88%EC%98%A4%0A%ED%9B%84%EA%B8%B0%20%EB%B0%8F%20%EC%98%81%EC%83%81%20%EC%82%AC%EC%9A%A9%20%ED%97%88%EB%9D%BD%20%EA%B0%80%EB%8A%A5%20%EC%97%AC%EB%B6%80%3A%20%EC%98%88%2F%EC%95%84%EB%8B%88%EC%98%A4" data-goatcounter-click="/sports-match-analyzer/cta-free-team-analysis" data-goatcounter-title="스포츠 경기 분석 앱 — 무료 팀 분석 신청 (첫 달 20팀 · 후기 조건)">무료 팀 분석 신청 (첫 달 20팀 · 후기 조건)</a>
+  </aside>
+
+  <div class="grid">
+    <!-- ================= left ================= -->
+    <div>
+      <section class="panel stage-panel" aria-label="영상 재생">
+        <div class="filemeta" id="fileMeta">
+          <b id="fileName"></b><span id="fileInfo"></span>
+          <span class="spacer"></span>
+          <button class="btn small" id="changeBtn" type="button">다른 영상 열기</button>
+        </div>
+        <div class="stage" id="stage">
+          <video id="video" playsinline preload="metadata"></video>
+          <canvas class="draw" id="drawCanvas" aria-label="전술 그리기 캔버스"></canvas>
+          <div class="drop" id="dropZone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="m16.5 10.2 5-3v9.6l-5-3"/><path d="M9.5 9.8v4.4L13.2 12z" fill="currentColor" stroke="none"/></svg>
+            <strong>경기 영상을 올려주세요</strong>
+            <span>파일을 여기로 끌어다 놓거나 아래 버튼으로 선택하세요. 영상은 서버로 전송되지 않고 이 브라우저 안에서만 재생·분석됩니다.</span>
+            <button class="btn primary" id="pickBtn" type="button" style="min-height:48px;padding:0 24px;font-size:15px">영상 파일 선택</button>
+            <span>MP4 · WebM · MOV 등 브라우저가 재생할 수 있는 형식</span>
+          </div>
+        </div>
+        <input type="file" id="fileInput" accept="video/*" hidden />
+
+        <div class="controls">
+          <div class="seekrow">
+            <div class="markers" id="markers" aria-hidden="true"></div>
+            <input type="range" class="seek" id="seek" min="0" max="1000" value="0" aria-label="재생 위치" disabled />
+          </div>
+          <div class="ctlrow">
+            <span class="time"><span id="curTime">0:00</span> <span>/</span> <span id="durTime">0:00</span></span>
+            <button class="iconbtn" id="back10" type="button" aria-label="10초 뒤로" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 4 12l7 7"/><path d="M20 5l-7 7 7 7"/></svg></button>
+            <button class="iconbtn" id="playBtn" type="button" aria-label="재생 또는 일시정지" disabled style="width:50px;height:50px;border-radius:50%"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="playIcon"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+            <button class="iconbtn" id="fwd10" type="button" aria-label="10초 앞으로" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m13 5 7 7-7 7"/><path d="m4 5 7 7-7 7"/></svg></button>
+            <button class="btn small" id="frameBack" type="button" disabled>−1프레임</button>
+            <button class="btn small" id="frameFwd" type="button" disabled>+1프레임</button>
+            <select class="speed" id="speed" aria-label="재생 속도" disabled>
+              <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+            </select>
+            <button class="btn small" id="loopA" type="button" disabled>구간 시작 A</button>
+            <button class="btn small" id="loopB" type="button" disabled>구간 끝 B</button>
+            <span class="loopstate" id="loopState"></span>
+          </div>
+          <p class="keys">단축키 <kbd>Space</kbd> 재생/정지 · <kbd>J</kbd>/<kbd>L</kbd> 5초 이동 · <kbd>,</kbd> <kbd>.</kbd> 프레임 이동 · <kbd>1</kbd>~<kbd>8</kbd> 이벤트 태그</p>
+        </div>
+
+        <div class="drawbar" aria-label="화면 그리기 도구">
+          <span class="lbl">전술 그리기</span>
+          <button class="btn small" id="drawToggle" type="button" aria-pressed="false" disabled>그리기 켜기</button>
+          <button class="btn small tool" data-tool="pen" type="button" aria-pressed="true" disabled>펜</button>
+          <button class="btn small tool" data-tool="arrow" type="button" aria-pressed="false" disabled>화살표</button>
+          <button class="btn small tool" data-tool="circle" type="button" aria-pressed="false" disabled>원</button>
+          <span class="swatches" id="swatches" aria-label="펜 색상"></span>
+          <button class="btn small" id="undoDraw" type="button" disabled>되돌리기</button>
+          <button class="btn small" id="clearDraw" type="button" disabled>지우기</button>
+          <button class="btn small primary" id="snapshot" type="button" disabled>장면 캡처 저장</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="자동 장면 분석">
+        <div class="panel-h">
+          <div><h2>자동 장면 분석</h2><div class="sub">영상을 훑어 움직임이 큰 구간을 하이라이트 후보로 뽑습니다</div></div>
+        </div>
+        <div class="panel-b">
+          <div class="scanrow">
+            <button class="btn primary" id="scanBtn" type="button" disabled style="min-height:48px;padding:0 22px">영상 스캔 시작</button>
+            <button class="btn" id="scanCancel" type="button" style="display:none">스캔 중단</button>
+            <div class="progress" id="scanProgress"><i></i></div>
+          </div>
+          <p class="scanmsg" id="scanMsg">영상을 올린 뒤 스캔하면 시간대별 활동량 그래프와 하이라이트 후보 장면이 만들어집니다. 긴 영상일수록 시간이 걸리니, 하이라이트 위주 영상이나 전반·후반으로 나눈 영상이 빠릅니다.</p>
+          <canvas id="chart" width="900" height="240" aria-label="시간대별 활동량 그래프. 클릭하면 해당 위치로 이동합니다"></canvas>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>활동량(움직임)</span>
+            <span><i style="background:#f59e0b"></i>하이라이트 후보</span>
+            <span><i style="background:var(--teamA)"></i><span data-team-name="A">홈팀</span> 이벤트</span>
+            <span><i style="background:var(--teamB)"></i><span data-team-name="B">원정팀</span> 이벤트</span>
+          </div>
+          <div class="hl-grid" id="hlGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= right ================= -->
+    <div>
+      <section class="panel" aria-label="스코어보드">
+        <div class="panel-h"><div><h2>스코어보드</h2><div class="sub">팀 이름을 눌러 바꿀 수 있어요</div></div></div>
+        <div class="panel-b">
+          <div class="scoreboard">
+            <div class="team">
+              <input id="nameA" value="홈팀" aria-label="홈팀 이름" maxlength="14" />
+              <div class="score" id="scoreA">0</div>
+              <div class="adj"><button type="button" data-score="A:-1" aria-label="홈팀 점수 내리기">−</button><button type="button" data-score="A:1" aria-label="홈팀 점수 올리기">+</button></div>
+            </div>
+            <div class="vs">VS</div>
+            <div class="team">
+              <input id="nameB" value="원정팀" aria-label="원정팀 이름" maxlength="14" />
+              <div class="score" id="scoreB">0</div>
+              <div class="adj"><button type="button" data-score="B:-1" aria-label="원정팀 점수 내리기">−</button><button type="button" data-score="B:1" aria-label="원정팀 점수 올리기">+</button></div>
+            </div>
+          </div>
+          <p class="hint" id="scoreHint"></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="이벤트 태깅">
+        <div class="panel-h"><div><h2>이벤트 태그</h2><div class="sub">장면이 나오는 순간 버튼을 누르면 그 시간에 기록됩니다</div></div></div>
+        <div class="panel-b">
+          <div class="teamswitch" role="group" aria-label="기록할 팀">
+            <button type="button" data-team="A" aria-pressed="true"><span class="dot" style="background:var(--teamA);width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px"></span><span data-team-name="A">홈팀</span></button>
+            <button type="button" data-team="B" aria-pressed="false"><span style="background:var(--teamB);width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px"></span><span data-team-name="B">원정팀</span></button>
+          </div>
+          <div class="taggrid" id="tagGrid"></div>
+          <div class="playerrow">
+            <input id="playerName" placeholder="선수 이름 (선택) — 다음 태그에 붙습니다" maxlength="24" aria-label="선수 이름" />
+          </div>
+          <p class="hint" id="tagHint"></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="위치 기록">
+        <div class="panel-h"><div><h2 id="fieldTitle">위치 기록</h2><div class="sub">맵을 눌러 다음 태그가 일어난 위치를 찍어두세요</div></div></div>
+        <div class="panel-b">
+          <div class="fieldwrap" id="fieldWrap"></div>
+          <div class="fieldnote">
+            <span id="pendingPos">찍어둔 위치 없음</span>
+            <button class="btn small ghost" id="clearPos" type="button">위치 지우기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="통계">
+        <div class="panel-h"><div><h2>통계</h2><div class="sub">태그한 이벤트로 자동 계산됩니다</div></div></div>
+        <div class="panel-b">
+          <div class="share">
+            <div class="cell"><div class="k">전체 이벤트</div><div class="v" id="statTotal">0</div></div>
+            <div class="cell"><div class="k">이벤트 비중 <span data-team-name="A">홈팀</span> : <span data-team-name="B">원정팀</span></div><div class="v" id="statShare">–</div></div>
+          </div>
+          <table class="stats" aria-label="이벤트별 팀 비교">
+            <thead><tr><th>이벤트</th><th data-team-name="A">홈팀</th><th data-team-name="B">원정팀</th><th style="width:34%">비교</th></tr></thead>
+            <tbody id="statBody"></tbody>
+          </table>
+          <h3 style="margin:18px 0 2px;font-size:14px" id="periodTitle">구간별 이벤트</h3>
+          <div class="periods" id="periods"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="이벤트 목록">
+        <div class="panel-h">
+          <div><h2>이벤트 목록</h2><div class="sub">항목을 누르면 그 장면으로 이동합니다</div></div>
+        </div>
+        <div class="panel-b">
+          <div class="filterrow" id="filterRow" role="group" aria-label="이벤트 필터">
+            <button type="button" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" data-filter="A" aria-pressed="false"><span data-team-name="A">홈팀</span></button>
+            <button type="button" data-filter="B" aria-pressed="false"><span data-team-name="B">원정팀</span></button>
+          </div>
+          <div style="height:12px"></div>
+          <ul class="events" id="eventList"></ul>
+          <div class="empty" id="eventEmpty">아직 기록된 이벤트가 없어요.<br />영상을 재생하면서 위 태그 버튼을 눌러보세요.</div>
+          <div style="height:14px"></div>
+          <div class="exportrow">
+            <button class="btn" id="exportCsv" type="button">CSV 내보내기</button>
+            <button class="btn" id="exportReport" type="button">분석 리포트 저장</button>
+            <button class="btn" id="copySummary" type="button">요약 복사</button>
+          </div>
+          <p class="hint">기록은 이 화면을 열어둔 동안만 유지됩니다. 오래 보관하려면 CSV나 리포트로 저장해 두세요.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>영상 올리기</h3><p>직접 찍은 경기 영상이나 녹화본을 올리세요. 파일은 외부로 나가지 않고 브라우저 안에서만 처리됩니다.</p></div>
+    <div class="step"><div class="n">2</div><h3>스캔 + 태그</h3><p>자동 스캔으로 움직임이 큰 장면을 찾고, 득점·슈팅 같은 순간은 종목별 태그 버튼으로 기록하세요.</p></div>
+    <div class="step"><div class="n">3</div><h3>분석하고 공유</h3><p>통계와 구간별 흐름을 확인하고, 전술 그림을 얹은 장면 캡처와 리포트를 저장해 코치·팀원과 나누세요.</p></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ================= sport config ================= */
+var ICONS = {
+  baseball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 4.5c3 2.6 3 12.4 0 15M18.5 4.5c-3 2.6-3 12.4 0 15" stroke-dasharray="2.4 2.2"/></svg>',
+  soccer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2 15.4 10.7 14.1 14.7H9.9L8.6 10.7z" fill="currentColor" stroke="none"/><path d="M12 3v5.2M20.6 9.2l-5.2 1.5M17.6 19.4l-3.5-4.7M6.4 19.4l3.5-4.7M3.4 9.2l5.2 1.5"/></svg>',
+  basketball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.2c4 3.4 4 10.2 0 13.6M18.4 5.2c-4 3.4-4 10.2 0 13.6"/></svg>'
+};
+var SPORTS = {
+  baseball:{ label:"야구", accent:"#c2410c", field:"baseball", fieldTitle:"그라운드 위치 기록",
+    periodTitle:"이닝 구간별 이벤트 (영상 시간 기준 9등분)",
+    periods:["1회","2회","3회","4회","5회","6회","7회","8회","9회"],
+    scoreHint:"득점·홈런 태그를 누르면 점수가 자동으로 올라갑니다.",
+    tags:[
+      {id:"hit",label:"안타"},{id:"hr",label:"홈런",points:1},{id:"run",label:"득점",points:1},
+      {id:"so",label:"삼진"},{id:"bb",label:"볼넷"},{id:"sb",label:"도루"},
+      {id:"err",label:"실책"},{id:"dp",label:"병살"}
+    ]},
+  soccer:{ label:"축구", accent:"#15803d", field:"soccer", fieldTitle:"피치 위치 기록",
+    periodTitle:"시간대별 이벤트 (전반·후반 15분 단위)",
+    periods:["0–15′","15–30′","30–45′","45–60′","60–75′","75–90′"],
+    scoreHint:"골 태그를 누르면 점수가 자동으로 올라갑니다.",
+    tags:[
+      {id:"goal",label:"골",points:1},{id:"shot",label:"슈팅"},{id:"sot",label:"유효슈팅"},
+      {id:"key",label:"키패스"},{id:"tackle",label:"태클"},{id:"foul",label:"파울"},
+      {id:"corner",label:"코너킥"},{id:"offside",label:"오프사이드"}
+    ]},
+  basketball:{ label:"농구", accent:"#ea580c", field:"basketball", fieldTitle:"코트 위치 기록",
+    periodTitle:"쿼터 구간별 이벤트 (영상 시간 기준 4등분)",
+    periods:["1쿼터","2쿼터","3쿼터","4쿼터"],
+    scoreHint:"2점·3점·자유투 태그를 누르면 점수가 자동으로 올라갑니다.",
+    tags:[
+      {id:"p2",label:"2점슛",points:2},{id:"p3",label:"3점슛",points:3},{id:"ft",label:"자유투",points:1},
+      {id:"reb",label:"리바운드"},{id:"ast",label:"어시스트"},{id:"stl",label:"스틸"},
+      {id:"blk",label:"블록"},{id:"to",label:"턴오버"}
+    ]}
+};
+
+/* ================= state ================= */
+var state = {
+  sport:"soccer", team:"A", filter:"all",
+  teams:{A:{name:"홈팀",score:0},B:{name:"원정팀",score:0}},
+  events:[], samples:[], highlights:[],
+  pendingPos:null, loopA:null, loopB:null,
+  scanning:false, scanAbort:false,
+  drawOn:false, tool:"pen", color:"#facc15", strokes:[], currentStroke:null,
+  fileName:"", objectUrl:null
+};
+var video=$("video"), seek=$("seek"), stage=$("stage");
+
+function sport(){ return SPORTS[state.sport]; }
+function fmt(t){ if(!isFinite(t)||t<0)t=0; var m=Math.floor(t/60),s=Math.floor(t%60); return m+":"+(s<10?"0":"")+s; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+var toastTimer=null;
+function toast(msg){ var el=$("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.classList.remove("show");},2600); }
+
+/* ================= sport switch ================= */
+var switchEl=$("sportSwitch");
+Object.keys(SPORTS).forEach(function(key){
+  var b=document.createElement("button");
+  b.type="button"; b.dataset.sport=key; b.setAttribute("aria-pressed", key===state.sport?"true":"false");
+  b.innerHTML=ICONS[key]+"<span>"+SPORTS[key].label+"</span>";
+  b.addEventListener("click",function(){ setSport(key); });
+  switchEl.appendChild(b);
+});
+function setSport(key){
+  state.sport=key;
+  document.documentElement.style.setProperty("--accent",SPORTS[key].accent);
+  Array.prototype.forEach.call(switchEl.children,function(b){ b.setAttribute("aria-pressed", b.dataset.sport===key?"true":"false"); });
+  $("scoreHint").textContent=sport().scoreHint;
+  $("fieldTitle").textContent=sport().fieldTitle;
+  $("periodTitle").textContent=sport().periodTitle;
+  renderTags(); renderField(); renderStats(); renderEvents(); renderMarkers(); drawChart();
+}
+
+/* ================= upload ================= */
+var fileInput=$("fileInput"), dropZone=$("dropZone");
+$("pickBtn").addEventListener("click",function(){ fileInput.click(); });
+$("changeBtn").addEventListener("click",function(){ fileInput.click(); });
+fileInput.addEventListener("change",function(){ if(fileInput.files[0]) loadFile(fileInput.files[0]); fileInput.value=""; });
+["dragenter","dragover"].forEach(function(ev){ stage.addEventListener(ev,function(e){ e.preventDefault(); dropZone.classList.add("over"); }); });
+["dragleave","drop"].forEach(function(ev){ stage.addEventListener(ev,function(e){ e.preventDefault(); dropZone.classList.remove("over"); }); });
+stage.addEventListener("drop",function(e){
+  var f=e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) loadFile(f);
+});
+function loadFile(file){
+  if(file.type && file.type.indexOf("video")!==0){ toast("영상 파일이 아니에요. MP4·WebM·MOV 파일을 올려주세요."); return; }
+  if(state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+  state.objectUrl=URL.createObjectURL(file);
+  state.fileName=file.name;
+  state.samples=[]; state.highlights=[]; state.loopA=null; state.loopB=null; state.strokes=[];
+  video.src=state.objectUrl;
+  stage.classList.add("has-video");
+  dropZone.style.display="none";
+  $("fileMeta").style.display="flex";
+  $("fileName").textContent=file.name;
+  $("fileInfo").textContent="· "+(file.size/1048576).toFixed(1)+" MB";
+  $("hlGrid").innerHTML=""; $("scanMsg").textContent="영상이 준비됐어요. 스캔을 시작하면 하이라이트 후보를 찾아드립니다.";
+  updateLoopLabel(); renderMarkers(); drawChart(); redrawStrokes();
+  toast("영상을 불러왔어요. 재생하면서 태그를 눌러보세요.");
+}
+video.addEventListener("loadedmetadata",function(){
+  $("durTime").textContent=fmt(video.duration);
+  ["seek","playBtn","back10","fwd10","frameBack","frameFwd","speed","loopA","loopB","scanBtn","drawToggle","snapshot"].forEach(function(id){ $(id).disabled=false; });
+  document.querySelectorAll(".tool").forEach(function(b){ b.disabled=false; });
+  $("undoDraw").disabled=false; $("clearDraw").disabled=false;
+  sizeDrawCanvas();
+});
+video.addEventListener("error",function(){
+  if(video.src) toast("이 형식은 브라우저에서 재생할 수 없어요. MP4(H.264)로 변환해 올려주세요.");
+});
+
+/* ================= playback controls ================= */
+function togglePlay(){ if(!video.src) return; if(video.paused) video.play(); else video.pause(); }
+$("playBtn").addEventListener("click",togglePlay);
+video.addEventListener("click",function(){ if(!state.drawOn) togglePlay(); });
+video.addEventListener("play",function(){ $("playIcon").innerHTML='<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>'; });
+video.addEventListener("pause",function(){ $("playIcon").innerHTML='<path d="M8 5.5v13l11-6.5z"/>'; });
+$("back10").addEventListener("click",function(){ video.currentTime=Math.max(0,video.currentTime-10); });
+$("fwd10").addEventListener("click",function(){ video.currentTime=Math.min(video.duration||0,video.currentTime+10); });
+$("frameBack").addEventListener("click",function(){ video.pause(); video.currentTime=Math.max(0,video.currentTime-1/30); });
+$("frameFwd").addEventListener("click",function(){ video.pause(); video.currentTime=Math.min(video.duration||0,video.currentTime+1/30); });
+$("speed").addEventListener("change",function(){ video.playbackRate=parseFloat(this.value); });
+var seeking=false;
+seek.addEventListener("input",function(){ seeking=true; if(video.duration) video.currentTime=video.duration*seek.value/1000; });
+seek.addEventListener("change",function(){ seeking=false; });
+video.addEventListener("timeupdate",function(){
+  $("curTime").textContent=fmt(video.currentTime);
+  if(!seeking && video.duration) seek.value=Math.round(video.currentTime/video.duration*1000);
+  if(state.loopA!==null && state.loopB!==null && video.currentTime>=state.loopB) video.currentTime=state.loopA;
+  drawChartPlayhead();
+});
+$("loopA").addEventListener("click",function(){ state.loopA=video.currentTime; if(state.loopB!==null&&state.loopB<=state.loopA)state.loopB=null; updateLoopLabel(); });
+$("loopB").addEventListener("click",function(){
+  if(state.loopA===null){ toast("먼저 구간 시작 A를 찍어주세요."); return; }
+  if(video.currentTime<=state.loopA){ toast("구간 끝은 시작보다 뒤여야 해요."); return; }
+  state.loopB=video.currentTime; updateLoopLabel(); toast("구간 반복이 켜졌어요. "+fmt(state.loopA)+" ~ "+fmt(state.loopB));
+});
+function updateLoopLabel(){
+  $("loopState").textContent = state.loopA===null ? "" :
+    "반복 구간 "+fmt(state.loopA)+(state.loopB!==null?" ~ "+fmt(state.loopB):" ~ (끝 미지정)");
+  if(state.loopA!==null && state.loopB!==null){
+    var clear=document.createElement("button");
+    clear.className="btn small ghost"; clear.type="button"; clear.textContent="반복 해제";
+    clear.addEventListener("click",function(){ state.loopA=null; state.loopB=null; updateLoopLabel(); });
+    $("loopState").appendChild(document.createTextNode(" ")); $("loopState").appendChild(clear);
+  }
+}
+document.addEventListener("keydown",function(e){
+  var tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA") return;
+  if(e.code==="Space"){ e.preventDefault(); togglePlay(); }
+  else if(e.key==="j"||e.key==="J") video.currentTime=Math.max(0,video.currentTime-5);
+  else if(e.key==="l"||e.key==="L") video.currentTime=Math.min(video.duration||0,video.currentTime+5);
+  else if(e.key===","){ video.pause(); video.currentTime=Math.max(0,video.currentTime-1/30); }
+  else if(e.key==="."){ video.pause(); video.currentTime=Math.min(video.duration||0,video.currentTime+1/30); }
+  else if(/^[1-8]$/.test(e.key)){ var t=sport().tags[parseInt(e.key,10)-1]; if(t) addEvent(t); }
+});
+
+/* ================= auto scan ================= */
+var scanCanvas=document.createElement("canvas"); scanCanvas.width=128; scanCanvas.height=72;
+var thumbCanvas=document.createElement("canvas"); thumbCanvas.width=256; thumbCanvas.height=144;
+function seekTo(t){
+  return new Promise(function(resolve){
+    var done=false;
+    function finish(){ if(done)return; done=true; video.removeEventListener("seeked",finish); resolve(); }
+    video.addEventListener("seeked",finish);
+    video.currentTime=t;
+    setTimeout(finish,900);
+  });
+}
+$("scanCancel").addEventListener("click",function(){ state.scanAbort=true; });
+$("scanBtn").addEventListener("click",function(){ runScan(); });
+async function runScan(){
+  if(state.scanning || !video.duration) return;
+  state.scanning=true; state.scanAbort=false;
+  var wasPlaying=!video.paused, savedTime=video.currentTime, dur=video.duration;
+  video.pause();
+  $("scanBtn").disabled=true; $("scanCancel").style.display=""; $("scanProgress").style.display="block";
+  var step = dur>900?6 : dur>420?3 : dur>180?2 : dur>60?1 : 0.5;
+  var total=Math.floor(dur/step)+1;
+  if(total>220){ step=dur/219; total=220; }
+  var samples=[], prev=null;
+  var sctx=scanCanvas.getContext("2d",{willReadFrequently:true});
+  var tctx=thumbCanvas.getContext("2d");
+  for(var i=0;i<total;i++){
+    if(state.scanAbort) break;
+    var t=Math.min(dur-0.05, i*step);
+    await seekTo(t);
+    var motion=0, bright=0;
+    try{
+      sctx.drawImage(video,0,0,128,72);
+      var data=sctx.getImageData(0,0,128,72).data;
+      var gray=new Float32Array(128*72), sum=0, diff=0;
+      for(var p=0;p<gray.length;p++){
+        var g=0.299*data[p*4]+0.587*data[p*4+1]+0.114*data[p*4+2];
+        gray[p]=g; sum+=g;
+        if(prev) diff+=Math.abs(g-prev[p]);
+      }
+      bright=sum/gray.length/255;
+      motion=prev? diff/gray.length/255 : 0;
+      prev=gray;
+      tctx.drawImage(video,0,0,256,144);
+    }catch(err){ /* tainted or decode hiccup: keep zeros */ }
+    samples.push({t:t,motion:motion,bright:bright,thumb:thumbCanvas.toDataURL("image/jpeg",0.62)});
+    $("scanProgress").firstElementChild.style.width=Math.round((i+1)/total*100)+"%";
+    $("scanMsg").textContent="스캔 중… "+fmt(t)+" / "+fmt(dur)+" ("+(i+1)+"/"+total+" 장면)";
+  }
+  state.samples=samples;
+  state.highlights=pickHighlights(samples,step);
+  $("scanBtn").disabled=false; $("scanCancel").style.display="none"; $("scanProgress").style.display="none";
+  $("scanProgress").firstElementChild.style.width="0";
+  state.scanning=false;
+  await seekTo(savedTime);
+  if(wasPlaying) video.play();
+  if(state.scanAbort){
+    $("scanMsg").textContent="스캔을 중단했어요. 지금까지 분석한 "+samples.length+"개 장면으로 그래프를 그렸습니다.";
+  }else{
+    $("scanMsg").textContent="스캔 완료 — "+samples.length+"개 장면을 분석해 하이라이트 후보 "+state.highlights.length+"개를 찾았어요. 후보를 누르면 그 장면으로 이동합니다.";
+  }
+  renderHighlights(); renderMarkers(); drawChart();
+}
+function pickHighlights(samples,step){
+  if(samples.length<3) return [];
+  var vals=samples.map(function(s){return s.motion;});
+  var mean=vals.reduce(function(a,b){return a+b;},0)/vals.length;
+  var sd=Math.sqrt(vals.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/vals.length);
+  var thresh=mean+sd*0.7;
+  var peaks=[];
+  for(var i=1;i<samples.length-1;i++){
+    var m=samples[i].motion;
+    if(m>=thresh && m>=samples[i-1].motion && m>=samples[i+1].motion) peaks.push(samples[i]);
+  }
+  peaks.sort(function(a,b){return b.motion-a.motion;});
+  var chosen=[];
+  peaks.forEach(function(p){
+    if(chosen.length>=8) return;
+    if(chosen.every(function(c){return Math.abs(c.t-p.t)>Math.max(6,step*3);})) chosen.push(p);
+  });
+  if(!chosen.length){ /* quiet video: still surface the busiest moments */
+    var sorted=samples.slice(1).sort(function(a,b){return b.motion-a.motion;});
+    sorted.forEach(function(p){
+      if(chosen.length>=4) return;
+      if(chosen.every(function(c){return Math.abs(c.t-p.t)>Math.max(6,step*3);})) chosen.push(p);
+    });
+  }
+  return chosen.sort(function(a,b){return a.t-b.t;});
+}
+function renderHighlights(){
+  var grid=$("hlGrid"); grid.innerHTML="";
+  var maxM=Math.max.apply(null,state.samples.map(function(s){return s.motion;}).concat([0.0001]));
+  state.highlights.forEach(function(h,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.className="hl";
+    b.innerHTML='<img alt="하이라이트 후보 '+(idx+1)+' 장면"><div class="meta"><b>'+fmt(h.t)+'</b><span>활동량 '+Math.round(h.motion/maxM*100)+'</span></div>';
+    b.querySelector("img").src=h.thumb;
+    b.addEventListener("click",function(){ video.currentTime=Math.max(0,h.t-2); video.play(); toast(fmt(h.t)+" 장면으로 이동했어요."); });
+    grid.appendChild(b);
+  });
+}
+
+/* ================= chart ================= */
+var chart=$("chart"), chartBase=null;
+function drawChart(){
+  var ctx=chart.getContext("2d"), W=chart.width, H=chart.height;
+  ctx.clearRect(0,0,W,H);
+  var dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  ctx.fillStyle=dark?"#1a232f":"#f4f6f9"; ctx.fillRect(0,0,W,H);
+  var dur=video.duration||0;
+  if(!state.samples.length){
+    ctx.fillStyle=dark?"#93a3b4":"#5d6a78"; ctx.font="600 26px Pretendard, sans-serif"; ctx.textAlign="center";
+    ctx.fillText(video.src?"스캔을 시작하면 활동량 그래프가 여기에 그려집니다":"영상을 올리고 스캔하면 활동량 그래프가 그려집니다",W/2,H/2+8);
+    chartBase=null; return;
+  }
+  var maxM=Math.max.apply(null,state.samples.map(function(s){return s.motion;}).concat([0.0001]));
+  var pad=14, plotH=H-44;
+  /* area */
+  ctx.beginPath();
+  state.samples.forEach(function(s,i){
+    var x=pad+(W-pad*2)*(dur?s.t/dur:i/(state.samples.length-1||1));
+    var y=10+plotH-(s.motion/maxM)*plotH;
+    if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle=sport().accent; ctx.lineWidth=3; ctx.stroke();
+  ctx.lineTo(W-pad,10+plotH); ctx.lineTo(pad,10+plotH); ctx.closePath();
+  ctx.fillStyle=sport().accent+"33"; ctx.fill();
+  /* highlights */
+  ctx.fillStyle="#f59e0b";
+  state.highlights.forEach(function(h){
+    var x=pad+(W-pad*2)*(dur?h.t/dur:0);
+    ctx.beginPath(); ctx.arc(x,16,7,0,Math.PI*2); ctx.fill();
+  });
+  /* events */
+  state.events.forEach(function(ev){
+    var x=pad+(W-pad*2)*(dur?ev.time/dur:0);
+    ctx.fillStyle=ev.team==="A"?"#2563eb":"#dc2626";
+    ctx.fillRect(x-2,H-26,4,14);
+  });
+  /* time labels */
+  ctx.fillStyle=dark?"#93a3b4":"#5d6a78"; ctx.font="600 20px Pretendard, sans-serif";
+  ctx.textAlign="left"; ctx.fillText("0:00",pad,H-4);
+  ctx.textAlign="right"; ctx.fillText(fmt(dur),W-pad,H-4);
+  chartBase=document.createElement("canvas"); chartBase.width=W; chartBase.height=H;
+  chartBase.getContext("2d").drawImage(chart,0,0);
+  drawChartPlayhead(true);
+}
+function drawChartPlayhead(force){
+  if(!chartBase || !video.duration) return;
+  var ctx=chart.getContext("2d"), W=chart.width, H=chart.height, pad=14;
+  ctx.drawImage(chartBase,0,0);
+  var x=pad+(W-pad*2)*(video.currentTime/video.duration);
+  ctx.strokeStyle="#f8fafc"; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(x,6); ctx.lineTo(x,H-30); ctx.stroke();
+  ctx.strokeStyle="#0f172a"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,6); ctx.lineTo(x,H-30); ctx.stroke();
+}
+chart.addEventListener("click",function(e){
+  if(!video.duration) return;
+  var r=chart.getBoundingClientRect(), pad=14*(r.width/chart.width);
+  var ratio=(e.clientX-r.left-pad)/(r.width-pad*2);
+  video.currentTime=Math.max(0,Math.min(video.duration,ratio*video.duration));
+});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawChart);
+
+/* markers on seek bar */
+function renderMarkers(){
+  var box=$("markers"); box.innerHTML="";
+  if(!video.duration) return;
+  state.highlights.forEach(function(h){
+    var i=document.createElement("i"); i.className="hl"; i.style.left=(h.t/video.duration*100)+"%"; box.appendChild(i);
+  });
+  state.events.forEach(function(ev){
+    var i=document.createElement("i"); i.className=ev.team==="A"?"evA":"evB"; i.style.left=(ev.time/video.duration*100)+"%"; box.appendChild(i);
+  });
+}
+video.addEventListener("loadedmetadata",renderMarkers);
+
+/* ================= scoreboard ================= */
+function syncTeamNames(){
+  document.querySelectorAll('[data-team-name="A"]').forEach(function(el){ el.textContent=state.teams.A.name; });
+  document.querySelectorAll('[data-team-name="B"]').forEach(function(el){ el.textContent=state.teams.B.name; });
+  $("scoreA").textContent=state.teams.A.score;
+  $("scoreB").textContent=state.teams.B.score;
+}
+$("nameA").addEventListener("input",function(){ state.teams.A.name=this.value.trim()||"홈팀"; syncTeamNames(); renderStats(); });
+$("nameB").addEventListener("input",function(){ state.teams.B.name=this.value.trim()||"원정팀"; syncTeamNames(); renderStats(); });
+document.querySelectorAll("[data-score]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var parts=b.dataset.score.split(":");
+    state.teams[parts[0]].score=Math.max(0,state.teams[parts[0]].score+parseInt(parts[1],10));
+    syncTeamNames();
+  });
+});
+
+/* ================= tagging ================= */
+document.querySelectorAll(".teamswitch button").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.team=b.dataset.team;
+    document.querySelectorAll(".teamswitch button").forEach(function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); });
+  });
+});
+function renderTags(){
+  var grid=$("tagGrid"); grid.innerHTML="";
+  sport().tags.forEach(function(tag,idx){
+    var b=document.createElement("button");
+    b.type="button";
+    b.innerHTML=esc(tag.label)+"<small>"+(tag.points?"+"+tag.points+"점 · ":"")+"키 "+(idx+1)+"</small>";
+    b.addEventListener("click",function(){
+      addEvent(tag);
+      b.classList.add("flash"); setTimeout(function(){ b.classList.remove("flash"); },350);
+    });
+    grid.appendChild(b);
+  });
+  $("tagHint").textContent=video.src
+    ? "지금 장면("+fmt(video.currentTime)+") 기준으로 기록됩니다. 위치를 찍어두면 함께 저장돼요."
+    : "영상을 올린 뒤 재생하면서 누르면 그 시간에 기록됩니다. 지금 눌러도 0:00으로 기록되니 영상부터 올려주세요.";
+}
+video.addEventListener("timeupdate",function(){
+  if(video.src) $("tagHint").textContent="지금 장면("+fmt(video.currentTime)+") 기준으로 기록됩니다. 위치를 찍어두면 함께 저장돼요.";
+});
+function addEvent(tag){
+  var player=$("playerName").value.trim();
+  var ev={
+    id:Date.now()+Math.random(), time:video.currentTime||0,
+    tagId:tag.id, label:tag.label, team:state.team,
+    player:player, points:tag.points||0,
+    pos:state.pendingPos?{x:state.pendingPos.x,y:state.pendingPos.y}:null
+  };
+  state.events.push(ev);
+  state.events.sort(function(a,b){return a.time-b.time;});
+  if(ev.points) state.teams[ev.team].score+=ev.points;
+  state.pendingPos=null; updatePendingLabel();
+  syncTeamNames(); renderEvents(); renderStats(); renderMarkers(); renderField(); drawChart();
+  toast(fmt(ev.time)+" · "+state.teams[ev.team].name+" "+tag.label+(player?" ("+player+")":"")+" 기록했어요.");
+}
+function deleteEvent(id){
+  var ev=state.events.filter(function(e){return e.id===id;})[0];
+  if(!ev) return;
+  if(ev.points) state.teams[ev.team].score=Math.max(0,state.teams[ev.team].score-ev.points);
+  state.events=state.events.filter(function(e){return e.id!==id;});
+  syncTeamNames(); renderEvents(); renderStats(); renderMarkers(); renderField(); drawChart();
+}
+document.querySelectorAll("#filterRow button").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.filter=b.dataset.filter;
+    document.querySelectorAll("#filterRow button").forEach(function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); });
+    renderEvents();
+  });
+});
+function renderEvents(){
+  var list=$("eventList"); list.innerHTML="";
+  var rows=state.events.filter(function(e){ return state.filter==="all"||e.team===state.filter; });
+  $("eventEmpty").style.display=rows.length?"none":"block";
+  rows.forEach(function(ev){
+    var li=document.createElement("li");
+    var color=ev.team==="A"?"#2563eb":"#dc2626";
+    li.innerHTML='<span class="t">'+fmt(ev.time)+'</span>'+
+      '<span class="chip" style="background:'+color+'">'+esc(state.teams[ev.team].name)+'</span>'+
+      '<span class="what"><b>'+esc(ev.label)+'</b>'+(ev.points?" +"+ev.points:"")+
+      (ev.player||ev.pos?'<small>'+esc(ev.player)+(ev.player&&ev.pos?" · ":"")+(ev.pos?"위치 기록됨":"")+'</small>':"")+'</span>';
+    var go=document.createElement("button"); go.type="button"; go.className="btn small"; go.textContent="장면 보기";
+    go.addEventListener("click",function(){ video.currentTime=Math.max(0,ev.time-3); video.play(); window.scrollTo({top:0,behavior:"smooth"}); });
+    var del=document.createElement("button"); del.type="button"; del.className="btn small ghost"; del.textContent="삭제";
+    del.setAttribute("aria-label",fmt(ev.time)+" "+ev.label+" 삭제");
+    del.addEventListener("click",function(){ deleteEvent(ev.id); });
+    li.appendChild(go); li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+
+/* ================= field map ================= */
+function fieldSVG(kind){
+  var line='stroke="rgba(255,255,255,.85)" stroke-width="2" fill="none"';
+  if(kind==="soccer"){
+    return '<svg viewBox="0 0 400 260" role="img" aria-label="축구 피치 맵">'+
+      '<rect width="400" height="260" fill="#1d7a3a"/>'+
+      '<rect x="14" y="14" width="372" height="232" '+line+'/>'+
+      '<line x1="200" y1="14" x2="200" y2="246" '+line+'/>'+
+      '<circle cx="200" cy="130" r="42" '+line+'/><circle cx="200" cy="130" r="3" fill="#fff"/>'+
+      '<rect x="14" y="66" width="62" height="128" '+line+'/><rect x="324" y="66" width="62" height="128" '+line+'/>'+
+      '<rect x="14" y="98" width="24" height="64" '+line+'/><rect x="362" y="98" width="24" height="64" '+line+'/></svg>';
+  }
+  if(kind==="basketball"){
+    return '<svg viewBox="0 0 400 220" role="img" aria-label="농구 코트 맵">'+
+      '<rect width="400" height="220" fill="#b5762f"/>'+
+      '<rect x="14" y="14" width="372" height="192" '+line+'/>'+
+      '<line x1="200" y1="14" x2="200" y2="206" '+line+'/>'+
+      '<circle cx="200" cy="110" r="34" '+line+'/>'+
+      '<rect x="14" y="74" width="70" height="72" '+line+'/><rect x="316" y="74" width="70" height="72" '+line+'/>'+
+      '<circle cx="84" cy="110" r="30" '+line+'/><circle cx="316" cy="110" r="30" '+line+'/>'+
+      '<path d="M14 34h44a76 76 0 0 1 0 152H14M386 34h-44a76 76 0 0 0 0 152h44" '+line+'/>'+
+      '<circle cx="38" cy="110" r="7" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="362" cy="110" r="7" stroke="#fff" stroke-width="2.5" fill="none"/></svg>';
+  }
+  return '<svg viewBox="0 0 400 300" role="img" aria-label="야구 그라운드 맵">'+
+    '<rect width="400" height="300" fill="#1d7a3a"/>'+
+    '<path d="M200 268 L34 102 A235 235 0 0 1 366 102 Z" fill="#2e9e52"/>'+
+    '<path d="M200 268 L34 102M200 268 L366 102" '+line+'/>'+
+    '<path d="M200 268 L262 206 L200 144 L138 206 Z" fill="#c9a06a"/>'+
+    '<circle cx="200" cy="206" r="13" fill="#c9a06a"/>'+
+    '<rect x="193" y="261" width="14" height="14" fill="#fff" transform="rotate(45 200 268)"/>'+
+    '<rect x="255" y="199" width="13" height="13" fill="#fff" transform="rotate(45 262 206)"/>'+
+    '<rect x="193" y="137" width="13" height="13" fill="#fff" transform="rotate(45 200 144)"/>'+
+    '<rect x="131" y="199" width="13" height="13" fill="#fff" transform="rotate(45 138 206)"/>'+
+    '<circle cx="200" cy="206" r="4" fill="#fff"/></svg>';
+}
+function renderField(){
+  var wrap=$("fieldWrap");
+  wrap.innerHTML=fieldSVG(sport().field);
+  var svg=wrap.querySelector("svg");
+  var NS="http://www.w3.org/2000/svg";
+  var vb=svg.viewBox.baseVal;
+  state.events.forEach(function(ev){
+    if(!ev.pos) return;
+    var c=document.createElementNS(NS,"circle");
+    c.setAttribute("cx",ev.pos.x*vb.width); c.setAttribute("cy",ev.pos.y*vb.height);
+    c.setAttribute("r",9); c.setAttribute("fill",ev.team==="A"?"#2563eb":"#dc2626");
+    c.setAttribute("fill-opacity","0.75"); c.setAttribute("stroke","#fff"); c.setAttribute("stroke-width","2");
+    var title=document.createElementNS(NS,"title");
+    title.textContent=fmt(ev.time)+" "+ev.label; c.appendChild(title);
+    svg.appendChild(c);
+  });
+  if(state.pendingPos){
+    var p=document.createElementNS(NS,"circle");
+    p.setAttribute("cx",state.pendingPos.x*vb.width); p.setAttribute("cy",state.pendingPos.y*vb.height);
+    p.setAttribute("r",11); p.setAttribute("fill","none");
+    p.setAttribute("stroke","#facc15"); p.setAttribute("stroke-width","3.5");
+    svg.appendChild(p);
+    var dot=document.createElementNS(NS,"circle");
+    dot.setAttribute("cx",state.pendingPos.x*vb.width); dot.setAttribute("cy",state.pendingPos.y*vb.height);
+    dot.setAttribute("r",3.5); dot.setAttribute("fill","#facc15");
+    svg.appendChild(dot);
+  }
+  svg.addEventListener("click",function(e){
+    var r=svg.getBoundingClientRect();
+    state.pendingPos={x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height};
+    updatePendingLabel(); renderField();
+  });
+}
+function updatePendingLabel(){
+  $("pendingPos").textContent=state.pendingPos
+    ? "위치 찍어둠 — 다음 태그에 함께 기록됩니다"
+    : "찍어둔 위치 없음";
+}
+$("clearPos").addEventListener("click",function(){ state.pendingPos=null; updatePendingLabel(); renderField(); });
+
+/* ================= stats ================= */
+function renderStats(){
+  var body=$("statBody"); body.innerHTML="";
+  var totalA=0,totalB=0;
+  sport().tags.forEach(function(tag){
+    var a=state.events.filter(function(e){return e.tagId===tag.id&&e.team==="A";}).length;
+    var b=state.events.filter(function(e){return e.tagId===tag.id&&e.team==="B";}).length;
+    totalA+=a; totalB+=b;
+    var sum=a+b, pa=sum?a/sum*100:0, pb=sum?b/sum*100:0;
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+esc(tag.label)+"</td><td class='num'>"+a+"</td><td class='num'>"+b+"</td>"+
+      "<td><div class='bar'><i class='a' style='width:"+pa+"%'></i><i class='b' style='width:"+pb+"%'></i></div></td>";
+    body.appendChild(tr);
+  });
+  /* events from another sport still count in totals */
+  var other=state.events.filter(function(e){
+    return !sport().tags.some(function(t){return t.id===e.tagId;});
+  });
+  var total=state.events.length;
+  $("statTotal").textContent=total;
+  var aAll=state.events.filter(function(e){return e.team==="A";}).length;
+  var bAll=total-aAll;
+  $("statShare").textContent=total? Math.round(aAll/total*100)+" : "+Math.round(bAll/total*100) : "–";
+  /* periods */
+  var periods=sport().periods, dur=video.duration||0;
+  var counts=periods.map(function(){return {a:0,b:0};});
+  state.events.forEach(function(ev){
+    var idx=dur? Math.min(periods.length-1,Math.floor(ev.time/dur*periods.length)) : 0;
+    counts[idx][ev.team==="A"?"a":"b"]++;
+  });
+  var maxC=Math.max.apply(null,counts.map(function(c){return c.a+c.b;}).concat([1]));
+  var box=$("periods"); box.innerHTML="";
+  periods.forEach(function(label,i){
+    var c=counts[i], col=document.createElement("div"); col.className="col";
+    var hA=c.a/maxC*52, hB=c.b/maxC*52;
+    col.innerHTML='<div class="stack" style="height:'+Math.max(3,hA+hB)+'px">'+
+      '<i style="background:#2563eb;height:'+hA+'px"></i><i style="background:#dc2626;height:'+hB+'px"></i></div>'+
+      "<label>"+esc(label)+"</label>";
+    col.title=label+" — "+state.teams.A.name+" "+c.a+" · "+state.teams.B.name+" "+c.b;
+    box.appendChild(col);
+  });
+}
+video.addEventListener("loadedmetadata",renderStats);
+
+/* ================= drawing ================= */
+var drawCanvas=$("drawCanvas"), dctx=drawCanvas.getContext("2d");
+var COLORS=["#facc15","#ef4444","#ffffff","#38bdf8","#4ade80"];
+COLORS.forEach(function(c){
+  var b=document.createElement("button");
+  b.type="button"; b.style.background=c; b.setAttribute("aria-label","펜 색상 "+c);
+  b.setAttribute("aria-pressed",c===state.color?"true":"false");
+  b.addEventListener("click",function(){
+    state.color=c;
+    document.querySelectorAll("#swatches button").forEach(function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); });
+  });
+  $("swatches").appendChild(b);
+});
+$("drawToggle").addEventListener("click",function(){
+  state.drawOn=!state.drawOn;
+  stage.classList.toggle("drawing",state.drawOn);
+  this.setAttribute("aria-pressed",state.drawOn?"true":"false");
+  this.textContent=state.drawOn?"그리기 끄기":"그리기 켜기";
+  if(state.drawOn){ video.pause(); toast("영상이 멈췄어요. 화면 위에 바로 그려보세요."); }
+});
+document.querySelectorAll(".tool").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.tool=b.dataset.tool;
+    document.querySelectorAll(".tool").forEach(function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); });
+  });
+});
+function sizeDrawCanvas(){
+  var r=stage.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  drawCanvas.width=Math.max(2,Math.round(r.width*dpr));
+  drawCanvas.height=Math.max(2,Math.round(r.height*dpr));
+  redrawStrokes();
+}
+new ResizeObserver(sizeDrawCanvas).observe(stage);
+function drawStroke(ctx,stroke,W,H){
+  if(!stroke.points.length) return;
+  ctx.strokeStyle=stroke.color; ctx.lineWidth=Math.max(3,W*0.005);
+  ctx.lineCap="round"; ctx.lineJoin="round";
+  var pts=stroke.points.map(function(p){return {x:p.x*W,y:p.y*H};});
+  ctx.beginPath();
+  if(stroke.tool==="circle"&&pts.length>1){
+    var a=pts[0],b=pts[pts.length-1];
+    ctx.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2);
+    ctx.stroke(); return;
+  }
+  ctx.moveTo(pts[0].x,pts[0].y);
+  pts.forEach(function(p){ ctx.lineTo(p.x,p.y); });
+  ctx.stroke();
+  if(stroke.tool==="arrow"&&pts.length>1){
+    var end=pts[pts.length-1], prev=pts[Math.max(0,pts.length-4)];
+    var ang=Math.atan2(end.y-prev.y,end.x-prev.x), len=Math.max(16,W*0.028);
+    ctx.beginPath();
+    ctx.moveTo(end.x,end.y);
+    ctx.lineTo(end.x-len*Math.cos(ang-0.45),end.y-len*Math.sin(ang-0.45));
+    ctx.moveTo(end.x,end.y);
+    ctx.lineTo(end.x-len*Math.cos(ang+0.45),end.y-len*Math.sin(ang+0.45));
+    ctx.stroke();
+  }
+}
+function redrawStrokes(){
+  dctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);
+  state.strokes.forEach(function(s){ drawStroke(dctx,s,drawCanvas.width,drawCanvas.height); });
+  if(state.currentStroke) drawStroke(dctx,state.currentStroke,drawCanvas.width,drawCanvas.height);
+}
+function canvasPos(e){
+  var r=drawCanvas.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height};
+}
+drawCanvas.addEventListener("pointerdown",function(e){
+  if(!state.drawOn) return;
+  drawCanvas.setPointerCapture(e.pointerId);
+  state.currentStroke={tool:state.tool,color:state.color,points:[canvasPos(e)]};
+  redrawStrokes();
+});
+drawCanvas.addEventListener("pointermove",function(e){
+  if(!state.currentStroke) return;
+  var p=canvasPos(e);
+  if(state.tool==="pen") state.currentStroke.points.push(p);
+  else state.currentStroke.points=[state.currentStroke.points[0],p];
+  redrawStrokes();
+});
+function endStroke(){
+  if(!state.currentStroke) return;
+  if(state.currentStroke.points.length>1) state.strokes.push(state.currentStroke);
+  state.currentStroke=null; redrawStrokes();
+}
+drawCanvas.addEventListener("pointerup",endStroke);
+drawCanvas.addEventListener("pointercancel",endStroke);
+$("undoDraw").addEventListener("click",function(){ state.strokes.pop(); redrawStrokes(); });
+$("clearDraw").addEventListener("click",function(){ state.strokes=[]; redrawStrokes(); });
+$("snapshot").addEventListener("click",function(){
+  if(!video.videoWidth){ toast("먼저 영상을 올려주세요."); return; }
+  var scale=Math.min(1,1920/video.videoWidth);
+  var c=document.createElement("canvas");
+  c.width=Math.round(video.videoWidth*scale); c.height=Math.round(video.videoHeight*scale);
+  var ctx=c.getContext("2d");
+  ctx.drawImage(video,0,0,c.width,c.height);
+  state.strokes.forEach(function(s){ drawStroke(ctx,s,c.width,c.height); });
+  ctx.fillStyle="rgba(0,0,0,.55)";
+  ctx.fillRect(0,c.height-44,c.width,44);
+  ctx.fillStyle="#fff"; ctx.font="700 22px Pretendard, sans-serif"; ctx.textAlign="left";
+  ctx.fillText(sport().label+" · "+state.teams.A.name+" "+state.teams.A.score+" : "+state.teams.B.score+" "+state.teams.B.name+" · "+fmt(video.currentTime),16,c.height-15);
+  var a=document.createElement("a");
+  a.href=c.toDataURL("image/png");
+  a.download="장면캡처_"+fmt(video.currentTime).replace(":","-")+".png";
+  a.click();
+  toast("장면 캡처를 저장했어요.");
+});
+
+/* ================= export ================= */
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download=name; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+}
+function summaryText(){
+  var lines=[];
+  lines.push("["+sport().label+" 경기 분석] "+state.teams.A.name+" "+state.teams.A.score+" : "+state.teams.B.score+" "+state.teams.B.name);
+  if(state.fileName) lines.push("영상: "+state.fileName+(video.duration?" ("+fmt(video.duration)+")":""));
+  lines.push("");
+  lines.push("■ 이벤트 통계");
+  sport().tags.forEach(function(tag){
+    var a=state.events.filter(function(e){return e.tagId===tag.id&&e.team==="A";}).length;
+    var b=state.events.filter(function(e){return e.tagId===tag.id&&e.team==="B";}).length;
+    lines.push("- "+tag.label+": "+state.teams.A.name+" "+a+" · "+state.teams.B.name+" "+b);
+  });
+  if(state.highlights.length){
+    lines.push(""); lines.push("■ 하이라이트 후보");
+    state.highlights.forEach(function(h){ lines.push("- "+fmt(h.t)); });
+  }
+  lines.push(""); lines.push("■ 이벤트 타임라인");
+  if(!state.events.length) lines.push("- 기록된 이벤트 없음");
+  state.events.forEach(function(ev){
+    lines.push("- "+fmt(ev.time)+" ["+state.teams[ev.team].name+"] "+ev.label+(ev.player?" · "+ev.player:""));
+  });
+  return lines.join("\n");
+}
+$("exportCsv").addEventListener("click",function(){
+  if(!state.events.length){ toast("내보낼 이벤트가 아직 없어요."); return; }
+  var rows=[["시간","시간(초)","종목","팀","이벤트","선수","득점","위치X","위치Y"]];
+  state.events.forEach(function(ev){
+    rows.push([fmt(ev.time),ev.time.toFixed(1),sport().label,state.teams[ev.team].name,ev.label,ev.player,ev.points||"",
+      ev.pos?ev.pos.x.toFixed(3):"",ev.pos?ev.pos.y.toFixed(3):""]);
+  });
+  var csv="\ufeff"+rows.map(function(r){
+    return r.map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(",");
+  }).join("\r\n");
+  download("경기분석_이벤트.csv",csv,"text/csv;charset=utf-8");
+  toast("CSV 파일을 저장했어요.");
+});
+$("exportReport").addEventListener("click",function(){
+  download("경기분석_리포트.txt",summaryText(),"text/plain;charset=utf-8");
+  toast("분석 리포트를 저장했어요.");
+});
+$("copySummary").addEventListener("click",function(){
+  var text=summaryText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("요약을 복사했어요. 메신저에 붙여넣어 공유하세요."); },
+      function(){ toast("복사에 실패했어요. 리포트 저장을 이용해 주세요."); });
+  }else toast("이 브라우저에서는 복사가 안 돼요. 리포트 저장을 이용해 주세요.");
+});
+
+/* ================= init ================= */
+document.documentElement.style.setProperty("--accent",SPORTS[state.sport].accent);
+syncTeamNames();
+setSport(state.sport);
+drawChart();
+})();
+</script>
+<script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
