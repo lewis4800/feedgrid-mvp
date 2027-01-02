@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>서울 지하철 게임 · Seoul Subway Game</title>
+<meta name="description" content="서울 지하철 게임 · Seoul Subway Game — read station signs, guess the line, find the transfer. A free Korean reading game with 70 real Seoul stations, 9 lines and audio. 10 rounds, no sign-up." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="KoraKit Lab" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/seoul-subway-game.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="서울 지하철 게임 · Seoul Subway Game — read station signs, lines &amp; transfers" />
+<meta property="og:description" content="70 real Seoul subway stations, 9 line colors, transfers and route missions. Free, 10 rounds, audio pronunciation — phone &amp; desktop." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/seoul-subway-game.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/games/og-seoul-subway-game.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="서울 지하철 게임 · Seoul Subway Game | KoraKit Lab" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="서울 지하철 게임 · Seoul Subway Game" />
+<meta name="twitter:description" content="Read station signs, name the line, find the transfer — 70 Seoul stations, free 10-round game with audio." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/games/og-seoul-subway-game.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1526; --bg2:#111d36; --panel:#16233f; --panel2:#1b2a4a;
+    --ink:#f2f5fb; --muted:#9fb0cc; --line:#2a3c63;
+    --accent:#00a84d; --accent-ink:#06280f; --gold:#f5c518; --bad:#ff5a6e; --good:#2ee06f;
+    --sign-bg:#ffffff; --sign-ink:#101828; --sign-sub:#5b6b82;
+    --shadow:0 18px 44px rgba(0,0,0,.42);
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#e8edf5; --bg2:#dde6f2; --panel:#ffffff; --panel2:#f2f5fa;
+      --ink:#13203a; --muted:#5a6c8a; --line:#c9d5e8;
+      --shadow:0 16px 38px rgba(30,50,90,.16);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(0,168,77,.20), transparent 60%),
+      radial-gradient(800px 460px at -10% 110%, rgba(0,165,222,.18), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--ink); min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:18px 16px 40px;position:relative}
+  /* decorative route lines */
+  .routes{position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:0}
+  .routes path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 10;animation:dash 26s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-480}}
+  @media (prefers-reduced-motion: reduce){.routes path{animation:none}}
+  .wrap>*{position:relative;z-index:1}
+
+  /* HUD */
+  .hud{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-bottom:14px}
+  .hud .cell{flex:1 1 0;min-width:74px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center}
+  .hud .k{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+  .hud .v{font-family:Archivo,"Noto Sans KR",sans-serif;font-size:22px;font-weight:800;line-height:1.15}
+  .hud .v small{font-size:13px;color:var(--muted);font-weight:600}
+  .streak-on{color:var(--gold)}
+  .timerbar{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+  .timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),#37d67a);border-radius:99px;transition:width .1s linear}
+  .timerbar.low i{background:linear-gradient(90deg,#e6186c,#ff5a6e)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px 20px}
+  .qtype{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin-bottom:12px}
+  .qtype .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  h1.q{font-size:clamp(21px,5.4vw,28px);line-height:1.35;margin:0 0 6px;font-weight:900}
+  .qsub{color:var(--muted);font-size:14.5px;margin:0 0 18px;line-height:1.55}
+
+  /* station sign plate */
+  .sign{background:var(--sign-bg);color:var(--sign-ink);border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.28);margin:4px 0 20px}
+  .sign .stripe{height:12px}
+  .sign .body{padding:16px 18px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sign .roundel{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:24px}
+  .sign .names{min-width:0}
+  .sign .ko{font-size:clamp(30px,8vw,44px);font-weight:900;line-height:1.1;letter-spacing:-.01em}
+  .sign .en{font-size:16px;color:var(--sign-sub);font-weight:600;margin-top:2px}
+  .sign .chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:13px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+  .chip .n{font-family:Archivo,sans-serif}
+
+  /* route diagram */
+  .route{display:flex;align-items:center;gap:8px;margin:6px 0 20px;flex-wrap:nowrap}
+  .route .stop{flex:1.25 1 0;min-width:0;background:var(--sign-bg);color:var(--sign-ink);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .route .stop .ko{font-size:clamp(16px,4.4vw,23px);font-weight:900;line-height:1.2;word-break:keep-all}
+  .route .stop .en{font-size:11px;color:var(--sign-sub);font-weight:600;margin-top:2px;word-break:keep-all;overflow-wrap:break-word}
+  .route .stop .chip{margin-top:8px;font-size:11.5px;padding:3px 9px}
+  .route .stop.unknown{flex:.75 1 0;border:2.5px dashed var(--muted);background:transparent;color:var(--muted);box-shadow:none}
+  .route .stop.unknown .ko{font-size:26px}
+  .route .arrow{flex:0 0 auto;color:var(--muted);font-size:20px;font-weight:900}
+
+  /* options */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opts.single{grid-template-columns:1fr}
+  @media (max-width:540px){.opts{grid-template-columns:1fr}.opts.lines{grid-template-columns:1fr 1fr}}
+  button{font-family:inherit;cursor:pointer}
+  .opt{
+    min-height:58px;text-align:left;background:var(--panel2);color:var(--ink);
+    border:2px solid var(--line);border-radius:15px;padding:12px 16px;
+    font-size:17px;font-weight:700;line-height:1.35;display:flex;align-items:center;gap:11px;
+    transition:border-color .15s,background .15s,transform .1s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:active:not(:disabled){transform:scale(.985)}
+  .opt:disabled{cursor:default;opacity:.92}
+  .opt .sub{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+  .opt .key{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--muted);font-family:Archivo,sans-serif}
+  .opt.correct{border-color:var(--good);background:rgba(46,224,111,.16)}
+  .opt.wrong{border-color:var(--bad);background:rgba(255,90,110,.15)}
+  .opt.dim{opacity:.45}
+  .linebadge{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:19px}
+
+  /* feedback */
+  .feedback{display:none;margin-top:16px;border-radius:16px;padding:16px 18px;border:1.5px solid var(--line);background:var(--panel2)}
+  .feedback.show{display:block}
+  .feedback .head{font-size:19px;font-weight:900;margin-bottom:5px}
+  .feedback.ok .head{color:var(--good)}
+  .feedback.no .head{color:var(--bad)}
+  .feedback p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+  .feedback p b{color:var(--ink)}
+  .fb-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    min-height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--panel);
+    color:var(--ink);font-size:15.5px;font-weight:800;padding:10px 20px;
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;flex:1 1 auto}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn svg{width:19px;height:19px;flex:0 0 auto}
+
+  /* start / end screens */
+  .hero{text-align:center;padding:8px 4px 2px}
+  .hero .train{width:118px;height:auto;margin:2px auto 4px;display:block}
+  .hero h1{font-size:clamp(30px,8vw,44px);font-weight:900;margin:6px 0 4px;line-height:1.2}
+  .hero .en-title{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--accent);text-transform:uppercase}
+  .hero p.lead{color:var(--muted);font-size:15.5px;line-height:1.7;margin:12px auto 0;max-width:520px}
+  .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0 4px;text-align:left}
+  @media (max-width:540px){.howto{grid-template-columns:1fr}}
+  .howto .h{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .howto .h b{display:block;font-size:15px;margin-bottom:3px}
+  .howto .h span{font-size:13px;color:var(--muted);line-height:1.55;display:block}
+  .diff{display:flex;gap:9px;margin:18px 0 6px}
+  .diff button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:800;font-size:16px;padding:8px 6px}
+  .diff button small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+  .diff button.sel{border-color:var(--accent);background:rgba(0,168,77,.14)}
+  .start-btn{width:100%;min-height:60px;font-size:19px;border-radius:16px;margin-top:14px}
+  .best{color:var(--muted);font-size:13.5px;margin-top:12px;text-align:center}
+  .best b{color:var(--gold)}
+
+  .grade{font-family:Archivo,sans-serif;font-size:96px;font-weight:800;line-height:1;text-align:center;margin:8px 0 2px}
+  .grade-msg{text-align:center;font-size:18px;font-weight:800;margin-bottom:4px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+  .stats .s{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 8px;text-align:center}
+  .stats .k{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+  .stats .v{font-family:Archivo,"Noto Sans KR",sans-serif;font-size:24px;font-weight:800;margin-top:2px}
+  .review{text-align:left;margin:6px 0 4px}
+  .review h3{font-size:16px;margin:14px 0 9px}
+  .review .item{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 14px;margin-bottom:8px;font-size:14px;line-height:1.55}
+  .review .item .x{color:var(--bad);font-weight:900;flex:0 0 auto}
+  .review .item b{font-size:15px}
+  .review .item span{color:var(--muted)}
+  .perfect{text-align:center;color:var(--good);font-weight:800;font-size:16px;margin:14px 0 4px}
+  .hidden{display:none!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* Bilingual hint + KoraKit funnel CTA */
+  .qsub-en{display:block;margin-top:3px;font-size:13px;color:var(--muted);font-weight:600}
+  .kora-cta{margin-top:22px;padding:18px 16px;border-radius:18px;background:var(--panel2);border:1.5px solid var(--line);text-align:left}
+  .kora-cta h3{margin:0 0 4px;font-size:18px;font-weight:900}
+  .kora-cta h3 span{color:var(--muted);font-size:12.5px;font-weight:700;margin-left:4px}
+  .kora-cta .cta-lead{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .kora-cta .cta-lead span{display:block}
+  .kora-cta .cta-list{display:grid;grid-template-columns:1fr;gap:9px}
+  @media(min-width:600px){.kora-cta .cta-list{grid-template-columns:repeat(3,1fr)}}
+  .kora-cta .cta-item{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;background:var(--panel);transition:border-color .12s,transform .12s}
+  .kora-cta .cta-item:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .kora-cta .cta-item .tag{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+  .kora-cta .cta-item b{font-size:14.5px;line-height:1.35}
+  .kora-cta .cta-item .desc{color:var(--muted);font-size:12.5px;line-height:1.45}
+  .kora-cta .cta-item .go{margin-top:auto;padding-top:5px;font-weight:800;color:var(--accent);font-size:13px}
+  .kora-cta .cta-kit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#0e8e63);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(0,168,77,.3)}
+  .kora-cta .cta-kit:hover{filter:brightness(1.06)}
+  .kora-cta .cta-kit .kit-t{flex:1;min-width:190px}
+  .kora-cta .cta-kit b{display:block;font-size:15px}
+  .kora-cta .cta-kit .kit-s{font-size:12.5px;opacity:.94;line-height:1.45}
+  .kora-cta .cta-kit .price{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;white-space:nowrap}
+  .kora-cta .cta-kit .go{font-weight:800;font-size:13px;white-space:nowrap}
+  .kora-cta .cta-more{margin:12px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .kora-cta .cta-more a{color:var(--accent);font-weight:800;text-decoration:none}
+  .kora-cta .cta-more a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<svg class="routes" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-40 620 C 260 620, 340 300, 640 300 S 1040 140, 1260 140" stroke="#00a84d"/>
+  <path d="M-40 180 C 300 180, 420 520, 760 520 S 1080 680, 1260 680" stroke="#ef7c1c"/>
+  <path d="M180 -40 C 180 260, 520 340, 520 840" stroke="#00a5de"/>
+  <path d="M980 -40 C 980 300, 700 420, 700 840" stroke="#996cac"/>
+</svg>
+
+<div class="wrap">
+  <!-- HUD -->
+  <div class="hud hidden" id="hud">
+    <div class="cell"><div class="k">라운드 ROUND</div><div class="v"><span id="hud-round">1</span><small> / 10</small></div></div>
+    <div class="cell"><div class="k">점수 SCORE</div><div class="v" id="hud-score">0</div></div>
+    <div class="cell"><div class="k">연속 정답 STREAK</div><div class="v" id="hud-streak">0</div></div>
+    <div class="cell"><div class="k">남은 시간 TIME</div><div class="v"><span id="hud-time">15</span><small>초 s</small></div></div>
+  </div>
+  <div class="timerbar hidden" id="timerbar"><i id="timerfill"></i></div>
+
+  <!-- START -->
+  <section class="card" id="screen-start">
+    <div class="hero">
+      <svg class="train" viewBox="0 0 160 92" aria-hidden="true">
+        <rect x="14" y="10" width="132" height="56" rx="14" fill="#00a84d"/>
+        <rect x="14" y="40" width="132" height="8" fill="#0d7a39"/>
+        <rect x="26" y="20" width="30" height="16" rx="4" fill="#dff5e6"/>
+        <rect x="65" y="20" width="30" height="16" rx="4" fill="#dff5e6"/>
+        <rect x="104" y="20" width="30" height="16" rx="4" fill="#dff5e6"/>
+        <circle cx="34" cy="57" r="4.5" fill="#fff3b0"/>
+        <circle cx="126" cy="57" r="4.5" fill="#fff3b0"/>
+        <circle cx="80" cy="57" r="9" fill="#fff"/>
+        <text x="80" y="62" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#00a84d">2</text>
+        <path d="M34 66 L24 84 M126 66 L136 84 M10 86 H150" stroke="#8fa5c4" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="46" cy="74" r="5" fill="#33415c"/><circle cx="114" cy="74" r="5" fill="#33415c"/>
+      </svg>
+      <div class="en-title">Seoul Subway Game</div>
+      <h1>서울 지하철 게임</h1>
+      <p class="lead">역 간판을 읽고, 노선을 맞히고, 환승역에서 갈아타세요.<br>
+      10라운드를 완주하면 서울 지하철 마스터!<br>
+      <span style="font-size:13.5px">Read station signs, name the line, and find your transfer — 10 rounds to Seoul subway master!</span></p>
+    </div>
+
+    <div class="howto">
+      <div class="h"><b>역 이름 읽기</b><span>한글 간판을 보고 영어 이름을 골라요. Read the Hangul sign.</span></div>
+      <div class="h"><b>노선 · 환승 맞히기</b><span>이 역은 몇 호선? 두 노선이 만나는 역은? Lines &amp; transfers.</span></div>
+      <div class="h"><b>길찾기 미션</b><span>출발역에서 목적지까지, 어디서 갈아탈까요? Plan your route.</span></div>
+    </div>
+
+    <div class="diff" role="group" aria-label="난이도 선택 · Choose difficulty">
+      <button type="button" data-diff="easy">쉬움 Easy<small>20초 · 20s a round</small></button>
+      <button type="button" data-diff="normal" class="sel">보통 Normal<small>15초 · 15s a round</small></button>
+      <button type="button" data-diff="hard">어려움 Hard<small>10초 · 1.5× score</small></button>
+    </div>
+
+    <button type="button" class="btn primary start-btn" id="btn-start">출발! Start</button>
+    <div class="best hidden" id="best-line">이번 세션 최고 기록 <b id="best-score">0</b>점</div>
+  </section>
+
+  <!-- GAME -->
+  <section class="card hidden" id="screen-game">
+    <div class="qtype"><span class="dot"></span><span id="q-type-label">역 이름 읽기</span></div>
+    <h1 class="q" id="q-title"></h1>
+    <p class="qsub" id="q-sub"></p>
+    <div id="q-visual"></div>
+    <div class="opts" id="q-opts"></div>
+    <div class="feedback" id="feedback" aria-live="polite">
+      <div class="head" id="fb-head"></div>
+      <p id="fb-body"></p>
+      <div class="fb-actions">
+        <button type="button" class="btn" id="btn-speak">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          발음 듣기 Listen
+        </button>
+        <button type="button" class="btn primary" id="btn-next">다음 역으로 → Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="card hidden" id="screen-end">
+    <div class="en-title" style="text-align:center;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--accent)">FINISH · 종착역</div>
+    <div class="grade" id="end-grade">S</div>
+    <div class="grade-msg" id="end-msg"></div>
+    <div class="stats">
+      <div class="s"><div class="k">최종 점수 · FINAL SCORE</div><div class="v" id="end-score">0</div></div>
+      <div class="s"><div class="k">정답 · CORRECT</div><div class="v" id="end-correct">0/10</div></div>
+      <div class="s"><div class="k">최고 연속 · BEST STREAK</div><div class="v" id="end-streak">0</div></div>
+    </div>
+    <!-- KoraKit funnel CTA -->
+    <div class="kora-cta" id="cta-learn">
+      <h3>더 배우고 싶다면? <span>Keep learning — 3 free downloads</span></h3>
+      <p class="cta-lead">역 간판을 읽었으니 이제 한글을 떼 볼까요? 아래 3가지는 전부 무료예요.<br>
+      <span lang="en">Read the station signs — now learn the letters. All three are free: enter your email on Gumroad and they're yours in seconds.</span></p>
+      <div class="cta-list">
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/hangul-cheat-sheet-free?utm_source=seoul_subway_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/seoul-subway-game/cta-cheatsheet" data-goatcounter-title="Seoul Subway Game — free Hangul Cheat Sheet">
+          <span class="tag">Free · 1 page</span>
+          <b>Hangul Cheat Sheet</b>
+          <span class="desc">All 40 letters, 7 final sounds and 12 Seoul phrases on one printable page.</span>
+          <span class="go">Get it free →</span>
+        </a>
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/seoul-sign-hunt?utm_source=seoul_subway_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/seoul-subway-game/cta-signhunt" data-goatcounter-title="Seoul Subway Game — free Seoul Sign Hunt PDF">
+          <span class="tag">Free · 2-page PDF</span>
+          <b>Seoul Sign Hunt</b>
+          <span class="desc">A printable reading game with 12 real Seoul signs — keep playing offline.</span>
+          <span class="go">Get it free →</span>
+        </a>
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/korean-anki-sample-50?utm_source=seoul_subway_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/seoul-subway-game/cta-anki" data-goatcounter-title="Seoul Subway Game — free Korean Anki 50 deck">
+          <span class="tag">Free · Anki .apkg</span>
+          <b>Korean Anki Deck — 50 words</b>
+          <span class="desc">A free 50-card sample deck to lock the station words into memory.</span>
+          <span class="go">Get it free →</span>
+        </a>
+      </div>
+      <a class="cta-kit" href="https://www.etsy.com/listing/4649391829?utm_source=seoul_subway_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/seoul-subway-game/cta-etsy-kit" data-goatcounter-title="Seoul Subway Game — Hangul Master Kit Etsy $7.90">
+        <span class="kit-t">
+          <b>Go all the way — Hangul &amp; Essential Korean Master Kit</b>
+          <span class="kit-s">한글 마스터 키트 · 24-page workbook, 40 cut-out flashcards, 60 Seoul phrases</span>
+        </span>
+        <span class="price">$7.90</span>
+        <span class="go">Etsy에서 보기 →</span>
+      </a>
+      <p class="cta-more">🎮 무료 한글 게임 더 보기 · More free Korean games:
+        <a href="https://lewis4800.github.io/feedgrid-mvp/hangul-sign-game.html" target="_blank" rel="noopener">한글 간판 게임</a> ·
+        <a href="https://lewis4800.github.io/feedgrid-mvp/korean-food-game.html" target="_blank" rel="noopener">한국 음식 게임</a> ·
+        <a href="https://lewis4800.github.io/feedgrid-mvp/hangul-jamo-game.html" target="_blank" rel="noopener">한글 자모 게임</a>
+      </p>
+    </div>
+    <div id="end-review"></div>
+    <button type="button" class="btn primary start-btn" id="btn-again">다시 출발하기 Play again</button>
+    <button type="button" class="btn" id="btn-home" style="width:100%;margin-top:9px">난이도 바꾸기 · Change difficulty</button>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var LINES = {
+    1:{color:"#0052a4", ko:"1호선"},
+    2:{color:"#00a84d", ko:"2호선"},
+    3:{color:"#ef7c1c", ko:"3호선"},
+    4:{color:"#00a5de", ko:"4호선"},
+    5:{color:"#996cac", ko:"5호선"},
+    6:{color:"#cd7c2f", ko:"6호선"},
+    7:{color:"#747f00", ko:"7호선"},
+    8:{color:"#e6186c", ko:"8호선"},
+    9:{color:"#a08c5a", ko:"9호선"}
+  };
+
+  /* ko, en, lines, hint(English landmark note) */
+  var ST = [
+    ["서울역","Seoul Station",[1,4],"KTX trains depart from here"],
+    ["시청","City Hall",[1,2],"Seoul City Hall and Deoksugung Palace"],
+    ["종로3가","Jongno 3-ga",[1,3,5],"Near Insadong and Jongmyo Shrine"],
+    ["동대문","Dongdaemun",[1,4],"The Great East Gate"],
+    ["청량리","Cheongnyangni",[1],"Trains to Gangneung and the east coast"],
+    ["용산","Yongsan",[1],"ITX trains and electronics market"],
+    ["영등포","Yeongdeungpo",[1],""],
+    ["구로","Guro",[1],""],
+    ["노량진","Noryangjin",[1,9],"Famous fish market"],
+    ["금정","Geumjeong",[1,4],"Gateway to Anyang and Gunpo"],
+    ["가산디지털단지","Gasan Digital Complex",[1,7],"Outlet malls and IT offices"],
+    ["신도림","Sindorim",[1,2],"Busy transfer in the southwest"],
+    ["을지로3가","Euljiro 3-ga",[2,3],"Hip cafes in old printing alleys"],
+    ["을지로4가","Euljiro 4-ga",[2,5],"Lighting and tile shops"],
+    ["동대문역사문화공원","Dongdaemun History & Culture Park",[2,4,5],"DDP, the silver spaceship-like building"],
+    ["왕십리","Wangsimni",[2,5],"Big transfer hub in the east"],
+    ["성수","Seongsu",[2],"Seoul's Brooklyn: cafes and pop-ups"],
+    ["건대입구","Konkuk University",[2,7],"Student nightlife and lamb skewers"],
+    ["잠실","Jamsil",[2,8],"Lotte World Tower and the lake"],
+    ["종합운동장","Sports Complex",[2,9],"Olympic stadium and baseball"],
+    ["삼성","Samseong",[2],"COEX mall and Starfield Library"],
+    ["선릉","Seolleung",[2],"Royal tombs among office towers"],
+    ["역삼","Yeoksam",[2],""],
+    ["강남","Gangnam",[2],"Yes, that Gangnam"],
+    ["교대","Seoul Nat'l Univ. of Education",[2,3],""],
+    ["서초","Seocho",[2],""],
+    ["사당","Sadang",[2,4],"Gateway to southern Seoul"],
+    ["신림","Sillim",[2],"Sundae Town alley"],
+    ["대림","Daerim",[2,7],""],
+    ["영등포구청","Yeongdeungpo-gu Office",[2,5],""],
+    ["당산","Dangsan",[2,9],"Han River bridge views"],
+    ["합정","Hapjeong",[2,6],"Next door to Hongdae, a bit calmer"],
+    ["홍대입구","Hongik University",[2],"Hongdae: busking, clubs, street fashion"],
+    ["신촌","Sinchon",[2],"Yonsei and Ewha student area"],
+    ["이대","Ewha Womans University",[2],"Famous campus valley building"],
+    ["경복궁","Gyeongbokgung Palace",[3],"The main royal palace"],
+    ["안국","Anguk",[3],"Bukchon Hanok Village"],
+    ["충무로","Chungmuro",[3,4],"Old film district, pet shops"],
+    ["약수","Yaksu",[3,6],""],
+    ["고속터미널","Express Bus Terminal",[3,7,9],"Buses to every corner of Korea"],
+    ["남부터미널","Nambu Bus Terminal",[3],"Seoul Arts Center nearby"],
+    ["양재","Yangjae",[3],"Citizen's Forest park"],
+    ["가락시장","Garak Market",[3,8],"Korea's biggest produce market"],
+    ["수서","Suseo",[3],"SRT high-speed trains"],
+    ["명동","Myeongdong",[4],"Shopping and street food heaven"],
+    ["이촌","Ichon",[4],"National Museum of Korea"],
+    ["동작","Dongjak",[4,9],"Seoul National Cemetery"],
+    ["이수","Isu",[4,7],""],
+    ["노원","Nowon",[4,7],"Northeast Seoul hub"],
+    ["광화문","Gwanghwamun",[5],"The palace gate and big plaza"],
+    ["공덕","Gongdeok",[5,6],"Jokbal (pig's trotter) alley"],
+    ["마포","Mapo",[5],"BBQ street by the river"],
+    ["여의도","Yeouido",[5,9],"Finance district, cherry blossoms"],
+    ["군자","Gunja",[5,7],""],
+    ["천호","Cheonho",[5,8],""],
+    ["김포공항","Gimpo Int'l Airport",[5,9],"Domestic flights and Jeju trips"],
+    ["상수","Sangsu",[6],"Indie cafes near Hongdae"],
+    ["망원","Mangwon",[6],"Mangwon Market and Han River park"],
+    ["월드컵경기장","World Cup Stadium",[6],"2002 World Cup stadium"],
+    ["디지털미디어시티","Digital Media City",[6],"TV studios and media companies"],
+    ["이태원","Itaewon",[6],"International food and nightlife"],
+    ["한강진","Hangangjin",[6],"Hannam-dong galleries"],
+    ["어린이대공원","Children's Grand Park",[7],"Zoo and amusement park"],
+    ["석촌","Seokchon",[8,9],"Seokchon Lake, cherry blossoms"],
+    ["몽촌토성","Mongchontoseong",[8],"Olympic Park gate"],
+    ["복정","Bokjeong",[8],"Toward Seongnam"],
+    ["신논현","Sinnonhyeon",[9],"Gangnam nightlife, north end"],
+    ["언주","Eonju",[9],""],
+    ["선정릉","Seonjeongneung",[9],"Two royal tombs in Gangnam"],
+    ["봉은사","Bongeunsa",[9],"A temple across from COEX"]
+  ].map(function(a){ return {ko:a[0], en:a[1], lines:a[2], hint:a[3]}; });
+
+  var BY_KO = {};
+  ST.forEach(function(s){ BY_KO[s.ko] = s; });
+
+  /* verified adjacent pairs: [stationA, stationB, line] */
+  var ADJ = [
+    ["서울역","시청",1],["용산","노량진",1],["영등포","신도림",1],["신도림","구로",1],["구로","가산디지털단지",1],
+    ["을지로3가","을지로4가",2],["을지로4가","동대문역사문화공원",2],["성수","건대입구",2],
+    ["삼성","종합운동장",2],["선릉","삼성",2],["역삼","선릉",2],["강남","역삼",2],["교대","강남",2],
+    ["서초","교대",2],["당산","영등포구청",2],["합정","당산",2],["홍대입구","합정",2],
+    ["신촌","홍대입구",2],["이대","신촌",2],
+    ["경복궁","안국",3],["안국","종로3가",3],["종로3가","을지로3가",3],["을지로3가","충무로",3],
+    ["고속터미널","교대",3],["교대","남부터미널",3],["남부터미널","양재",3],["수서","가락시장",3],
+    ["동대문","동대문역사문화공원",4],["동대문역사문화공원","충무로",4],["충무로","명동",4],
+    ["이촌","동작",4],["동작","이수",4],["이수","사당",4],
+    ["광화문","종로3가",5],["종로3가","을지로4가",5],["을지로4가","동대문역사문화공원",5],["공덕","마포",5],
+    ["합정","상수",6],["망원","합정",6],["월드컵경기장","디지털미디어시티",6],["이태원","한강진",6],
+    ["군자","어린이대공원",7],["어린이대공원","건대입구",7],
+    ["잠실","몽촌토성",8],
+    ["신논현","언주",9],["언주","선정릉",9],["봉은사","종합운동장",9]
+  ];
+
+  var DIFFS = {
+    easy:  {time:20, mult:1},
+    normal:{time:15, mult:1},
+    hard:  {time:10, mult:1.5}
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var diff = "normal";
+  var bestScore = 0;
+  var state = null;
+  var timerId = null;
+
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+    return a;
+  }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function sample(a,n){ return shuffle(a).slice(0,n); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  function chipHTML(line){
+    return '<span class="chip" style="background:'+LINES[line].color+'"><span class="n">'+line+'</span>호선</span>';
+  }
+  function signHTML(st, opts){
+    opts = opts || {};
+    var main = st.lines[0];
+    var stripe = opts.hideLine ? "#8fa5c4" : LINES[main].color;
+    var roundel = opts.hideLine
+      ? '<div class="roundel" style="background:#8fa5c4">?</div>'
+      : '<div class="roundel" style="background:'+LINES[main].color+'">'+main+'</div>';
+    var chips = opts.hideLine ? "" :
+      '<div class="chips">'+st.lines.map(chipHTML).join("")+'</div>';
+    var en = opts.hideEn ? "" : '<div class="en">'+esc(st.en)+'</div>';
+    return '<div class="sign"><div class="stripe" style="background:'+stripe+'"></div>'+
+      '<div class="body">'+roundel+'<div class="names"><div class="ko">'+esc(st.ko)+'</div>'+en+'</div>'+chips+'</div></div>';
+  }
+
+  /* ---------- question generators ---------- */
+  /* each returns {type,label,title,sub,visual,options:[{html,value}],correct:[values],explain,speak,review} */
+
+  function genRead(used){
+    var st = pick(ST.filter(function(s){ return !used[s.ko]; }));
+    used[st.ko] = 1;
+    var wrong = sample(ST.filter(function(s){ return s.ko!==st.ko; }), 3);
+    var options = shuffle([st].concat(wrong)).map(function(s){
+      return {html:'<span>'+esc(s.en)+'</span>', value:s.ko};
+    });
+    return {
+      type:"read", label:"역 이름 읽기 · Read the sign",
+      title:"이 역의 영어 이름은?",
+      sub:"한글 간판을 읽고 알맞은 영어 이름을 고르세요.",
+      subEn:"What's this station's English name? Read the Hangul sign and pick the right English name.",
+      visual: signHTML(st,{hideEn:true}),
+      options:options, correct:[st.ko], speak:st.ko,
+      explain:"<b>"+esc(st.ko)+"</b> = <b>"+esc(st.en)+"</b> · "+st.lines.map(function(l){return LINES[l].ko;}).join(", ")+(st.hint ? "<br>"+esc(st.hint) : ""),
+      review: st.ko+" ("+st.en+")"
+    };
+  }
+
+  function genSign(used){
+    var st = pick(ST.filter(function(s){ return !used[s.ko]; }));
+    used[st.ko] = 1;
+    var wrong = sample(ST.filter(function(s){ return s.ko!==st.ko; }), 3);
+    var options = shuffle([st].concat(wrong)).map(function(s){
+      return {html:'<span>'+esc(s.ko)+'<span class="sub">'+s.lines.map(function(l){return LINES[l].ko;}).join(" · ")+'</span></span>', value:s.ko};
+    });
+    return {
+      type:"sign", label:"간판 찾기 · Find the sign",
+      title:"“"+st.en+"” 역 간판은 어느 것?",
+      sub:"서울 지하철에서 이 역을 찾으려면 어떤 한글 간판을 봐야 할까요?",
+      subEn:"Which Hangul sign should you look for to find this station?",
+      visual: signHTML(st,{hideLine:false}).replace(esc(st.ko),"???"),
+      options:options, correct:[st.ko], speak:st.ko,
+      explain:"<b>"+esc(st.en)+"</b>의 한글 간판은 <b>"+esc(st.ko)+"</b>예요."+(st.hint ? "<br>"+esc(st.hint) : ""),
+      review: st.en+" → "+st.ko
+    };
+  }
+
+  function genLine(used){
+    var st = pick(ST.filter(function(s){ return !used[s.ko]; }));
+    used[st.ko] = 1;
+    var correctLine = pick(st.lines);
+    var others = sample([1,2,3,4,5,6,7,8,9].filter(function(l){ return st.lines.indexOf(l)<0; }), 3);
+    var options = shuffle([correctLine].concat(others)).map(function(l){
+      return {html:'<span class="linebadge" style="background:'+LINES[l].color+'">'+l+'</span><span>'+LINES[l].ko+'<span class="sub">Line '+l+'</span></span>', value:"L"+l};
+    });
+    return {
+      type:"line", label:"노선 맞히기 · Which line?", linesGrid:true,
+      title: st.ko+"역은 몇 호선?",
+      sub:"간판의 색이 가려졌어요. 이 역을 지나는 노선을 고르세요.",
+      subEn:"The line color is hidden — which line passes through this station?",
+      visual: signHTML(st,{hideLine:true}),
+      options:options, correct:["L"+correctLine], speak:st.ko,
+      explain:"<b>"+esc(st.ko)+"</b>("+esc(st.en)+")은 <b>"+st.lines.map(function(l){return LINES[l].ko;}).join(", ")+"</b>"+(st.lines.length>1?"이 지나는 환승역이에요.":"이에요.")+(st.hint ? "<br>"+esc(st.hint) : ""),
+      review: st.ko+" = "+st.lines.map(function(l){return LINES[l].ko;}).join(", ")
+    };
+  }
+
+  function genTransfer(used){
+    var hubs = ST.filter(function(s){ return s.lines.length>=2 && !used[s.ko]; });
+    var st = pick(hubs);
+    used[st.ko] = 1;
+    var pair = sample(st.lines, 2);
+    var isValid = function(s){ return s.lines.indexOf(pair[0])>=0 && s.lines.indexOf(pair[1])>=0; };
+    var wrong = sample(ST.filter(function(s){ return !isValid(s); }), 3);
+    var options = shuffle([st].concat(wrong)).map(function(s){
+      return {html:'<span>'+esc(s.ko)+'<span class="sub">'+esc(s.en)+'</span></span>', value:s.ko};
+    });
+    var correct = options.filter(function(o){ return isValid(BY_KO[o.value]); }).map(function(o){ return o.value; });
+    var visual = '<div class="route">'+
+      '<div class="stop"><div class="ko" style="color:'+LINES[pair[0]].color+'">'+pair[0]+'호선</div><div class="en">Line '+pair[0]+'</div></div>'+
+      '<div class="arrow">⇄</div>'+
+      '<div class="stop unknown"><div class="ko">?</div><div class="en">환승역 · Transfer</div></div>'+
+      '<div class="arrow">⇄</div>'+
+      '<div class="stop"><div class="ko" style="color:'+LINES[pair[1]].color+'">'+pair[1]+'호선</div><div class="en">Line '+pair[1]+'</div></div></div>';
+    return {
+      type:"transfer", label:"환승역 찾기 · Transfer station",
+      title: pair[0]+"호선과 "+pair[1]+"호선이 만나는 역은?",
+      sub:"두 노선 사이를 갈아탈 수 있는 환승역을 고르세요.",
+      subEn:"Which station connects Line "+pair[0]+" and Line "+pair[1]+"?",
+      visual: visual,
+      options:options, correct:correct, speak:st.ko,
+      explain:"<b>"+esc(st.ko)+"</b>("+esc(st.en)+")에서 "+pair[0]+"호선과 "+pair[1]+"호선을 갈아탈 수 있어요.",
+      review: pair[0]+"호선 ⇄ "+pair[1]+"호선 = "+st.ko
+    };
+  }
+
+  function neighborsOf(ko, line){
+    var out = [];
+    ADJ.forEach(function(p){
+      if(p[2]!==line) return;
+      if(p[0]===ko) out.push(p[1]);
+      if(p[1]===ko) out.push(p[0]);
+    });
+    return out;
+  }
+
+  function genNeighbor(used){
+    var pair = pick(ADJ);
+    var focus = BY_KO[pair[0]], line = pair[2];
+    var correctKos = neighborsOf(focus.ko, line);
+    var pool = ST.filter(function(s){
+      return s.lines.indexOf(line)>=0 && s.ko!==focus.ko && correctKos.indexOf(s.ko)<0;
+    });
+    var wrong = sample(pool, 3);
+    var options = shuffle([BY_KO[pair[1]]].concat(wrong)).map(function(s){
+      return {html:'<span>'+esc(s.ko)+'<span class="sub">'+esc(s.en)+'</span></span>', value:s.ko};
+    });
+    used[focus.ko] = 1;
+    var visual = '<div class="route">'+
+      '<div class="stop"><div class="ko">'+esc(focus.ko)+'</div><div class="en">'+esc(focus.en)+'</div>'+chipHTML(line)+'</div>'+
+      '<div class="arrow">→</div>'+
+      '<div class="stop unknown"><div class="ko">?</div><div class="en">Next station</div></div></div>';
+    return {
+      type:"neighbor", label:"다음 역 찾기 · Next station",
+      title: focus.ko+"역 바로 옆 역은?",
+      sub: line+"호선에서 "+focus.ko+"역과 바로 붙어 있는 역을 고르세요. (어느 방향이든 좋아요)",
+      subEn:"Which station is right next to "+focus.en+" on Line "+line+"? (either direction is fine)",
+      visual: visual,
+      options:options, correct:correctKos, speak:focus.ko,
+      explain:"<b>"+esc(focus.ko)+"</b>의 "+line+"호선 이웃 역은 <b>"+correctKos.join(", ")+"</b>예요.",
+      review: focus.ko+" ("+line+"호선) 이웃 = "+correctKos.join(", ")
+    };
+  }
+
+  function genRoute(used){
+    for(var tries=0; tries<200; tries++){
+      var start = pick(ST), dest = pick(ST);
+      if(start.ko===dest.ko) continue;
+      var shared = start.lines.filter(function(l){ return dest.lines.indexOf(l)>=0; });
+      if(shared.length) continue; /* need a transfer */
+      var transfers = ST.filter(function(s){
+        return s.ko!==start.ko && s.ko!==dest.ko &&
+          s.lines.some(function(l){ return start.lines.indexOf(l)>=0; }) &&
+          s.lines.some(function(l){ return dest.lines.indexOf(l)>=0; });
+      });
+      if(!transfers.length) continue;
+      var correctSt = pick(transfers);
+      var wrongPool = ST.filter(function(s){
+        return s.ko!==start.ko && s.ko!==dest.ko && transfers.indexOf(s)<0;
+      });
+      var wrong = sample(wrongPool, 3);
+      var options = shuffle([correctSt].concat(wrong)).map(function(s){
+        return {html:'<span>'+esc(s.ko)+'<span class="sub">'+esc(s.en)+' · '+s.lines.map(function(l){return l+"호선";}).join(" ")+'</span></span>', value:s.ko};
+      });
+      var correct = options.filter(function(o){ return transfers.indexOf(BY_KO[o.value])>=0; }).map(function(o){ return o.value; });
+      used[start.ko] = 1; used[dest.ko] = 1;
+      function stopHTML(st){
+        return '<div class="stop"><div class="ko">'+esc(st.ko)+'</div><div class="en">'+esc(st.en)+'</div>'+
+          st.lines.map(chipHTML).join(" ")+'</div>';
+      }
+      var visual = '<div class="route">'+stopHTML(start)+
+        '<div class="arrow">→</div>'+
+        '<div class="stop unknown"><div class="ko">?</div><div class="en">Transfer</div></div>'+
+        '<div class="arrow">→</div>'+stopHTML(dest)+'</div>';
+      return {
+        type:"route", label:"길찾기 미션 · Plan the route",
+        title: start.ko+"에서 "+dest.ko+"까지, 어디서 갈아탈까요?",
+        sub:"한 번만 갈아타서 갈 수 있는 환승역을 고르세요.",
+        subEn:"From "+start.en+" to "+dest.en+", where do you transfer? Pick a station where one transfer gets you there.",
+        visual: visual,
+        options:options, correct:correct, speak:correctSt.ko,
+        explain:"<b>"+esc(start.ko)+"</b>에서 출발해 <b>"+esc(correctSt.ko)+"</b>("+esc(correctSt.en)+")에서 갈아타면 <b>"+esc(dest.ko)+"</b>까지 갈 수 있어요.",
+        review: start.ko+" → "+dest.ko+" 환승: "+correctSt.ko
+      };
+    }
+    return genRead(used);
+  }
+
+  function buildQuestions(){
+    var gens = [genRead, genLine, genTransfer, genNeighbor, genRoute,
+                genSign, genRead, genLine, genTransfer, genNeighbor];
+    gens = shuffle(gens.slice(0,5)).concat(shuffle(gens.slice(5)));
+    var used = {};
+    return gens.map(function(g){ return g(used); });
+  }
+
+  /* ---------- game flow ---------- */
+  function show(id){
+    ["screen-start","screen-game","screen-end"].forEach(function(s){
+      $(s).classList.toggle("hidden", s!==id);
+    });
+    var inGame = id==="screen-game";
+    $("hud").classList.toggle("hidden", !inGame);
+    $("timerbar").classList.toggle("hidden", !inGame);
+  }
+
+  function startGame(){
+    state = {
+      round:0, score:0, streak:0, bestStreak:0, correctCount:0,
+      questions:buildQuestions(), answered:false, wrong:[],
+      timeLeft:DIFFS[diff].time, totalTime:DIFFS[diff].time
+    };
+    show("screen-game");
+    renderQuestion();
+  }
+
+  function updateHUD(){
+    $("hud-round").textContent = Math.min(state.round+1, 10);
+    $("hud-score").textContent = state.score;
+    var st = $("hud-streak");
+    st.textContent = state.streak;
+    st.className = "v" + (state.streak>=3 ? " streak-on" : "");
+    $("hud-time").textContent = Math.ceil(state.timeLeft);
+    var pct = Math.max(0, state.timeLeft/state.totalTime*100);
+    $("timerfill").style.width = pct + "%";
+    $("timerbar").classList.toggle("low", state.timeLeft<=4);
+  }
+
+  function startTimer(){
+    stopTimer();
+    var last = Date.now();
+    timerId = setInterval(function(){
+      var now = Date.now();
+      state.timeLeft -= (now-last)/1000;
+      last = now;
+      if(state.timeLeft<=0){
+        state.timeLeft = 0;
+        updateHUD();
+        answer(null);
+        return;
+      }
+      updateHUD();
+    }, 100);
+  }
+  function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+
+  function renderQuestion(){
+    var q = state.questions[state.round];
+    state.answered = false;
+    state.timeLeft = state.totalTime = DIFFS[diff].time;
+    $("q-type-label").textContent = q.label;
+    $("q-title").textContent = q.title;
+    $("q-sub").innerHTML = esc(q.sub) + (q.subEn ? '<span class="qsub-en" lang="en">' + esc(q.subEn) + "</span>" : "");
+    $("q-visual").innerHTML = q.visual;
+    var opts = $("q-opts");
+    opts.className = "opts" + (q.linesGrid ? " lines" : "");
+    opts.innerHTML = "";
+    q.options.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerHTML = '<span class="key">'+(i+1)+'</span>' + o.html;
+      b.addEventListener("click", function(){ answer(o.value); });
+      opts.appendChild(b);
+    });
+    $("feedback").className = "feedback";
+    updateHUD();
+    startTimer();
+  }
+
+  function answer(value){
+    if(!state || state.answered) return;
+    state.answered = true;
+    stopTimer();
+    var q = state.questions[state.round];
+    var isCorrect = value!==null && q.correct.indexOf(value)>=0;
+    var gained = 0;
+    if(isCorrect){
+      state.streak++;
+      state.bestStreak = Math.max(state.bestStreak, state.streak);
+      state.correctCount++;
+      var timeBonus = Math.round(state.timeLeft/state.totalTime*50);
+      var streakBonus = Math.min(state.streak-1, 5)*10;
+      gained = Math.round((100 + timeBonus + streakBonus) * DIFFS[diff].mult);
+      state.score += gained;
+    } else {
+      state.streak = 0;
+      state.wrong.push(q);
+    }
+    /* paint options */
+    var buttons = $("q-opts").children;
+    for(var i=0;i<buttons.length;i++){
+      var v = q.options[i].value;
+      buttons[i].disabled = true;
+      if(q.correct.indexOf(v)>=0) buttons[i].classList.add("correct");
+      else if(v===value) buttons[i].classList.add("wrong");
+      else buttons[i].classList.add("dim");
+    }
+    var fb = $("feedback");
+    fb.className = "feedback show " + (isCorrect ? "ok" : "no");
+    $("fb-head").textContent = isCorrect
+      ? pick(["정답! +"+gained+"점 · Correct!","맞았어요! +"+gained+"점 · Nice!","완벽해요! +"+gained+"점 · Perfect!"])
+      : (value===null ? "시간 초과! 열차가 떠났어요 · Time's up!" : "아쉬워요, 다른 역이에요 · Not quite!");
+    $("fb-body").innerHTML = q.explain;
+    $("btn-next").textContent = state.round>=9 ? "종착역 도착 → Finish" : "다음 역으로 → Next";
+    updateHUD();
+    $("btn-next").focus({preventScroll:true});
+  }
+
+  function next(){
+    if(state.round>=9){ endGame(); return; }
+    state.round++;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function endGame(){
+    stopTimer();
+    if(state.score>bestScore){
+      bestScore = state.score;
+      $("best-score").textContent = bestScore;
+      $("best-line").classList.remove("hidden");
+    }
+    var acc = state.correctCount;
+    var grade, msg, color;
+    if(acc>=10){ grade="S"; msg="서울 지하철 마스터! 환승도 척척이에요. · Seoul subway master!"; color="var(--gold)"; }
+    else if(acc>=8){ grade="A"; msg="거의 다 왔어요. 서울 시민 수준! · Almost there — you ride like a local!"; color="var(--good)"; }
+    else if(acc>=6){ grade="B"; msg="길 찾기는 문제없겠어요. · You can find your way around."; color="#00a5de"; }
+    else if(acc>=4){ grade="C"; msg="조금만 더 타 보면 익숙해져요. · A few more rides and you'll know it."; color="#ef7c1c"; }
+    else { grade="D"; msg="괜찮아요, 지하철은 매일 다니니까요. · Everyone starts somewhere."; color="var(--bad)"; }
+    $("end-grade").textContent = grade;
+    $("end-grade").style.color = color;
+    $("end-msg").textContent = msg;
+    $("end-score").textContent = state.score;
+    $("end-correct").textContent = acc + "/10";
+    $("end-streak").textContent = state.bestStreak;
+    var rev = $("end-review");
+    if(state.wrong.length===0){
+      rev.innerHTML = '<div class="perfect">전 라운드 정답! 복습할 역이 없어요.<br><span lang="en" style="font-weight:700;font-size:13.5px">Perfect round — no stations to review.</span></div>';
+    } else {
+      rev.innerHTML = '<div class="review"><h3>복습 노선도 · 틀린 역 다시 보기 <span style="color:var(--muted);font-size:13px;font-weight:700">Review missed stations</span></h3>' +
+        state.wrong.map(function(q){
+          return '<div class="item"><span class="x">✕</span><div><b>'+esc(q.review)+'</b><br><span>'+q.explain.replace(/<br>/g," · ").replace(/<[^>]+>/g,"")+'</span></div></div>';
+        }).join("") + '</div>';
+    }
+    show("screen-end");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function speak(text){
+    try{
+      if(!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = 0.85;
+      var voices = window.speechSynthesis.getVoices();
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].lang && voices[i].lang.indexOf("ko")===0){ u.voice = voices[i]; break; }
+      }
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---------- wiring ---------- */
+  document.querySelectorAll(".diff button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".diff button").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel");
+      diff = b.getAttribute("data-diff");
+    });
+  });
+  $("btn-start").addEventListener("click", startGame);
+  $("btn-again").addEventListener("click", startGame);
+  $("btn-home").addEventListener("click", function(){ show("screen-start"); });
+  $("btn-next").addEventListener("click", next);
+  $("btn-speak").addEventListener("click", function(){
+    if(state) speak(state.questions[state.round].speak);
+  });
+  document.addEventListener("keydown", function(e){
+    if(!state || $("screen-game").classList.contains("hidden")) return;
+    if(state.answered){
+      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); next(); }
+      return;
+    }
+    var n = parseInt(e.key, 10);
+    if(n>=1 && n<=4){
+      var q = state.questions[state.round];
+      if(q.options[n-1]) answer(q.options[n-1].value);
+    }
+  });
+})();
+</script>
+<script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

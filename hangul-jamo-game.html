@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>한글 자모 게임 · Hangul Jamo Builder</title>
+<meta name="description" content="한글 자모 게임 · Hangul Jamo Builder — snap consonant and vowel tiles together to build real Korean syllables. Free 10-round game with 112 syllables, audio and a jamo chart." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="KoraKit Lab" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/hangul-jamo-game.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:title" content="한글 자모 게임 · Hangul Jamo Builder — build Hangul syllable blocks" />
+<meta property="og:description" content="Snap consonant and vowel tiles together to build real Korean syllables. 112 syllables, audio, jamo chart — free, 10 rounds." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/hangul-jamo-game.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/games/og-hangul-jamo-game.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="한글 자모 게임 · Hangul Jamo Builder | KoraKit Lab" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="한글 자모 게임 · Hangul Jamo Builder" />
+<meta name="twitter:description" content="Build Hangul syllable blocks from jamo tiles — free 10-round Korean game with audio." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/games/og-hangul-jamo-game.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e8f3ee; --bg2:#d7ecdf; --card:#fffdf7; --ink:#17352b; --muted:#5c7569;
+    --line:#cfe0d5; --cho:#2f5fd0; --cho-bg:#dbe7ff; --jung:#e0524d; --jung-bg:#ffe0dc;
+    --jong:#0d8a6a; --jong-bg:#d2f2e4; --gold:#f2a81d; --gold-bg:#fff0cf;
+    --shadow:0 10px 0 rgba(23,53,43,.10),0 24px 44px rgba(23,53,43,.14);
+    --tile-shadow:0 5px 0 rgba(23,53,43,.22);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1f1a; --bg2:#122a22; --card:#173128; --ink:#eef7f1; --muted:#a7c2b4;
+      --line:#2a4a3d; --cho:#8db4ff; --cho-bg:#1e3464; --jung:#ff9a92; --jung-bg:#5c2723;
+      --jong:#4fe0b8; --jong-bg:#0f4536; --gold:#ffc24d; --gold-bg:#4d3a10;
+      --shadow:0 10px 0 rgba(0,0,0,.25),0 24px 44px rgba(0,0,0,.4);
+      --tile-shadow:0 5px 0 rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Baloo 2","Noto Sans KR",system-ui,sans-serif;
+    background:
+      radial-gradient(560px 380px at 12% -6%, var(--bg2), transparent 65%),
+      radial-gradient(640px 420px at 105% 8%, var(--bg2), transparent 60%),
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    min-height:100dvh;
+  }
+  .kr{font-family:"Jua","Noto Sans KR",sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 40px}
+
+  /* ---------- HUD ---------- */
+  .hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .hud .brand{font-size:1.05rem;font-weight:800;letter-spacing:.01em;margin-right:auto}
+  .hud .brand .kr{font-size:1.3rem}
+  .pill{background:var(--card);border:2px solid var(--line);border-radius:999px;
+    padding:5px 14px;font-weight:700;font-size:.95rem;display:inline-flex;gap:7px;align-items:center;min-height:38px}
+  .pill b{font-variant-numeric:tabular-nums}
+  .pill.streak{background:var(--gold-bg);border-color:var(--gold)}
+  .progress{height:12px;background:var(--card);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--jong),var(--gold));border-radius:999px;transition:width .45s ease}
+  .timerbar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+  .timerbar i{display:block;height:100%;width:100%;background:var(--cho);border-radius:999px}
+  .timerbar i.low{background:var(--jung)}
+
+  /* ---------- Panels ---------- */
+  .panel{background:var(--card);border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:26px}
+  .hidden{display:none!important}
+
+  /* Start */
+  .hero{text-align:center;padding:10px 4px 4px}
+  .hero .big-jamo{font-size:clamp(3.4rem,13vw,6rem);line-height:1.05;display:flex;justify-content:center;gap:.12em}
+  .hero .big-jamo span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+  .hero .big-jamo span:nth-child(1){color:var(--cho)}
+  .hero .big-jamo span:nth-child(2){color:var(--jung);animation-delay:.25s}
+  .hero .big-jamo span:nth-child(3){color:var(--jong);animation-delay:.5s}
+  .hero .big-jamo span:nth-child(4){color:var(--gold);animation-delay:.75s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+  h1{font-size:clamp(1.9rem,6vw,2.9rem);margin:.35em 0 .15em;line-height:1.12}
+  .lede{color:var(--muted);font-size:1.08rem;max-width:34em;margin:0 auto;line-height:1.5}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 6px;text-align:left}
+  .how div{border:2px dashed var(--line);border-radius:18px;padding:14px 16px}
+  .how b{display:block;font-size:1.02rem;margin-bottom:3px}
+  .how p{margin:0;color:var(--muted);line-height:1.45;font-size:.96rem}
+  .how .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+    background:var(--gold);color:#3a2703;font-weight:800;margin-bottom:8px}
+  .diff-label{font-weight:800;margin:22px 0 10px;font-size:1.05rem;text-align:left}
+  .diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .diff{border:3px solid var(--line);background:transparent;border-radius:18px;padding:14px;text-align:left;transition:border-color .15s,background .15s}
+  .diff b{font-size:1.15rem;display:block}
+  .diff span{color:var(--muted);font-size:.93rem;line-height:1.4;display:block;margin-top:2px}
+  .diff .kr{font-size:1.5rem}
+  .diff[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-bg)}
+  .cta{display:block;width:100%;margin-top:22px;border:0;border-radius:18px;padding:16px;
+    background:var(--jong);color:#fff;font-size:1.3rem;font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+  .cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  details.chart{margin-top:22px;border:2px solid var(--line);border-radius:18px;padding:6px 18px 14px;text-align:left}
+  details.chart summary{font-weight:800;font-size:1.05rem;padding:12px 0;cursor:pointer;min-height:44px}
+  .chart h3{margin:14px 0 8px;font-size:1rem}
+  .chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+  .chart-grid div{border-radius:12px;padding:7px 4px;text-align:center}
+  .chart-grid .j{font-size:1.55rem;line-height:1.15}
+  .chart-grid .s{font-size:.82rem;color:var(--muted);font-weight:700}
+  .cg-cho div{background:var(--cho-bg)} .cg-jung div{background:var(--jung-bg)}
+
+  /* Game */
+  .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .q-type{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-size:.82rem;margin:0 0 6px}
+  .q-prompt{font-size:clamp(1.35rem,4.5vw,1.8rem);font-weight:800;line-height:1.3;margin:0}
+  .q-prompt .roman{color:var(--jung)}
+  .q-sub{color:var(--muted);margin:6px 0 0;line-height:1.5}
+  .listen{margin-top:14px;border:2px solid var(--line);background:transparent;border-radius:999px;
+    padding:8px 18px;font-weight:800;display:inline-flex;gap:8px;align-items:center}
+  .listen:hover{border-color:var(--gold)}
+  .stage{text-align:center;background:var(--bg);border:2px dashed var(--line);border-radius:22px;padding:22px 14px 18px}
+  .preview{font-size:clamp(5rem,20vw,8.2rem);line-height:1.12;min-height:1.12em}
+  .preview.empty{color:var(--line)}
+  .equation{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:1.5rem}
+  .eq-tile{min-width:52px;padding:4px 8px;border-radius:14px;border:3px solid transparent;font-size:1.7rem;line-height:1.25}
+  .eq-tile small{display:block;font-size:.62rem;font-family:"Baloo 2",sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+  .eq-cho{background:var(--cho-bg);color:var(--cho)}
+  .eq-jung{background:var(--jung-bg);color:var(--jung)}
+  .eq-jong{background:var(--jong-bg);color:var(--jong)}
+  .eq-tile.next{border-color:currentColor;animation:pulse 1.1s ease-in-out infinite}
+  .eq-tile.wrong{border-color:var(--jung);background:var(--jung-bg)}
+  .eq-tile button{all:unset;cursor:pointer;display:block;width:100%}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .eq-plus{color:var(--muted);font-weight:800}
+  .hint{min-height:1.5em;text-align:center;font-weight:700;color:var(--jung);margin:12px 0 0}
+  .tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+  .tile{width:72px;height:82px;border-radius:16px;border:0;font-size:2.3rem;line-height:1;
+    box-shadow:var(--tile-shadow);display:grid;place-items:center;position:relative;transition:transform .12s,opacity .15s}
+  .tile small{position:absolute;bottom:6px;font-size:.58rem;font-family:"Baloo 2",sans-serif;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+  .tile.cho{background:var(--cho-bg);color:var(--cho)}
+  .tile.jung{background:var(--jung-bg);color:var(--jung)}
+  .tile.jong{background:var(--jong-bg);color:var(--jong)}
+  .tile:hover{transform:translateY(-3px)}
+  .tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .tile.used{opacity:.22;pointer-events:none;transform:none}
+  .tile.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .actions{display:flex;gap:12px;margin-top:20px}
+  .btn{flex:1;border-radius:16px;padding:13px;font-size:1.1rem;font-weight:800;border:3px solid var(--line);background:transparent}
+  .btn.primary{background:var(--jong);border-color:var(--jong);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+  .btn.primary:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .choice{border:3px solid var(--line);background:transparent;border-radius:16px;padding:14px;
+    font-size:1.5rem;font-weight:800;transition:border-color .15s,background .15s}
+  .choice:hover{border-color:var(--gold)}
+  .choice.correct{border-color:var(--jong);background:var(--jong-bg)}
+  .choice.wrong{border-color:var(--jung);background:var(--jung-bg);opacity:.75}
+  .choice:disabled{cursor:default}
+
+  /* Feedback */
+  .feedback{margin-top:22px;border-radius:18px;padding:18px 20px;border:3px solid}
+  .feedback.good{border-color:var(--jong);background:var(--jong-bg)}
+  .feedback.bad{border-color:var(--jung);background:var(--jung-bg)}
+  .feedback h2{margin:0 0 4px;font-size:1.45rem}
+  .feedback p{margin:0;line-height:1.55}
+  .feedback .pts{font-weight:800;color:var(--gold);-webkit-text-stroke:.4px rgba(0,0,0,.25)}
+  .feedback .actions{margin-top:14px}
+
+  /* End */
+  .end{text-align:center}
+  .grade{font-size:clamp(4.5rem,18vw,7rem);line-height:1;color:var(--gold);
+    text-shadow:0 5px 0 rgba(0,0,0,.18);font-weight:800}
+  .end h2{font-size:clamp(1.6rem,5vw,2.2rem);margin:.2em 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0;text-align:center}
+  .stats div{border:2px dashed var(--line);border-radius:16px;padding:14px 6px}
+  .stats b{font-size:1.7rem;display:block;font-variant-numeric:tabular-nums}
+  .stats span{color:var(--muted);font-weight:700;font-size:.9rem}
+  .review{text-align:left;margin-top:8px}
+  .review h3{font-size:1.15rem;margin:0 0 10px}
+  .review ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .review li{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:14px;padding:9px 16px}
+  .review .syl{font-size:2rem;line-height:1.1}
+  .review .meta{line-height:1.35}
+  .review .meta b{display:block}
+  .review .meta span{color:var(--muted);font-size:.93rem}
+  .review .listen{margin:0 0 0 auto;padding:6px 14px}
+  .perfect{font-size:1.1rem;font-weight:700;color:var(--jong)}
+
+  @media (max-width:760px){
+    .game-grid{grid-template-columns:1fr;gap:18px}
+    .how{grid-template-columns:1fr}
+    .diffs{grid-template-columns:1fr}
+    .panel{padding:20px 16px;border-radius:22px}
+    .tile{width:64px;height:76px;font-size:2.05rem}
+    .equation{gap:4px;font-size:1.25rem;flex-wrap:nowrap}
+    .eq-tile{min-width:44px;padding:3px 5px;font-size:1.35rem}
+    .eq-tile small{font-size:.52rem;letter-spacing:.02em;white-space:nowrap}
+    .hud .brand{width:100%}
+  }
+  /* KoraKit funnel CTA */
+  .kora-cta{margin:6px 0 18px;padding:18px 16px;border-radius:20px;background:var(--card);border:2px dashed var(--line);text-align:left}
+  .kora-cta h3{font-size:1.25rem;margin:0 0 4px}
+  .kora-cta h3 span{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:4px}
+  .kora-cta .cta-lead{margin:0 0 14px;color:var(--muted);font-size:.95rem;line-height:1.55}
+  .kora-cta .cta-lead span{display:block}
+  .kora-cta .cta-list{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:680px){.kora-cta .cta-list{grid-template-columns:repeat(3,1fr)}}
+  .kora-cta .cta-item{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 13px;transition:border-color .12s,transform .12s}
+  .kora-cta .cta-item:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .kora-cta .cta-item .tag{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--jong)}
+  .kora-cta .cta-item b{font-size:1rem;line-height:1.35}
+  .kora-cta .cta-item .desc{color:var(--muted);font-size:.85rem;line-height:1.45}
+  .kora-cta .cta-item .go{margin-top:auto;padding-top:5px;font-weight:800;color:var(--jong);font-size:.9rem}
+  .kora-cta .cta-kit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:14px 15px;border-radius:16px;background:linear-gradient(135deg,var(--jong),#0b6fa0);color:#fff;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+  .kora-cta .cta-kit:hover{filter:brightness(1.05)}
+  .kora-cta .cta-kit .kit-t{flex:1;min-width:190px}
+  .kora-cta .cta-kit b{display:block;font-size:1.05rem}
+  .kora-cta .cta-kit .kit-s{font-size:.85rem;opacity:.95;line-height:1.45}
+  .kora-cta .cta-kit .price{font-size:1.6rem;font-weight:800;white-space:nowrap}
+  .kora-cta .cta-kit .go{font-weight:800;font-size:.9rem;white-space:nowrap}
+  .kora-cta .cta-more{margin:12px 0 0;font-size:.85rem;color:var(--muted);line-height:1.7}
+  .kora-cta .cta-more a{color:var(--jong);font-weight:800;text-decoration:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hud" aria-label="Game status">
+    <div class="brand"><span class="kr">자모</span> Jamo Builder</div>
+    <span class="pill" id="hud-round">Round <b>–/10</b></span>
+    <span class="pill streak" id="hud-streak">Streak <b>×0</b></span>
+    <span class="pill" id="hud-score">Score <b>0</b></span>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+
+  <!-- ===== START ===== -->
+  <section class="panel" id="screen-start">
+    <div class="hero">
+      <div class="big-jamo kr" aria-hidden="true"><span>ㅎ</span><span>ㅏ</span><span>ㄴ</span><span>글</span></div>
+      <h1>Build Hangul, block by block</h1>
+      <p class="lede">Every Korean syllable is a little puzzle: an initial consonant, a vowel, and sometimes a final consonant underneath. Snap the jamo tiles together and read real Korean in 10 rounds.</p>
+    </div>
+
+    <div class="how">
+      <div><span class="n">1</span><b>Listen &amp; look</b><p>You get a sound like <b>“han”</b> — tap the speaker to hear it in Korean.</p></div>
+      <div><span class="n">2</span><b>Snap the tiles</b><p>Blue = initial consonant, red = vowel, green = final consonant (받침).</p></div>
+      <div><span class="n">3</span><b>Watch it compose</b><p>한 = ㅎ + ㅏ + ㄴ. The syllable block builds itself as you tap.</p></div>
+    </div>
+
+    <p class="diff-label">Choose your level</p>
+    <div class="diffs" role="group" aria-label="Difficulty">
+      <button class="diff" data-diff="easy" aria-pressed="true">
+        <span class="kr">가 나 다</span><b>Easy · 첫걸음</b>
+        <span>Consonant + vowel only. No 받침, 25 seconds a round.</span>
+      </button>
+      <button class="diff" data-diff="normal" aria-pressed="false">
+        <span class="kr">한 국 산</span><b>Normal · 받침</b>
+        <span>Real words with a final consonant. 20 seconds a round.</span>
+      </button>
+      <button class="diff" data-diff="hard" aria-pressed="false">
+        <span class="kr">읽 값 왜</span><b>Hard · 고수</b>
+        <span>Double vowels, double 받침, tricky spellings. 15 seconds.</span>
+      </button>
+    </div>
+
+    <button class="cta" id="btn-start">Start building →</button>
+
+    <details class="chart">
+      <summary>Peek at the jamo chart first</summary>
+      <h3>Consonants · 자음</h3>
+      <div class="chart-grid cg-cho" id="chart-cho"></div>
+      <h3>Vowels · 모음</h3>
+      <div class="chart-grid cg-jung" id="chart-jung"></div>
+    </details>
+  </section>
+
+  <!-- ===== GAME ===== -->
+  <section class="panel hidden" id="screen-game">
+    <div class="game-grid">
+      <div>
+        <p class="q-type" id="q-type">Build the syllable</p>
+        <p class="q-prompt" id="q-prompt"></p>
+        <p class="q-sub" id="q-sub"></p>
+        <button class="listen" id="btn-listen" type="button">🔊 Hear it</button>
+        <div class="timerbar" aria-hidden="true"><i id="timer-fill"></i></div>
+      </div>
+      <div>
+        <div class="stage">
+          <div class="preview kr empty" id="preview">?</div>
+          <div class="equation kr" id="equation" aria-label="Syllable pieces"></div>
+        </div>
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <div class="tray" id="tray"></div>
+        <div class="choices hidden" id="choices"></div>
+        <div class="actions" id="build-actions">
+          <button class="btn" id="btn-undo" type="button">↩ Undo</button>
+          <button class="btn primary" id="btn-check" type="button" disabled>Check ✓</button>
+        </div>
+      </div>
+    </div>
+    <div class="feedback hidden" id="feedback" aria-live="polite">
+      <h2 id="fb-title"></h2>
+      <p id="fb-body"></p>
+      <div class="actions">
+        <button class="btn" id="btn-fb-listen" type="button">🔊 Hear it again</button>
+        <button class="btn primary" id="btn-next" type="button">Next round →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== END ===== -->
+  <section class="panel hidden end" id="screen-end">
+    <div class="grade" id="end-grade">S</div>
+    <h2 id="end-title"></h2>
+    <p class="lede" id="end-sub"></p>
+    <div class="stats">
+      <div><b id="stat-score">0</b><span>Score</span></div>
+      <div><b id="stat-acc">0/10</b><span>First-try correct</span></div>
+      <div><b id="stat-streak">×0</b><span>Best streak</span></div>
+    </div>
+    <!-- KoraKit funnel CTA -->
+    <div class="kora-cta" id="cta-learn">
+      <h3>Keep learning <span>더 배우고 싶다면? — 3 free downloads</span></h3>
+      <p class="cta-lead">You built the letters — now read real Korean words and street signs.<br>
+      <span lang="ko">자모를 익혔으니 이제 진짜 한글 단어와 간판을 읽어 볼까요? 아래 3가지는 전부 무료예요.</span></p>
+      <div class="cta-list">
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/hangul-cheat-sheet-free?utm_source=hangul_jamo_game&utm_medium=web&utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-jamo-game/cta-cheatsheet" data-goatcounter-title="Hangul Jamo Game — free Hangul Cheat Sheet">
+          <span class="tag">Free · 1 page</span>
+          <b>Hangul Cheat Sheet</b>
+          <span class="desc">All 40 letters, 7 final sounds and 12 Seoul phrases on one printable page.</span>
+          <span class="go">Get it free →</span>
+        </a>
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/seoul-sign-hunt?utm_source=hangul_jamo_game&utm_medium=web&utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-jamo-game/cta-signhunt" data-goatcounter-title="Hangul Jamo Game — free Seoul Sign Hunt PDF">
+          <span class="tag">Free · 2-page PDF</span>
+          <b>Seoul Sign Hunt</b>
+          <span class="desc">A printable reading game with 12 real Seoul signs — keep playing offline.</span>
+          <span class="go">Get it free →</span>
+        </a>
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/korean-anki-sample-50?utm_source=hangul_jamo_game&utm_medium=web&utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-jamo-game/cta-anki" data-goatcounter-title="Hangul Jamo Game — free Korean Anki 50 deck">
+          <span class="tag">Free · Anki .apkg</span>
+          <b>Korean Anki Deck — 50 words</b>
+          <span class="desc">A free 50-card sample deck to lock the new syllables into memory.</span>
+          <span class="go">Get it free →</span>
+        </a>
+      </div>
+      <a class="cta-kit" href="https://www.etsy.com/listing/4649391829?utm_source=hangul_jamo_game&utm_medium=web&utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-jamo-game/cta-etsy-kit" data-goatcounter-title="Hangul Jamo Game — Hangul Master Kit Etsy $7.90">
+        <span class="kit-t">
+          <b>Go all the way — Hangul &amp; Essential Korean Master Kit</b>
+          <span class="kit-s">한글 마스터 키트 · 24-page workbook, 40 cut-out flashcards, 60 Seoul phrases · $7.90 on Etsy</span>
+        </span>
+        <span class="price">$7.90</span>
+        <span class="go">View on Etsy →</span>
+      </a>
+      <p class="cta-more">🎮 More free KoraKit Korean games:
+        <a href="https://lewis4800.github.io/feedgrid-mvp/hangul-sign-game.html" target="_blank" rel="noopener">한글 간판 게임 · Hangul Sign Game</a> ·
+        <a href="https://lewis4800.github.io/feedgrid-mvp/seoul-subway-game.html" target="_blank" rel="noopener">서울 지하철 게임 · Seoul Subway Game</a> ·
+        <a href="https://lewis4800.github.io/feedgrid-mvp/korean-food-game.html" target="_blank" rel="noopener">한국 음식 게임 · Korean Food Game</a>
+      </p>
+    </div>
+    <div class="review" id="review"></div>
+    <button class="cta" id="btn-again">Play again</button>
+    <div class="actions">
+      <button class="btn" id="btn-change-level" type="button">Change level</button>
+      <button class="btn" id="btn-copy" type="button">Copy my score</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Hangul composition ---------- */
+var CHO  = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+var JUNG = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+var JONG = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+function compose(cho,jung,jong){
+  var c=CHO.indexOf(cho), v=JUNG.indexOf(jung), f=jong?JONG.indexOf(jong):0;
+  if(c<0||v<0||f<0) return cho;
+  return String.fromCharCode(0xAC00+(c*21+v)*28+f);
+}
+
+var CHO_SOUND={"ㄱ":"g / k","ㄲ":"kk","ㄴ":"n","ㄷ":"d / t","ㄸ":"tt","ㄹ":"r / l","ㅁ":"m","ㅂ":"b / p","ㅃ":"pp","ㅅ":"s","ㅆ":"ss","ㅇ":"silent / ng","ㅈ":"j","ㅉ":"jj","ㅊ":"ch","ㅋ":"k","ㅌ":"t","ㅍ":"p","ㅎ":"h"};
+var JUNG_SOUND={"ㅏ":"a","ㅐ":"ae","ㅑ":"ya","ㅒ":"yae","ㅓ":"eo","ㅔ":"e","ㅕ":"yeo","ㅖ":"ye","ㅗ":"o","ㅘ":"wa","ㅙ":"wae","ㅚ":"oe","ㅛ":"yo","ㅜ":"u","ㅝ":"wo","ㅞ":"we","ㅟ":"wi","ㅠ":"yu","ㅡ":"eu","ㅢ":"ui","ㅣ":"i"};
+
+/* [syllable, romanization, meaning, cho, jung, jong] */
+var DATA={
+easy:[
+ ["가","ga","go","ㄱ","ㅏ",""],["나","na","I / me","ㄴ","ㅏ",""],["다","da","all","ㄷ","ㅏ",""],
+ ["마","ma","","ㅁ","ㅏ",""],["바","ba","","ㅂ","ㅏ",""],["사","sa","four","ㅅ","ㅏ",""],
+ ["아","a","ah!","ㅇ","ㅏ",""],["자","ja","ruler / let's","ㅈ","ㅏ",""],["차","cha","tea / car","ㅊ","ㅏ",""],
+ ["카","ka","","ㅋ","ㅏ",""],["타","ta","ride","ㅌ","ㅏ",""],["파","pa","green onion","ㅍ","ㅏ",""],
+ ["하","ha","do","ㅎ","ㅏ",""],["고","go","","ㄱ","ㅗ",""],["노","no","","ㄴ","ㅗ",""],
+ ["도","do","also / degree","ㄷ","ㅗ",""],["모","mo","","ㅁ","ㅗ",""],["보","bo","see","ㅂ","ㅗ",""],
+ ["소","so","cow","ㅅ","ㅗ",""],["오","o","five / oh","ㅇ","ㅗ",""],["조","jo","","ㅈ","ㅗ",""],
+ ["주","ju","give / week","ㅈ","ㅜ",""],["수","su","number","ㅅ","ㅜ",""],["우","u","","ㅇ","ㅜ",""],
+ ["구","gu","nine","ㄱ","ㅜ",""],["미","mi","beauty","ㅁ","ㅣ",""],["비","bi","rain","ㅂ","ㅣ",""],
+ ["시","si","poem / o'clock","ㅅ","ㅣ",""],["이","i","this / two","ㅇ","ㅣ",""],["기","gi","energy","ㄱ","ㅣ",""],
+ ["너","neo","you","ㄴ","ㅓ",""],["서","seo","west / stand","ㅅ","ㅓ",""],["어","eo","uh…","ㅇ","ㅓ",""],
+ ["저","jeo","I (humble) / that","ㅈ","ㅓ",""],["머","meo","","ㅁ","ㅓ",""],["겨","gyeo","","ㄱ","ㅕ",""],
+ ["혀","hyeo","tongue","ㅎ","ㅕ",""],["표","pyo","ticket","ㅍ","ㅛ",""],["효","hyo","filial piety","ㅎ","ㅛ",""],
+ ["뉴","nyu","","ㄴ","ㅠ",""],["휴","hyu","rest","ㅎ","ㅠ",""],["그","geu","that","ㄱ","ㅡ",""],
+ ["느","neu","","ㄴ","ㅡ",""],["스","seu","","ㅅ","ㅡ",""]
+],
+normal:[
+ ["한","han","one · Korea (한국)","ㅎ","ㅏ","ㄴ"],["국","guk","country","ㄱ","ㅜ","ㄱ"],
+ ["산","san","mountain","ㅅ","ㅏ","ㄴ"],["강","gang","river","ㄱ","ㅏ","ㅇ"],
+ ["밥","bap","rice / meal","ㅂ","ㅏ","ㅂ"],["집","jip","house","ㅈ","ㅣ","ㅂ"],
+ ["책","chaek","book","ㅊ","ㅐ","ㄱ"],["물","mul","water","ㅁ","ㅜ","ㄹ"],
+ ["밤","bam","night","ㅂ","ㅏ","ㅁ"],["달","dal","moon","ㄷ","ㅏ","ㄹ"],
+ ["별","byeol","star","ㅂ","ㅕ","ㄹ"],["봄","bom","spring","ㅂ","ㅗ","ㅁ"],
+ ["학","hak","school / learning","ㅎ","ㅏ","ㄱ"],["생","saeng","life / student","ㅅ","ㅐ","ㅇ"],
+ ["선","seon","line","ㅅ","ㅓ","ㄴ"],["문","mun","door","ㅁ","ㅜ","ㄴ"],
+ ["길","gil","road","ㄱ","ㅣ","ㄹ"],["꽃","kkot","flower","ㄲ","ㅗ","ㅊ"],
+ ["눈","nun","eye / snow","ㄴ","ㅜ","ㄴ"],["손","son","hand","ㅅ","ㅗ","ㄴ"],
+ ["발","bal","foot","ㅂ","ㅏ","ㄹ"],["말","mal","word / horse","ㅁ","ㅏ","ㄹ"],
+ ["몸","mom","body","ㅁ","ㅗ","ㅁ"],["힘","him","strength","ㅎ","ㅣ","ㅁ"],
+ ["꿈","kkum","dream","ㄲ","ㅜ","ㅁ"],["방","bang","room","ㅂ","ㅏ","ㅇ"],
+ ["병","byeong","bottle / illness","ㅂ","ㅕ","ㅇ"],["정","jeong","affection (정)","ㅈ","ㅓ","ㅇ"],
+ ["동","dong","east","ㄷ","ㅗ","ㅇ"],["남","nam","south","ㄴ","ㅏ","ㅁ"],
+ ["북","buk","north","ㅂ","ㅜ","ㄱ"],["앞","ap","front","ㅇ","ㅏ","ㅍ"],
+ ["옆","yeop","side","ㅇ","ㅕ","ㅍ"],["밖","bak","outside","ㅂ","ㅏ","ㄲ"],
+ ["속","sok","inside","ㅅ","ㅗ","ㄱ"],["맛","mat","taste","ㅁ","ㅏ","ㅅ"],
+ ["옷","ot","clothes","ㅇ","ㅗ","ㅅ"],["낮","nat","daytime","ㄴ","ㅏ","ㅈ"]
+],
+hard:[
+ ["값","gap","price","ㄱ","ㅏ","ㅄ"],["앉","anj","sit (앉다)","ㅇ","ㅏ","ㄵ"],
+ ["읽","ik","read (읽다)","ㅇ","ㅣ","ㄺ"],["없","eop","not exist (없다)","ㅇ","ㅓ","ㅄ"],
+ ["맑","mak","clear (맑다)","ㅁ","ㅏ","ㄺ"],["닭","dak","chicken","ㄷ","ㅏ","ㄺ"],
+ ["흙","heuk","soil","ㅎ","ㅡ","ㄺ"],["덟","deol","eight (여덟)","ㄷ","ㅓ","ㄼ"],
+ ["괜","gwaen","okay (괜찮다)","ㄱ","ㅙ","ㄴ"],["왜","wae","why","ㅇ","ㅙ",""],
+ ["돼","dwae","become / pig","ㄷ","ㅙ",""],["쉬","swi","rest / easy","ㅅ","ㅟ",""],
+ ["의","ui","of / doctor","ㅇ","ㅢ",""],["뷰","byu","view","ㅂ","ㅠ",""],
+ ["쥐","jwi","rat / hold","ㅈ","ㅟ",""],["뛰","ttwi","run / jump","ㄸ","ㅟ",""],
+ ["뼈","ppyeo","bone","ㅃ","ㅕ",""],["써","sseo","write / use","ㅆ","ㅓ",""],
+ ["했","haet","did","ㅎ","ㅐ","ㅆ"],["됐","dwaet","became / done","ㄷ","ㅙ","ㅆ"],
+ ["갔","gat","went","ㄱ","ㅏ","ㅆ"],["왔","wat","came","ㅇ","ㅘ","ㅆ"],
+ ["봤","bwat","saw","ㅂ","ㅘ","ㅆ"],["짧","jjal","short (짧다)","ㅉ","ㅏ","ㄼ"],
+ ["넓","neol","wide (넓다)","ㄴ","ㅓ","ㄼ"],["삶","sam","life (삶)","ㅅ","ㅏ","ㄻ"],
+ ["젊","jeom","young (젊다)","ㅈ","ㅓ","ㄻ"],["핥","hal","lick (핥다)","ㅎ","ㅏ","ㄾ"],
+ ["외","oe","outside / foreign","ㅇ","ㅚ",""],["궤","gwe","","ㄱ","ㅞ",""]
+]};
+
+var LEVELS={easy:{time:25,distractors:2},normal:{time:20,distractors:2},hard:{time:15,distractors:2}};
+var SLOT_NAMES=["initial","vowel","final"];
+var SLOT_KR=["초성","중성","받침"];
+var SLOT_CLASS=["cho","jung","jong"];
+var POOLS={
+  cho:["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ","ㄲ","ㄸ","ㅃ","ㅆ","ㅉ"],
+  jung:["ㅏ","ㅐ","ㅑ","ㅓ","ㅔ","ㅕ","ㅗ","ㅛ","ㅜ","ㅠ","ㅡ","ㅣ","ㅘ","ㅙ","ㅚ","ㅝ","ㅞ","ㅟ","ㅢ"],
+  jong:["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ","ㄲ","ㅆ","ㄺ","ㄻ","ㄼ","ㅄ","ㄵ"]
+};
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function sample(pool,exclude,n){
+  var opts=shuffle(pool.filter(function(x){return exclude.indexOf(x)<0;}));
+  return opts.slice(0,n);
+}
+
+/* ---------- audio ---------- */
+var AC=null;
+function beep(freq,dur,type){
+  try{
+    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(.16,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+dur);
+    o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+dur);
+  }catch(e){}
+}
+function sndGood(){beep(660,.14);setTimeout(function(){beep(880,.2);},110);}
+function sndBad(){beep(190,.28,"triangle");}
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="ko-KR";u.rate=.78;
+    var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf("ko")===0;});
+    if(vs.length) u.voice=vs[0];
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- chart ---------- */
+function buildChart(){
+  var c=$("chart-cho"),v=$("chart-jung"),html="";
+  CHO.forEach(function(j){html+='<div><div class="j kr">'+j+'</div><div class="s">'+CHO_SOUND[j]+"</div></div>";});
+  c.innerHTML=html;html="";
+  JUNG.forEach(function(j){html+='<div><div class="j kr">'+j+'</div><div class="s">'+JUNG_SOUND[j]+"</div></div>";});
+  v.innerHTML=html;
+}
+buildChart();
+
+/* ---------- state ---------- */
+var diff="easy",round=0,score=0,streak=0,bestStreak=0,firstTry=0;
+var deck=[],types=[],cur=null,curType="",slots=[],filled=[],attempts=0;
+var timerId=null,timeLeft=0,timeTotal=0,roundDone=false,wrongItems=[],missedThisRound=false;
+
+document.querySelectorAll(".diff").forEach(function(b){
+  b.addEventListener("click",function(){
+    diff=b.getAttribute("data-diff");
+    document.querySelectorAll(".diff").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    beep(520,.08);
+  });
+});
+
+function show(id){
+  ["screen-start","screen-game","screen-end"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});
+}
+function hud(){
+  $("hud-round").innerHTML="Round <b>"+Math.min(round,10)+"/10</b>";
+  $("hud-streak").innerHTML="Streak <b>×"+streak+"</b>";
+  $("hud-score").innerHTML="Score <b>"+score+"</b>";
+  $("progress-fill").style.width=((round-1)/10*100)+"%";
+}
+
+$("btn-start").addEventListener("click",startGame);
+$("btn-again").addEventListener("click",startGame);
+$("btn-change-level").addEventListener("click",function(){show("screen-start");round=0;score=0;streak=0;hud();$("progress-fill").style.width="0";});
+$("btn-copy").addEventListener("click",function(){
+  var txt="한글 자모 게임 · Jamo Builder — I scored "+score+" ("+firstTry+"/10 first-try, best streak ×"+bestStreak+") on "+diff+" mode. 한 = ㅎ + ㅏ + ㄴ!";
+  var btn=this;
+  function done(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy my score";},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){});}
+});
+$("btn-listen").addEventListener("click",function(){if(cur)speak(cur[0]);});
+$("btn-fb-listen").addEventListener("click",function(){if(cur)speak(cur[0]);});
+$("btn-undo").addEventListener("click",function(){
+  if(roundDone||!filled.length)return;
+  filled.pop();renderBuild();beep(380,.07);
+});
+$("btn-check").addEventListener("click",checkBuild);
+$("btn-next").addEventListener("click",nextRound);
+
+function startGame(){
+  round=0;score=0;streak=0;bestStreak=0;firstTry=0;wrongItems=[];
+  deck=shuffle(DATA[diff]).slice(0,10);
+  types=shuffle(["build","build","build","build","build","missing","missing","missing","sound","sound"]);
+  if(types[0]!=="build"){var i=types.indexOf("build");types[i]=types[0];types[0]="build";}
+  show("screen-game");
+  nextRound();
+}
+
+function nextRound(){
+  stopTimer();
+  if(round>=10){endGame();return;}
+  round++;hud();
+  cur=deck[round-1];curType=types[round-1];
+  attempts=0;roundDone=false;missedThisRound=false;
+  $("feedback").classList.add("hidden");
+  $("hint").textContent="";
+  slots=[cur[3],cur[4]]; if(cur[5])slots.push(cur[5]);
+  filled=[];
+  if(curType==="build")setupBuild();
+  else if(curType==="missing")setupMissing();
+  else setupSound();
+  startTimer();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- timer ---------- */
+function startTimer(){
+  timeTotal=LEVELS[diff].time;timeLeft=timeTotal;
+  var fill=$("timer-fill");fill.style.width="100%";fill.classList.remove("low");
+  var last=Date.now();
+  timerId=setInterval(function(){
+    var now=Date.now();timeLeft-=(now-last)/1000;last=now;
+    var pct=Math.max(0,timeLeft/timeTotal*100);
+    fill.style.width=pct+"%";
+    if(pct<30)fill.classList.add("low");
+    if(timeLeft<=0){stopTimer();onTimeout();}
+  },100);
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+
+/* ---------- shared stage ---------- */
+function equationHTML(showAll,blankIdx,wrongIdx){
+  var html="";
+  slots.forEach(function(j,i){
+    if(i)html+='<span class="eq-plus">+</span>';
+    var label=SLOT_NAMES[i]+" · "+SLOT_KR[i];
+    var cls="eq-tile eq-"+SLOT_CLASS[i];
+    var content;
+    if(curType==="build"){
+      if(i<filled.length){content=filled[i];}
+      else{content="?";if(i===filled.length&&!roundDone)cls+=" next";}
+      if(wrongIdx&&wrongIdx.indexOf(i)>=0)cls+=" wrong";
+      html+='<span class="'+cls+'"><button type="button" data-slot="'+i+'" aria-label="'+label+' slot">'+content+"<small>"+label+"</small></button></span>";
+    }else{
+      content=(i===blankIdx&&!showAll)?"?":j;
+      if(i===blankIdx&&!showAll)cls+=" next";
+      html+='<span class="'+cls+'">'+content+"<small>"+label+"</small></span>";
+    }
+  });
+  return html;
+}
+function setPreview(txt,empty){
+  var p=$("preview");p.textContent=txt;p.classList.toggle("empty",!!empty);
+}
+
+/* ---------- BUILD ---------- */
+var trayTiles=[];
+function setupBuild(){
+  $("q-type").textContent="Build the syllable · 만들기";
+  $("q-prompt").innerHTML='Make the sound <span class="roman">“'+cur[1]+'”</span>';
+  $("q-sub").textContent=(cur[2]?("Meaning: "+cur[2]+". "):"")+
+    (slots.length===3?"Three tiles: initial → vowel → final 받침.":"Two tiles: initial consonant, then vowel.");
+  $("btn-listen").classList.remove("hidden");
+  $("choices").classList.add("hidden");
+  $("tray").classList.remove("hidden");
+  $("build-actions").classList.remove("hidden");
+
+  trayTiles=[];
+  slots.forEach(function(j,i){
+    trayTiles.push({jamo:j,slot:i});
+    sample(POOLS[SLOT_CLASS[i]],[j],LEVELS[diff].distractors).forEach(function(d){
+      trayTiles.push({jamo:d,slot:i});
+    });
+  });
+  trayTiles=shuffle(trayTiles);
+  renderBuild();
+}
+function renderBuild(wrongIdx){
+  /* preview */
+  if(filled.length===0)setPreview("?",true);
+  else if(filled.length===1)setPreview(filled[0],false);
+  else setPreview(compose(filled[0],filled[1],filled[2]||""),false);
+  $("equation").innerHTML=equationHTML(false,-1,wrongIdx||[]);
+  $("equation").querySelectorAll("[data-slot]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=+b.getAttribute("data-slot");
+      if(roundDone||i>=filled.length)return;
+      filled=filled.slice(0,i);renderBuild();
+    });
+  });
+  /* tray: mark used by matching filled sequence consumption */
+  var usedCount={};
+  filled.forEach(function(j){usedCount[j]=(usedCount[j]||0)+1;});
+  var seen={};
+  var html="";
+  trayTiles.forEach(function(t,idx){
+    seen[t.jamo]=(seen[t.jamo]||0)+1;
+    var used=seen[t.jamo]<=(usedCount[t.jamo]||0);
+    html+='<button type="button" class="tile kr '+SLOT_CLASS[t.slot]+(used?" used":"")+'" data-tile="'+idx+'" aria-label="'+t.jamo+', '+SLOT_NAMES[t.slot]+' tile">'+t.jamo+"<small>"+SLOT_NAMES[t.slot]+"</small></button>";
+  });
+  $("tray").innerHTML=html;
+  $("tray").querySelectorAll("[data-tile]").forEach(function(b){
+    b.addEventListener("click",function(){tapTile(+b.getAttribute("data-tile"),b);});
+  });
+  $("btn-check").disabled=filled.length!==slots.length||roundDone;
+}
+function tapTile(idx,btn){
+  if(roundDone)return;
+  var t=trayTiles[idx],need=filled.length;
+  if(need>=slots.length)return;
+  if(t.slot!==need){
+    btn.classList.remove("shake");void btn.offsetWidth;btn.classList.add("shake");
+    $("hint").textContent="That tile is a "+SLOT_NAMES[t.slot]+". Next you need the "+SLOT_NAMES[need]+" ("+SLOT_KR[need]+").";
+    beep(240,.1,"triangle");
+    return;
+  }
+  $("hint").textContent="";
+  filled.push(t.jamo);
+  beep(440+filled.length*90,.09);
+  renderBuild();
+}
+function checkBuild(){
+  if(roundDone||filled.length!==slots.length)return;
+  var wrong=[];
+  slots.forEach(function(j,i){if(filled[i]!==j)wrong.push(i);});
+  if(wrong.length===0){finishRound(true);return;}
+  attempts++;missedThisRound=true;sndBad();
+  if(attempts>=2){
+    filled=slots.slice();renderBuild();
+    finishRound(false,"So close — here is the right build.");
+  }else{
+    renderBuild(wrong);
+    $("hint").textContent="Not quite — the outlined slot"+(wrong.length>1?"s are":" is")+" wrong. Tap a slot to redo from there. One more try!";
+  }
+}
+
+/* ---------- MISSING ---------- */
+var missingIdx=0;
+function setupMissing(){
+  missingIdx=Math.floor(Math.random()*slots.length);
+  $("q-type").textContent="Find the missing piece · 빈칸";
+  $("q-prompt").innerHTML='Which jamo completes <span class="kr">'+cur[0]+'</span>?';
+  $("q-sub").textContent="Sound: “"+cur[1]+"”"+(cur[2]?" · "+cur[2]:"")+". The missing piece is the "+SLOT_NAMES[missingIdx]+" ("+SLOT_KR[missingIdx]+").";
+  $("btn-listen").classList.remove("hidden");
+  $("tray").classList.add("hidden");
+  $("build-actions").classList.add("hidden");
+  setPreview(cur[0],false);
+  $("equation").innerHTML=equationHTML(false,missingIdx,[]);
+  var opts=shuffle([slots[missingIdx]].concat(sample(POOLS[SLOT_CLASS[missingIdx]],[slots[missingIdx]],3)));
+  renderChoices(opts.map(function(o){return{label:o,kr:true,correct:o===slots[missingIdx]};}));
+}
+
+/* ---------- SOUND ---------- */
+function setupSound(){
+  var useCho=Math.random()<0.55;
+  var jamo=useCho?cur[3]:cur[4];
+  var map=useCho?CHO_SOUND:JUNG_SOUND;
+  var pool=useCho?POOLS.cho:POOLS.jung;
+  $("q-type").textContent="Jamo sound check · 소리";
+  $("q-prompt").innerHTML='How does <span class="kr" style="font-size:1.5em">'+jamo+'</span> sound?';
+  $("q-sub").textContent=useCho
+    ?"This consonant starts the syllable "+cur[0]+" (“"+cur[1]+"”)."
+    :"This vowel sits in the middle of "+cur[0]+" (“"+cur[1]+"”).";
+  $("btn-listen").classList.remove("hidden");
+  $("tray").classList.add("hidden");
+  $("build-actions").classList.add("hidden");
+  setPreview(jamo,false);
+  $("equation").innerHTML=equationHTML(false,useCho?0:1,[]);
+  var correct=map[jamo];
+  var wrongSounds=sample(pool.filter(function(p){return map[p]&&map[p]!==correct;}),[],8)
+    .map(function(p){return map[p];})
+    .filter(function(s,i,a){return a.indexOf(s)===i;}).slice(0,3);
+  var opts=shuffle([{label:correct,correct:true}].concat(wrongSounds.map(function(s){return{label:s,correct:false};})));
+  renderChoices(opts);
+}
+
+/* ---------- choices (missing / sound) ---------- */
+function renderChoices(opts){
+  var box=$("choices");
+  box.classList.remove("hidden");
+  box.innerHTML=opts.map(function(o,i){
+    return '<button type="button" class="choice'+(o.kr?" kr":"")+'" data-i="'+i+'">'+o.label+"</button>";
+  }).join("");
+  box.querySelectorAll(".choice").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(roundDone)return;
+      var o=opts[+b.getAttribute("data-i")];
+      if(o.correct){
+        b.classList.add("correct");
+        finishRound(true);
+      }else{
+        attempts++;missedThisRound=true;sndBad();
+        b.classList.add("wrong");b.disabled=true;
+        if(attempts>=2){
+          box.querySelectorAll(".choice").forEach(function(x,i2){
+            x.disabled=true;if(opts[i2].correct)x.classList.add("correct");
+          });
+          finishRound(false,"Here is the right answer.");
+        }else{
+          $("hint").textContent="Not that one — one more try!";
+        }
+      }
+    });
+  });
+}
+
+/* ---------- finish ---------- */
+function onTimeout(){
+  if(roundDone)return;
+  missedThisRound=true;
+  if(curType==="build"){filled=slots.slice();renderBuild();}
+  if(curType==="missing")$("equation").innerHTML=equationHTML(true,-1,[]);
+  finishRound(false,"Time's up!");
+}
+function finishRound(correct,note){
+  if(roundDone)return;
+  roundDone=true;stopTimer();
+  $("hint").textContent="";
+  var pts=0;
+  if(correct){
+    streak++;bestStreak=Math.max(bestStreak,streak);
+    if(!missedThisRound)firstTry++;
+    pts=100+Math.round(Math.max(0,timeLeft))*4+(streak-1)*15-(attempts*25);
+    if(pts<40)pts=40;
+    score+=pts;sndGood();
+  }else{
+    streak=0;sndBad();
+    wrongItems.push(cur);
+  }
+  if(curType!=="build")$("equation").innerHTML=equationHTML(true,-1,[]);
+  setPreview(cur[0],false);
+  $("btn-check").disabled=true;
+  hud();
+  $("progress-fill").style.width=(round/10*100)+"%";
+
+  var praise=["완벽해요! Perfect!","좋아요! Nice one!","대단해요! Great build!","맞아요! That's it!"];
+  var fb=$("feedback");
+  fb.className="feedback "+(correct?"good":"bad");
+  $("fb-title").innerHTML=correct?pick(praise)+' <span class="pts">+'+pts+"</span>":(note||"아쉬워요 — so close!");
+  var eq=slots.join(" + ");
+  $("fb-body").innerHTML='<span class="kr" style="font-size:1.35em">'+cur[0]+"</span> = <span class=\"kr\">"+eq+"</span> · sounds like <b>“"+cur[1]+"”</b>"+
+    (cur[2]?" · "+cur[2]:"")+"."+
+    (slots.length===3?" The last piece, <span class=\"kr\">"+slots[2]+"</span>, is the 받침 — it sits underneath and closes the sound.":"");
+  $("btn-next").textContent=round>=10?"See my result →":"Next round →";
+  fb.classList.remove("hidden");
+  speak(cur[0]);
+  $("btn-next").focus({preventScroll:true});
+}
+
+/* ---------- end ---------- */
+function endGame(){
+  show("screen-end");
+  $("progress-fill").style.width="100%";
+  var grade,title,sub;
+  if(firstTry>=9){grade="S";title="자모 마스터! Jamo master";sub="You read Hangul blocks like a native builder. Try Hard mode — or go read real street signs.";}
+  else if(firstTry>=7){grade="A";title="훌륭해요! Excellent";sub="The block structure is clicking. A couple more rounds and 받침 will feel automatic.";}
+  else if(firstTry>=5){grade="B";title="좋아요! Getting there";sub="You have the pattern: initial, vowel, 받침. Review the syllables below and run it back.";}
+  else if(firstTry>=3){grade="C";title="시작이 반! Halfway there";sub="Every Korean reader started exactly here. Peek at the jamo chart and try Easy once more.";}
+  else{grade="D";title="포기하지 마요! Don't give up";sub="Hangul was designed to be learned fast — 세종대왕 said a wise person needs one morning. One more round?";}
+  $("end-grade").textContent=grade;
+  $("end-title").textContent=title;
+  $("end-sub").textContent=sub;
+  $("stat-score").textContent=score;
+  $("stat-acc").textContent=firstTry+"/10";
+  $("stat-streak").textContent="×"+bestStreak;
+  var r=$("review");
+  if(wrongItems.length===0){
+    r.innerHTML='<p class="perfect">틀린 게 하나도 없어요 — not a single miss. 완벽!</p>';
+  }else{
+    var seen={},items=[];
+    wrongItems.forEach(function(w){if(!seen[w[0]]){seen[w[0]]=1;items.push(w);}});
+    r.innerHTML="<h3>복습 · Review these "+items.length+"</h3><ul>"+
+      items.map(function(w,i){
+        var parts=[w[3],w[4]];if(w[5])parts.push(w[5]);
+        return '<li><span class="syl kr">'+w[0]+'</span><span class="meta"><b>“'+w[1]+"”"+(w[2]?" · "+w[2]:"")+'</b><span class="kr">'+parts.join(" + ")+'</span></span>'+
+          '<button type="button" class="listen" data-say="'+w[0]+'">🔊</button></li>';
+      }).join("")+"</ul>";
+    r.querySelectorAll("[data-say]").forEach(function(b){
+      b.addEventListener("click",function(){speak(b.getAttribute("data-say"));});
+    });
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+hud();
+})();
+</script>
+<script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

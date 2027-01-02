@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>한글 간판 게임 · Hangul Sign Game</title>
+<meta name="description" content="한글 간판 게임 — read real Seoul street signs in 10 rounds. A free Korean reading game with audio: find the sign, say it, know what it means. 42 real signs, 3 difficulties, S–D grades." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="KoraKit Lab" />
+<link rel="canonical" href="https://lewis4800.github.io/feedgrid-mvp/hangul-sign-game.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KoraKit Lab" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="한글 간판 게임 · Hangul Sign Game — read real Seoul street signs" />
+<meta property="og:description" content="10 rounds, 42 real Seoul signs: find the sign, read it aloud, guess the meaning. Free, no sign-up, works on phone &amp; desktop." />
+<meta property="og:url" content="https://lewis4800.github.io/feedgrid-mvp/hangul-sign-game.html" />
+<meta property="og:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/games/og-hangul-sign-game.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="한글 간판 게임 · Hangul Sign Game — read real Korean street signs | KoraKit Lab" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="한글 간판 게임 · Hangul Sign Game" />
+<meta name="twitter:description" content="Read real Seoul street signs in 10 rounds — find, pronounce and understand 42 signs. Free Korean game with audio." />
+<meta name="twitter:image" content="https://lewis4800.github.io/feedgrid-mvp/assets/games/og-hangul-sign-game.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  button { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --sky1:#8fd0f2; --sky2:#dff3ff; --bldg1:#b8c7dd; --bldg2:#9db2cf; --bldg3:#c9d6e8;
+    --win:rgba(255,255,255,.75); --road:#5b6472; --roadline:#f7e26b;
+    --page:#eef6fb; --card:#ffffff; --ink:#16233a; --muted:#5d6f88; --line:#d7e4f0;
+    --accent:#ff4d7e; --accent2:#0ea5b7; --good:#12a150; --bad:#e23b3b; --gold:#f5a623;
+    --shadow:0 10px 30px rgba(22,51,90,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sky1:#10142e; --sky2:#2a2350; --bldg1:#232845; --bldg2:#1b1f3a; --bldg3:#2b3054;
+      --win:rgba(255,214,120,.85); --road:#171a2c; --roadline:#e8d44d;
+      --page:#0d0f22; --card:#191d38; --ink:#f2f4ff; --muted:#a7b0d4; --line:#2c3260;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:"Noto Sans KR",system-ui,sans-serif; background:var(--page); color:var(--ink);
+    min-height:100dvh;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:14px 14px 28px}
+  /* HUD */
+  .hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-weight:700;font-size:.92rem;display:inline-flex;gap:6px;align-items:center;
+    box-shadow:var(--shadow);
+  }
+  .chip .lab{color:var(--muted);font-weight:500;font-size:.8rem}
+  .chip.streak{color:var(--gold)}
+  .hud .spacer{flex:1}
+  .iconbtn{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  }
+  .iconbtn svg{width:20px;height:20px}
+  .dots{display:flex;gap:5px;margin:2px 2px 10px}
+  .dots i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+  .dots i.done{background:var(--accent2)}
+  .dots i.now{background:var(--accent)}
+  .dots i.miss{background:var(--bad)}
+  /* Mission */
+  .mission{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:14px 18px;margin-bottom:12px;text-align:center;
+  }
+  .mission .q{font-size:1.18rem;font-weight:900;line-height:1.4}
+  .mission .q b{color:var(--accent)}
+  .mission .sub{color:var(--muted);font-size:.9rem;margin-top:3px}
+  .timerbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:11px}
+  .timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;transition:width .1s linear}
+  .timerbar.low i{background:var(--bad)}
+  /* Street scene */
+  .scene{
+    position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+    background:linear-gradient(180deg,var(--sky1),var(--sky2) 62%);
+    padding:26px 16px 0;
+  }
+  .moon{position:absolute;top:16px;right:22px;width:34px;height:34px;border-radius:50%;
+    background:#fff6c9;box-shadow:0 0 24px 8px rgba(255,240,170,.55);opacity:.9}
+  @media (prefers-color-scheme: light){ .moon{background:#fff3a6} }
+  .buildings{position:absolute;inset:auto 0 54px 0;height:78%;display:flex;align-items:flex-end;gap:6px;padding:0 8px;pointer-events:none}
+  .bldg{flex:1;border-radius:8px 8px 0 0;
+    background-image:
+      repeating-linear-gradient(0deg,transparent 0 16px,rgba(0,0,0,.06) 16px 18px),
+      repeating-linear-gradient(90deg,var(--win) 0 12px,transparent 12px 26px),
+      repeating-linear-gradient(0deg,var(--win) 0 14px,transparent 14px 30px);
+    background-blend-mode:normal;opacity:.85}
+  .bldg:nth-child(1){height:72%;background-color:var(--bldg1)}
+  .bldg:nth-child(2){height:100%;background-color:var(--bldg2)}
+  .bldg:nth-child(3){height:60%;background-color:var(--bldg3)}
+  .bldg:nth-child(4){height:88%;background-color:var(--bldg1)}
+  .bldg:nth-child(5){height:66%;background-color:var(--bldg2)}
+  .bldg:nth-child(6){height:95%;background-color:var(--bldg3)}
+  .signs{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:20px;z-index:2}
+  @media(min-width:640px){ .signs{grid-template-columns:repeat(3,1fr)} .signs.n8{grid-template-columns:repeat(4,1fr)} }
+  .sign{
+    font-family:"Black Han Sans","Noto Sans KR",sans-serif;border:none;cursor:pointer;
+    border-radius:12px;padding:16px 8px 13px;font-size:clamp(1.35rem,5.4vw,1.9rem);letter-spacing:.02em;
+    color:#fff;text-shadow:0 0 10px currentColor;position:relative;line-height:1.15;
+    transition:transform .12s ease, filter .12s ease;word-break:keep-all;
+  }
+  .sign:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.12)}
+  .sign:active{transform:scale(.97)}
+  .sign::before,.sign::after{content:"";position:absolute;top:-14px;width:3px;height:14px;background:rgba(30,30,50,.55)}
+  .sign::before{left:18%}.sign::after{right:18%}
+  .s0{background:#2b1055;border:3px solid #ff4d9d;color:#ffd7ea;box-shadow:0 0 18px rgba(255,77,157,.65),inset 0 0 14px rgba(255,77,157,.35)}
+  .s1{background:#062a33;border:3px solid #22d3ee;color:#d9f8ff;box-shadow:0 0 18px rgba(34,211,238,.6),inset 0 0 14px rgba(34,211,238,.3)}
+  .s2{background:#33240a;border:3px solid #ffb020;color:#fff0d2;box-shadow:0 0 18px rgba(255,176,32,.6),inset 0 0 14px rgba(255,176,32,.3)}
+  .s3{background:#0a2e1c;border:3px solid #34d399;color:#d9ffef;box-shadow:0 0 18px rgba(52,211,153,.55),inset 0 0 14px rgba(52,211,153,.3)}
+  .s4{background:#2e0a2e;border:3px solid #c084fc;color:#f3e2ff;box-shadow:0 0 18px rgba(192,132,252,.6),inset 0 0 14px rgba(192,132,252,.3)}
+  .s5{background:#33100a;border:3px solid #fb7185;color:#ffe2e6;box-shadow:0 0 18px rgba(251,113,133,.6),inset 0 0 14px rgba(251,113,133,.3)}
+  .s6{background:#0a1e3d;border:3px solid #60a5fa;color:#dbeafe;box-shadow:0 0 18px rgba(96,165,250,.6),inset 0 0 14px rgba(96,165,250,.3)}
+  .s7{background:#2b2b08;border:3px solid #e7e63c;color:#fdfdd8;box-shadow:0 0 18px rgba(231,230,60,.55),inset 0 0 14px rgba(231,230,60,.3)}
+  .sign.correct{outline:4px solid var(--good);outline-offset:2px;filter:brightness(1.25)}
+  .sign.wrong{outline:4px solid var(--bad);outline-offset:2px;animation:shake .4s}
+  .sign:disabled{cursor:default}
+  .sign:disabled:hover{transform:none}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .bigsign-wrap{position:relative;z-index:2;display:flex;justify-content:center;padding:10px 0 26px}
+  .bigsign{font-size:clamp(2.6rem,11vw,4.4rem);padding:26px 34px 22px;cursor:default}
+  .bigsign:hover{transform:none;filter:none}
+  .road{position:relative;height:54px;background:var(--road);margin:0 -16px;z-index:1}
+  .road::before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;transform:translateY(-50%);
+    background:repeating-linear-gradient(90deg,var(--roadline) 0 42px,transparent 42px 78px)}
+  .road::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:rgba(255,255,255,.35)}
+  /* Options */
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  @media(max-width:420px){.options{grid-template-columns:1fr}}
+  .opt{
+    background:var(--card);border:2px solid var(--line);border-radius:14px;color:var(--ink);
+    font-family:inherit;font-size:1.08rem;font-weight:700;padding:14px 12px;cursor:pointer;box-shadow:var(--shadow);
+    transition:border-color .12s,transform .12s;
+  }
+  .opt:hover{border-color:var(--accent2);transform:translateY(-2px)}
+  .opt.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+  .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));animation:shake .4s}
+  .opt:disabled{cursor:default}
+  /* Feedback */
+  .feedback{
+    display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:16px 18px;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .feedback.show{display:flex}
+  .feedback .verdict{font-size:1.25rem;font-weight:900}
+  .feedback .verdict.ok{color:var(--good)} .feedback .verdict.no{color:var(--bad)}
+  .feedback .word{font-size:1.05rem}
+  .feedback .word b{font-family:"Black Han Sans",sans-serif;font-size:1.5rem;font-weight:400}
+  .feedback .word span{color:var(--muted)}
+  .feedback .pts{margin-left:auto;font-weight:900;color:var(--gold);font-size:1.1rem}
+  .btn{
+    border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:999px;
+    padding:13px 26px;font-size:1.05rem;background:var(--accent);color:#fff;
+    box-shadow:0 8px 20px rgba(255,77,126,.35);transition:transform .12s,filter .12s;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow)}
+  .btn.teal{background:var(--accent2);box-shadow:0 8px 20px rgba(14,165,183,.35)}
+  .listen{
+    border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer;
+    font-family:inherit;font-weight:700;padding:10px 16px;display:inline-flex;gap:7px;align-items:center;font-size:.95rem;
+  }
+  .listen svg{width:17px;height:17px}
+  /* Screens */
+  .screen{display:none}
+  .screen.on{display:block}
+  .hero{text-align:center;padding:8px 4px 4px}
+  .hero h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(2.2rem,8vw,3.4rem);margin:6px 0 2px;line-height:1.15}
+  .hero h1 .pink{color:var(--accent);text-shadow:0 0 18px rgba(255,77,157,.45)}
+  .hero h1 .cyan{color:var(--accent2);text-shadow:0 0 18px rgba(14,165,183,.4)}
+  .hero p{color:var(--muted);margin:6px auto 0;max-width:520px;line-height:1.55}
+  .demo-signs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px;padding-top:14px}
+  .demo-signs .sign{cursor:default;font-size:1.5rem;padding:13px 20px 10px}
+  .demo-signs .sign:hover{transform:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-top:16px}
+  .card h2{margin:0 0 12px;font-size:1.1rem}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:560px){.how{grid-template-columns:1fr}}
+  .how div{background:color-mix(in srgb,var(--accent2) 7%,var(--card));border-radius:14px;padding:14px}
+  .how b{display:block;margin-bottom:4px}
+  .how span{color:var(--muted);font-size:.92rem;line-height:1.5}
+  .diffs{display:flex;gap:10px;flex-wrap:wrap}
+  .diff{
+    flex:1;min-width:130px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+    padding:14px 10px;cursor:pointer;font-family:inherit;text-align:center;transition:border-color .12s,transform .12s;
+  }
+  .diff b{font-size:1.15rem;display:block}
+  .diff span{color:var(--muted);font-size:.85rem;line-height:1.45;display:block;margin-top:3px}
+  .diff.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+  .diff:hover{transform:translateY(-2px)}
+  .startrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .startrow .btn{font-size:1.2rem;padding:16px 40px}
+  /* Result */
+  .grade{font-family:"Black Han Sans",sans-serif;font-size:5.2rem;line-height:1;color:var(--gold);
+    text-shadow:0 0 26px rgba(245,166,35,.5);text-align:center;margin:8px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:color-mix(in srgb,var(--accent2) 7%,var(--card));border-radius:14px;padding:14px;text-align:center}
+  .stat b{font-size:1.5rem;display:block}
+  .stat span{color:var(--muted);font-size:.85rem}
+  .review{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .rev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .rev .ko{font-family:"Black Han Sans",sans-serif;font-size:1.35rem}
+  .rev .meta{color:var(--muted);font-size:.88rem;line-height:1.4}
+  .rev .listen{margin-left:auto;padding:8px 11px}
+  .empty{color:var(--muted);text-align:center;padding:8px 0}
+  /* Study overlay */
+  .overlay{position:fixed;inset:0;background:rgba(8,10,26,.62);display:none;z-index:50;padding:16px;overflow:auto}
+  .overlay.on{display:block}
+  .sheet{max-width:760px;margin:24px auto;background:var(--card);color:var(--ink);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .sheet-head h2{margin:0;font-size:1.25rem}
+  .sheet-head .iconbtn{margin-left:auto}
+  .sheet p{color:var(--muted);margin:0 0 14px}
+  .wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .wcard{border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--card);color:var(--ink);font-family:inherit;text-align:left}
+  .wcard:hover{border-color:var(--accent2)}
+  .wcard .ko{font-family:"Black Han Sans",sans-serif;font-size:1.3rem;display:block}
+  .wcard .roma{color:var(--accent);font-weight:700;font-size:.9rem}
+  .wcard .en{color:var(--muted);font-size:.9rem;display:block}
+  /* Bilingual mission + KoraKit funnel CTA */
+  .mission .q .q-en{display:block;font-size:.9rem;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.45}
+  .cta-card{border:2px solid color-mix(in srgb,var(--accent) 40%,var(--line))}
+  .cta-lead{color:var(--muted);font-size:.94rem;margin:-2px 0 14px;line-height:1.55}
+  .cta-lead span{display:block;margin-top:2px}
+  .cta-list{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.cta-list{grid-template-columns:repeat(3,1fr)}}
+  .cta-item{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 14px;background:color-mix(in srgb,var(--accent2) 7%,var(--card));transition:border-color .12s,transform .12s}
+  .cta-item:hover{border-color:var(--accent2);transform:translateY(-2px)}
+  .cta-item .tag{font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+  .cta-item b{font-size:1.02rem;line-height:1.35}
+  .cta-item .desc{color:var(--muted);font-size:.86rem;line-height:1.45}
+  .cta-item .go{margin-top:auto;padding-top:6px;font-weight:900;color:var(--accent2);font-size:.92rem}
+  .cta-kit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:15px 16px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#ff7a59);color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(255,77,126,.32);transition:transform .12s,filter .12s}
+  .cta-kit:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .cta-kit .kit-t{flex:1;min-width:200px}
+  .cta-kit b{display:block;font-size:1.08rem}
+  .cta-kit .kit-s{font-size:.88rem;opacity:.94;line-height:1.45}
+  .cta-kit .price{font-family:"Black Han Sans",sans-serif;font-size:1.55rem;white-space:nowrap}
+  .cta-kit .go{font-weight:900;white-space:nowrap}
+  .cta-more{margin:14px 0 0;font-size:.86rem;color:var(--muted);line-height:1.7}
+  .cta-more a{color:var(--accent2);font-weight:800;text-decoration:none}
+  .cta-more a:hover{text-decoration:underline}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="scr-start" class="screen on">
+    <div class="hero">
+      <h1><span class="pink">한글 간판</span> <span class="cyan">게임</span></h1>
+      <p>서울 거리의 간판을 읽어보세요. 약국, 카페, 지하철… 10라운드 동안 진짜 간판 단어를 찾고, 읽고, 뜻을 맞히는 게임이에요.<br>
+      <span lang="en">Read real Korean street signs — find them, pronounce them, know what they mean.</span></p>
+      <div class="demo-signs" aria-hidden="true">
+        <span class="sign s0">약국</span><span class="sign s1">카페</span><span class="sign s2">노래방</span><span class="sign s3">편의점</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>어떻게 놀까요? <span style="color:var(--muted);font-weight:500;font-size:.9rem">How to play</span></h2>
+      <div class="how">
+        <div><b>1. 간판 찾기 · Find</b><span>미션을 보고 거리에서 맞는 간판을 탭하세요. Tap the sign that matches the mission.</span></div>
+        <div><b>2. 소리 내어 읽기 · Read</b><span>간판의 발음(로마자)을 고르세요. Pick the romanized reading.</span></div>
+        <div><b>3. 뜻 맞히기 · Meaning</b><span>간판이 무슨 뜻인지 고르세요. Choose what the sign means.</span></div>
+      </div>
+      <p style="color:var(--muted);font-size:.92rem;margin:14px 0 0">빠르게 맞힐수록, 연속으로 맞힐수록 점수가 커져요. 정답 간판은 소리로도 들을 수 있어요.<br><span lang="en">Faster answers and streaks score higher — and every sign can be heard out loud.</span></p>
+    </div>
+
+    <div class="card">
+      <h2>난이도 <span style="color:var(--muted);font-weight:500;font-size:.9rem">Difficulty</span></h2>
+      <div class="diffs" id="diffs">
+        <button class="diff" data-diff="easy"><b>쉬움 Easy</b><span>간판 4개 · 25초 · 뜻 맞히기 위주<br><span lang="en">4 signs · 25 sec · meaning focus</span></span></button>
+        <button class="diff sel" data-diff="normal"><b>보통 Normal</b><span>간판 6개 · 18초 · 세 가지 미션 모두<br><span lang="en">6 signs · 18 sec · all 3 missions</span></span></button>
+        <button class="diff" data-diff="hard"><b>어려움 Hard</b><span>간판 8개 · 12초 · 비슷한 간판 사이에서<br><span lang="en">8 signs · 12 sec · look-alike signs</span></span></button>
+      </div>
+      <div class="startrow">
+        <button class="btn" id="btn-start">게임 시작 ▶ Start</button>
+        <button class="btn ghost" id="btn-study">단어장 먼저 보기 · Wordbook</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="scr-game" class="screen">
+    <div class="hud">
+      <span class="chip"><span class="lab">라운드 Round</span><span id="hud-round">1/10</span></span>
+      <span class="chip"><span class="lab">점수 Score</span><span id="hud-score">0</span></span>
+      <span class="chip streak" id="hud-streak" style="display:none">🔥 <span id="hud-streak-n">2</span>연속 Streak</span>
+      <span class="spacer"></span>
+      <button class="iconbtn" id="btn-sound" aria-label="소리 켜기/끄기 · Sound on/off"></button>
+      <button class="iconbtn" id="btn-quit" aria-label="게임 그만하기 · Quit game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="dots" id="dots"></div>
+
+    <div class="mission">
+      <div class="q" id="mission-q"></div>
+      <div class="sub" id="mission-sub"></div>
+      <div class="timerbar" id="timerbar"><i id="timerfill"></i></div>
+    </div>
+
+    <div class="scene">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="buildings" aria-hidden="true">
+        <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
+        <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
+      </div>
+      <div id="stage"></div>
+      <div class="road" aria-hidden="true"></div>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback">
+      <div>
+        <div class="verdict" id="fb-verdict"></div>
+        <div class="word" id="fb-word"></div>
+      </div>
+      <button class="listen" id="fb-listen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        발음 듣기 Listen
+      </button>
+      <span class="pts" id="fb-pts"></span>
+      <button class="btn teal" id="btn-next">다음 ▶</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="scr-result" class="screen">
+    <div class="hero">
+      <h1 style="font-size:clamp(1.7rem,6vw,2.4rem)">게임 끝! <span class="cyan">수고했어요</span></h1>
+      <div class="grade" id="res-grade">A</div>
+      <p id="res-msg"></p>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b id="res-score">0</b><span>점수 Score</span></div>
+        <div class="stat"><b id="res-acc">0%</b><span>정답률 Accuracy</span></div>
+        <div class="stat"><b id="res-streak">0</b><span>최대 연속 Best streak</span></div>
+        <div class="stat"><b id="res-best">0</b><span>이번 세션 최고 Best</span></div>
+      </div>
+      <div class="startrow">
+        <button class="btn" id="btn-again">다시 하기 ↻ Play again</button>
+        <button class="btn ghost" id="btn-study2">단어장 보기 · Wordbook</button>
+      </div>
+    </div>
+    <!-- KoraKit funnel CTA -->
+    <div class="card cta-card" id="cta-learn">
+      <h2>더 배우고 싶다면? <span style="color:var(--muted);font-weight:500;font-size:.9rem">Keep learning — 3 free downloads</span></h2>
+      <p class="cta-lead">간판을 읽었으니 이제 한글을 떼 볼까요? 아래 3가지는 전부 무료예요.<br>
+      <span lang="en">Read the signs — now learn the letters. All three are free: enter your email on Gumroad and they're yours in seconds.</span></p>
+      <div class="cta-list">
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/hangul-cheat-sheet-free?utm_source=sign_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-sign-game/cta-cheatsheet" data-goatcounter-title="Hangul Sign Game — free Hangul Cheat Sheet">
+          <span class="tag">Free · 1 page</span>
+          <b>Hangul Cheat Sheet</b>
+          <span class="desc">All 40 letters, 7 final sounds and 12 Seoul phrases on one printable page.</span>
+          <span class="go">Get it free →</span>
+        </a>
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/seoul-sign-hunt?utm_source=sign_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-sign-game/cta-signhunt" data-goatcounter-title="Hangul Sign Game — free Seoul Sign Hunt PDF">
+          <span class="tag">Free · 2-page PDF</span>
+          <b>Seoul Sign Hunt</b>
+          <span class="desc">A printable reading game with 12 real Seoul signs — keep playing offline.</span>
+          <span class="go">Get it free →</span>
+        </a>
+        <a class="cta-item" href="https://poloist28.gumroad.com/l/korean-anki-sample-50?utm_source=sign_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-sign-game/cta-anki" data-goatcounter-title="Hangul Sign Game — free Korean Anki 50 deck">
+          <span class="tag">Free · Anki .apkg</span>
+          <b>Korean Anki Deck — 50 words</b>
+          <span class="desc">A free 50-card sample deck to lock the sign words into memory.</span>
+          <span class="go">Get it free →</span>
+        </a>
+      </div>
+      <a class="cta-kit" href="https://www.etsy.com/listing/4649391829?utm_source=sign_game&amp;utm_medium=web&amp;utm_campaign=hangul" target="_blank" rel="noopener" data-goatcounter-click="/hangul-sign-game/cta-etsy-kit" data-goatcounter-title="Hangul Sign Game — Hangul Master Kit Etsy $7.90">
+        <span class="kit-t">
+          <b>Go all the way — Hangul &amp; Essential Korean Master Kit</b>
+          <span class="kit-s">한글 마스터 키트 · 24-page workbook, 40 cut-out flashcards, 60 Seoul phrases</span>
+        </span>
+        <span class="price">$7.90</span>
+        <span class="go">Etsy에서 보기 →</span>
+      </a>
+      <p class="cta-more">🎮 무료 한글 게임 더 보기 · More free Korean games:
+        <a href="https://lewis4800.github.io/feedgrid-mvp/seoul-subway-game.html" target="_blank" rel="noopener">서울 지하철 게임</a> ·
+        <a href="https://lewis4800.github.io/feedgrid-mvp/korean-food-game.html" target="_blank" rel="noopener">한국 음식 게임</a> ·
+        <a href="https://lewis4800.github.io/feedgrid-mvp/hangul-jamo-game.html" target="_blank" rel="noopener">한글 자모 게임</a>
+      </p>
+    </div>
+    <div class="card">
+      <h2>복습할 간판 <span style="color:var(--muted);font-weight:500;font-size:.9rem">Review these signs</span></h2>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</div>
+
+<!-- STUDY -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="간판 단어장 · Sign wordbook">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>간판 단어장 <span style="color:var(--muted);font-weight:500;font-size:.9rem">Sign wordbook</span></h2>
+      <button class="iconbtn" id="btn-close-study" aria-label="닫기 · Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p>카드를 탭하면 발음을 들을 수 있어요. Tap a card to hear it.</p>
+    <div class="wordgrid" id="wordgrid"></div>
+  </div>
+</div>
+
+<script>
+var BANK = [
+  {ko:"약국", roma:"yakguk", en:"pharmacy", mission:"몸이 안 좋아요. 약을 사야 해요.", mission_en:"I don't feel well. I need to buy medicine."},
+  {ko:"병원", roma:"byeongwon", en:"hospital", mission:"아파서 의사를 만나야 해요.", mission_en:"I'm sick and need to see a doctor."},
+  {ko:"치과", roma:"chigwa", en:"dentist", mission:"이가 아파요.", mission_en:"My tooth hurts."},
+  {ko:"피부과", roma:"pibugwa", en:"dermatology clinic", mission:"피부 치료를 받고 싶어요.", mission_en:"I want skin treatment."},
+  {ko:"한의원", roma:"hanuiwon", en:"Korean medicine clinic", mission:"침 치료를 받고 싶어요.", mission_en:"I'd like to get acupuncture."},
+  {ko:"카페", roma:"kape", en:"café", mission:"커피 한 잔 하고 싶어요.", mission_en:"I want a cup of coffee."},
+  {ko:"커피", roma:"keopi", en:"coffee"},
+  {ko:"식당", roma:"sikdang", en:"restaurant", mission:"배고파요. 밥 먹을 곳을 찾아요.", mission_en:"I'm hungry. Looking for a place to eat."},
+  {ko:"김밥", roma:"gimbap", en:"gimbap (seaweed rice roll)"},
+  {ko:"떡볶이", roma:"tteokbokki", en:"spicy rice cakes"},
+  {ko:"치킨", roma:"chikin", en:"fried chicken"},
+  {ko:"편의점", roma:"pyeonuijeom", en:"convenience store", mission:"물과 간식을 사야 해요. 24시간 열려 있는 곳!", mission_en:"I need water and snacks. A place open 24 hours!"},
+  {ko:"지하철", roma:"jihacheol", en:"subway", mission:"기차를 타고 이동해야 해요.", mission_en:"I need to take the subway to get around."},
+  {ko:"버스 정류장", roma:"beoseu jeongnyujang", en:"bus stop", mission:"버스를 기다리는 곳이에요.", mission_en:"This is where you wait for the bus."},
+  {ko:"화장실", roma:"hwajangsil", en:"restroom", mission:"급해요! 화장실을 찾아요.", mission_en:"It's urgent! Looking for a restroom."},
+  {ko:"시장", roma:"sijang", en:"market", mission:"신선한 과일과 길거리 음식을 사고 싶어요.", mission_en:"I want fresh fruit and street food."},
+  {ko:"빵집", roma:"ppangjip", en:"bakery", mission:"갓 구운 빵 냄새가 나요.", mission_en:"I can smell freshly baked bread."},
+  {ko:"서점", roma:"seojeom", en:"bookstore", mission:"책을 사고 싶어요.", mission_en:"I want to buy a book."},
+  {ko:"도서관", roma:"doseogwan", en:"library", mission:"조용히 공부할 곳이 필요해요.", mission_en:"I need a quiet place to study."},
+  {ko:"호텔", roma:"hotel", en:"hotel", mission:"오늘 밤 잘 곳을 찾아요.", mission_en:"Looking for a place to sleep tonight."},
+  {ko:"은행", roma:"eunhaeng", en:"bank", mission:"돈을 바꿔야 해요.", mission_en:"I need to exchange money."},
+  {ko:"우체국", roma:"ucheguk", en:"post office", mission:"편지를 보내야 해요.", mission_en:"I need to send a letter."},
+  {ko:"학교", roma:"hakgyo", en:"school"},
+  {ko:"공원", roma:"gongwon", en:"park", mission:"산책하고 싶어요.", mission_en:"I want to take a walk."},
+  {ko:"노래방", roma:"noraebang", en:"karaoke room", mission:"노래 부르고 싶어요!", mission_en:"I want to sing!"},
+  {ko:"영화관", roma:"yeonghwagwan", en:"movie theater", mission:"영화를 보고 싶어요.", mission_en:"I want to watch a movie."},
+  {ko:"미용실", roma:"miyongsil", en:"hair salon", mission:"머리를 자르고 싶어요.", mission_en:"I want a haircut."},
+  {ko:"세탁소", roma:"setakso", en:"laundry", mission:"옷을 맡겨야 해요.", mission_en:"I need to drop off my laundry."},
+  {ko:"꽃집", roma:"kkotjip", en:"flower shop", mission:"꽃다발을 사고 싶어요.", mission_en:"I want to buy a bouquet."},
+  {ko:"옷가게", roma:"otgage", en:"clothing store", mission:"새 옷을 사고 싶어요.", mission_en:"I want to buy new clothes."},
+  {ko:"문구점", roma:"mungujeom", en:"stationery store", mission:"노트와 펜이 필요해요.", mission_en:"I need a notebook and a pen."},
+  {ko:"사진관", roma:"sajingwan", en:"photo studio", mission:"증명사진을 찍어야 해요.", mission_en:"I need an ID photo taken."},
+  {ko:"경찰서", roma:"gyeongchalseo", en:"police station", mission:"지갑을 잃어버렸어요. 도움을 청해요.", mission_en:"I lost my wallet. I need help."},
+  {ko:"주차장", roma:"juchajang", en:"parking lot", mission:"차를 세워야 해요.", mission_en:"I need to park my car."},
+  {ko:"출구", roma:"chulgu", en:"exit", mission:"밖으로 나가야 해요.", mission_en:"I need to get out."},
+  {ko:"입구", roma:"ipgu", en:"entrance", mission:"안으로 들어가야 해요.", mission_en:"I need to go in."},
+  {ko:"할인", roma:"harin", en:"sale / discount", mission:"싸게 사고 싶어요!", mission_en:"I want to buy it cheap!"},
+  {ko:"영업중", roma:"yeongeopjung", en:"open (for business)", mission:"지금 열려 있는 가게를 찾아요.", mission_en:"Looking for a shop that's open now."},
+  {ko:"맥주", roma:"maekju", en:"beer"},
+  {ko:"소주", roma:"soju", en:"soju"},
+  {ko:"수영장", roma:"suyeongjang", en:"swimming pool", mission:"수영하고 싶어요.", mission_en:"I want to go swimming."},
+  {ko:"헬스장", roma:"helseujang", en:"gym", mission:"운동하러 가요.", mission_en:"I'm going to work out."}
+];
+
+var DIFFS = {
+  easy:   {signs:4, time:25, types:["find","meaning","find","meaning"]},
+  normal: {signs:6, time:18, types:["find","read","meaning"]},
+  hard:   {signs:8, time:12, types:["find","read","meaning","find"]}
+};
+var ROUNDS = 10;
+
+var state = {
+  diff:"normal", round:0, score:0, streak:0, bestStreak:0, correct:0,
+  targets:[], types:[], current:null, answered:false, missed:[], results:[],
+  timer:null, timeLeft:0, timeTotal:0, sound:true, sessionBest:0
+};
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function pickDistractors(target, n, hard){
+  var pool = BANK.filter(function(w){ return w.ko !== target.ko; });
+  if(hard){
+    pool.sort(function(a,b){
+      return Math.abs(a.ko.length-target.ko.length) - Math.abs(b.ko.length-target.ko.length);
+    });
+    pool = shuffle(pool.slice(0, Math.max(n*3, 12)));
+  } else {
+    pool = shuffle(pool);
+  }
+  return pool.slice(0,n);
+}
+
+/* sound */
+var audioCtx = null;
+function beep(freq, dur, type, when){
+  if(!state.sound) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    var t = audioCtx.currentTime + (when||0);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.16, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function sndGood(){ beep(660,.14,"sine",0); beep(880,.16,"sine",.1); beep(1320,.22,"sine",.2); }
+function sndBad(){ beep(220,.25,"square",0); beep(175,.3,"square",.12); }
+function speak(ko){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(ko);
+    u.lang = "ko-KR"; u.rate = 0.82;
+    var voices = window.speechSynthesis.getVoices();
+    for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.indexOf("ko")===0){ u.voice=voices[i]; break; } }
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function show(id){
+  ["scr-start","scr-game","scr-result"].forEach(function(s){ $(s).classList.toggle("on", s===id); });
+  window.scrollTo(0,0);
+}
+
+function startGame(){
+  var cfg = DIFFS[state.diff];
+  state.round = 0; state.score = 0; state.streak = 0; state.bestStreak = 0;
+  state.correct = 0; state.missed = []; state.results = [];
+  state.targets = shuffle(BANK).slice(0, ROUNDS);
+  state.types = [];
+  for(var i=0;i<ROUNDS;i++) state.types.push(cfg.types[i % cfg.types.length]);
+  state.types = shuffle(state.types);
+  show("scr-game");
+  nextRound();
+}
+
+function renderDots(){
+  var d = $("dots"); d.innerHTML = "";
+  for(var i=0;i<ROUNDS;i++){
+    var el = document.createElement("i");
+    if(i < state.results.length) el.className = state.results[i] ? "done" : "miss";
+    else if(i === state.round) el.className = "now";
+    d.appendChild(el);
+  }
+}
+function renderHud(){
+  $("hud-round").textContent = Math.min(state.round+1, ROUNDS) + "/" + ROUNDS;
+  $("hud-score").textContent = state.score;
+  var st = $("hud-streak");
+  if(state.streak >= 2){ st.style.display = ""; $("hud-streak-n").textContent = state.streak; }
+  else st.style.display = "none";
+}
+
+function nextRound(){
+  if(state.round >= ROUNDS){ endGame(); return; }
+  var cfg = DIFFS[state.diff];
+  var target = state.targets[state.round];
+  var type = state.types[state.round];
+  state.current = target; state.answered = false;
+  $("feedback").classList.remove("show");
+  renderDots(); renderHud();
+
+  var q = $("mission-q"), sub = $("mission-sub"), stage = $("stage"), opts = $("options");
+  stage.innerHTML = ""; opts.innerHTML = "";
+
+  if(type === "find"){
+    q.innerHTML = (target.mission ? target.mission + "<br>" : "") +
+      "간판을 찾으세요: <b>" + target.en + "</b>" +
+      (target.mission_en ? '<span class="q-en" lang="en">' + target.mission_en + "</span>" : "");
+    sub.textContent = "거리에서 맞는 간판을 탭하세요 · Tap the matching sign";
+    var words = shuffle([target].concat(pickDistractors(target, cfg.signs-1, state.diff==="hard")));
+    var grid = document.createElement("div");
+    grid.className = "signs" + (cfg.signs===8 ? " n8" : "");
+    var styles = shuffle([0,1,2,3,4,5,6,7]);
+    words.forEach(function(w, idx){
+      var b = document.createElement("button");
+      b.className = "sign s" + styles[idx % 8];
+      b.textContent = w.ko;
+      b.setAttribute("aria-label", "간판 " + w.ko);
+      b.onclick = function(){ answer(w.ko === target.ko, b, grid); };
+      grid.appendChild(b);
+    });
+    stage.appendChild(grid);
+  } else {
+    var big = document.createElement("div");
+    big.className = "bigsign-wrap";
+    var bs = document.createElement("div");
+    bs.className = "sign bigsign s" + Math.floor(Math.random()*8);
+    bs.textContent = target.ko;
+    big.appendChild(bs);
+    stage.appendChild(big);
+
+    if(type === "read"){
+      q.innerHTML = "이 간판, 어떻게 읽을까요?" + '<span class="q-en" lang="en">How do you read this sign?</span>';
+      sub.textContent = "로마자 발음을 고르세요 · Pick the romanized reading";
+    } else {
+      q.innerHTML = "이 간판은 무슨 뜻일까요?" + '<span class="q-en" lang="en">What does this sign mean?</span>';
+      sub.textContent = "뜻을 고르세요 · Choose the meaning";
+    }
+    var choices = shuffle([target].concat(pickDistractors(target, 3, state.diff==="hard")));
+    choices.forEach(function(w){
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = (type === "read") ? w.roma : w.en;
+      b.onclick = function(){ answer(w.ko === target.ko, b, opts); };
+      opts.appendChild(b);
+    });
+  }
+  startTimer(cfg.time);
+}
+
+function startTimer(sec){
+  stopTimer();
+  state.timeTotal = sec; state.timeLeft = sec;
+  var fill = $("timerfill"), bar = $("timerbar");
+  bar.classList.remove("low");
+  fill.style.width = "100%";
+  var last = Date.now();
+  state.timer = setInterval(function(){
+    var now = Date.now();
+    state.timeLeft -= (now - last)/1000; last = now;
+    var pct = Math.max(0, state.timeLeft / state.timeTotal * 100);
+    fill.style.width = pct + "%";
+    if(pct < 30) bar.classList.add("low");
+    if(state.timeLeft <= 0){
+      stopTimer();
+      if(!state.answered) answer(false, null, null, true);
+    }
+  }, 80);
+}
+function stopTimer(){ if(state.timer){ clearInterval(state.timer); state.timer = null; } }
+
+function answer(ok, btn, container, timedOut){
+  if(state.answered) return;
+  state.answered = true;
+  stopTimer();
+  var target = state.current;
+  var pts = 0;
+  if(ok){
+    state.streak++;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.correct++;
+    pts = 100 + Math.round(state.timeLeft * 5) + (state.streak-1) * 20;
+    state.score += pts;
+    sndGood();
+  } else {
+    state.streak = 0;
+    state.missed.push(target);
+    sndBad();
+  }
+  state.results.push(ok);
+
+  /* highlight */
+  var all = document.querySelectorAll("#stage .sign, #options .opt");
+  all.forEach(function(el){
+    el.disabled = true;
+    var isTarget = (el.textContent === target.ko) ||
+                   (el.textContent === target.roma) ||
+                   (el.textContent === target.en);
+    if(isTarget && el.tagName === "BUTTON") el.classList.add("correct");
+  });
+  if(btn && !ok) btn.classList.add("wrong");
+  if(btn && ok) btn.classList.add("correct");
+
+  var v = $("fb-verdict");
+  v.textContent = ok ? (state.streak >= 3 ? "대단해요! 🔥 Amazing!" : "정답이에요! Correct!") :
+                       (timedOut ? "시간 초과! Time's up!" : "아쉬워요! Not quite!");
+  v.className = "verdict " + (ok ? "ok" : "no");
+  $("fb-word").innerHTML = "<b>" + target.ko + "</b> <span>" + target.roma + " · " + target.en + "</span>";
+  $("fb-pts").textContent = ok ? "+" + pts : "";
+  $("btn-next").textContent = (state.round === ROUNDS-1) ? "결과 보기 ▶ Results" : "다음 ▶ Next";
+  $("feedback").classList.add("show");
+  renderDots(); renderHud();
+  speak(target.ko);
+  $("btn-next").focus({preventScroll:true});
+}
+
+function endGame(){
+  stopTimer();
+  state.sessionBest = Math.max(state.sessionBest, state.score);
+  var acc = Math.round(state.correct / ROUNDS * 100);
+  var grade, msg;
+  if(acc === 100){ grade="S"; msg="완벽해요! 서울 거리를 혼자 다닐 수 있겠어요. Perfect — you can navigate Seoul on your own!"; }
+  else if(acc >= 80){ grade="A"; msg="훌륭해요! 간판 읽기가 거의 완성됐어요. Excellent sign-reading!"; }
+  else if(acc >= 60){ grade="B"; msg="좋아요! 조금만 더 연습하면 거리가 쉬워져요. Good job — keep going!"; }
+  else if(acc >= 40){ grade="C"; msg="시작이 반이에요. 단어장을 보고 다시 도전해 보세요. A good start!"; }
+  else { grade="D"; msg="괜찮아요, 누구나 처음은 어려워요. 단어장부터 천천히 봐요. Everyone starts somewhere!"; }
+  $("res-grade").textContent = grade;
+  $("res-msg").textContent = msg;
+  $("res-score").textContent = state.score;
+  $("res-acc").textContent = acc + "%";
+  $("res-streak").textContent = state.bestStreak;
+  $("res-best").textContent = state.sessionBest;
+
+  var rev = $("review"); rev.innerHTML = "";
+  var seen = {};
+  var list = state.missed.filter(function(w){ if(seen[w.ko]) return false; seen[w.ko]=1; return true; });
+  if(!list.length){
+    rev.innerHTML = '<div class="empty">틀린 간판이 없어요. 전부 맞혔어요! 🎉<br><span lang="en">No missed signs — all correct!</span></div>';
+  } else {
+    list.forEach(function(w){
+      var d = document.createElement("div");
+      d.className = "rev";
+      d.innerHTML = '<div><div class="ko">' + w.ko + '</div><div class="meta">' + w.roma + " · " + w.en + "</div></div>";
+      var b = document.createElement("button");
+      b.className = "listen"; b.textContent = "듣기 Listen";
+      b.setAttribute("aria-label", w.ko + " 발음 듣기 · Listen");
+      b.onclick = function(){ speak(w.ko); };
+      d.appendChild(b);
+      rev.appendChild(d);
+    });
+  }
+  show("scr-result");
+  if(acc >= 60){ beep(523,.16,"sine",0); beep(659,.16,"sine",.14); beep(784,.16,"sine",.28); beep(1047,.3,"sine",.42); }
+}
+
+/* study */
+function buildWordbook(){
+  var g = $("wordgrid"); g.innerHTML = "";
+  BANK.forEach(function(w){
+    var b = document.createElement("button");
+    b.className = "wcard";
+    b.innerHTML = '<span class="ko">' + w.ko + '</span><span class="roma">' + w.roma +
+                  '</span><span class="en">' + w.en + "</span>";
+    b.setAttribute("aria-label", w.ko + " " + w.en + " 발음 듣기 · Listen");
+    b.onclick = function(){ speak(w.ko); };
+    g.appendChild(b);
+  });
+}
+
+/* wiring */
+$("diffs").addEventListener("click", function(e){
+  var b = e.target.closest(".diff"); if(!b) return;
+  document.querySelectorAll(".diff").forEach(function(d){ d.classList.remove("sel"); });
+  b.classList.add("sel");
+  state.diff = b.getAttribute("data-diff");
+});
+$("btn-start").onclick = startGame;
+$("btn-again").onclick = startGame;
+$("btn-next").onclick = function(){ state.round++; nextRound(); };
+$("btn-quit").onclick = function(){ stopTimer(); show("scr-start"); };
+$("fb-listen").onclick = function(){ if(state.current) speak(state.current.ko); };
+function openStudy(){ buildWordbook(); $("overlay").classList.add("on"); }
+$("btn-study").onclick = openStudy;
+$("btn-study2").onclick = openStudy;
+$("btn-close-study").onclick = function(){ $("overlay").classList.remove("on"); };
+$("overlay").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("on"); });
+
+var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
+function renderSound(){ $("btn-sound").innerHTML = state.sound ? ICON_ON : ICON_OFF; }
+$("btn-sound").onclick = function(){ state.sound = !state.sound; renderSound(); if(state.sound) beep(880,.12); };
+renderSound();
+
+document.addEventListener("keydown", function(e){
+  if($("overlay").classList.contains("on") && e.key === "Escape") $("overlay").classList.remove("on");
+  if(state.answered && (e.key === "Enter" || e.key === " ") && $("scr-game").classList.contains("on")){
+    if(document.activeElement && document.activeElement.tagName === "BUTTON" && document.activeElement.id !== "btn-next") return;
+    e.preventDefault();
+    state.round++; nextRound();
+  }
+});
+if("speechSynthesis" in window) window.speechSynthesis.getVoices();
+</script>
+<script data-goatcounter="https://korakitlab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
